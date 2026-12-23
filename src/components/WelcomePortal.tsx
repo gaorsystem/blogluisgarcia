@@ -195,15 +195,16 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({
                     />
                   </div>
 
-                  {/* 7. Rain-on-window photo (triple-click for stealth admin) */}
+                  {/* Profile photo synced in real time (falls back to rain-on-window image) */}
                   <div className="relative">
                     <div
                       onClick={handleAvatarTap}
                       className="w-24 h-24 sm:w-28 sm:h-28 rounded-[24px] p-1 bg-gradient-to-br from-[#3B5570] via-[#7A94AE] to-[#C8D4E0] shadow-lg shadow-[#16243B]/12 dark:shadow-black/40 cursor-pointer select-none transition-transform duration-300 hover:scale-[1.03]"
                     >
                       <img
-                        src={PORTAL_IMAGE}
-                        alt="Lluvia suave sobre una ventana"
+                        src={profile.avatar || PORTAL_IMAGE}
+                        alt={profile.name}
+                        referrerPolicy="no-referrer"
                         draggable={false}
                         className="w-full h-full object-cover rounded-[20px] bg-[#E8E2D7] dark:bg-[#1B2A3E]"
                       />
