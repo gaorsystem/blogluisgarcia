@@ -22,6 +22,8 @@ import { MobileBottomNav } from './components/MobileBottomNav';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { EditProfileModal } from './components/EditProfileModal';
 import { WelcomePortal } from './components/WelcomePortal';
+import { CinematicIntro } from './components/CinematicIntro';
+import { unlockIntroAudio } from './lib/introAudio';
 
 export default function App() {
   const [posts, setPosts] = useState<BlogPost[]>([]);
@@ -35,6 +37,7 @@ export default function App() {
   const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
   const [isEditProfileModalOpen, setIsEditProfileModalOpen] = useState(false);
   const [showPortal, setShowPortal] = useState(true);
+  const [showIntro, setShowIntro] = useState(true);
 
   const composerRef = useRef<HTMLDivElement>(null);
 
@@ -210,9 +213,18 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFDF9] dark:bg-[#121214] text-stone-900 dark:text-stone-100 flex flex-col transition-colors selection:bg-orange-200 selection:text-orange-950 dark:selection:bg-orange-950 dark:selection:text-orange-200 pb-20 sm:pb-8">
+    <div className="min-h-screen bg-[#FDFBF7] dark:bg-[#0B0B0F] text-[#1A1715] dark:text-[#F4F1EC] flex flex-col transition-colors selection:bg-orange-200 selection:text-orange-950 dark:selection:bg-orange-950 dark:selection:text-orange-200 pb-20 sm:pb-8">
+      {/* Streaming-style Cinematic Intro */}
+      {showIntro && (
+        <CinematicIntro
+          name={profile.name}
+          handle={profile.handle}
+          onComplete={() => setShowIntro(false)}
+        />
+      )}
+
       {/* Animated Entry Welcome Portal */}
-      {showPortal && (
+      {!showIntro && showPortal && (
         <WelcomePortal
           profile={profile}
           categories={categories}
@@ -222,11 +234,15 @@ export default function App() {
           onToggleDarkMode={handleToggleDarkMode}
           onEnter={handleEnterFromPortal}
           onOpenAdminModal={() => setIsAdminModalOpen(true)}
+          onReplayIntro={() => {
+            void unlockIntroAudio();
+            setShowIntro(true);
+          }}
         />
       )}
 
       {/* Main Blog Feed Wrapper */}
-      {!showPortal && (
+      {!showIntro && !showPortal && (
         <div className="flex-1 flex flex-col animate-feed-enter">
       {/* Top Admin Notice Bar (Only shown when author is logged in) */}
       {isAdmin && (
@@ -287,7 +303,7 @@ export default function App() {
                 placeholder="Buscar pensamientos, ideas..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2.5 text-xs sm:text-sm bg-white dark:bg-[#16161A] border border-stone-200/90 dark:border-stone-800 rounded-2xl focus:outline-none focus:ring-2 focus:ring-orange-500/40 text-stone-900 dark:text-stone-100 placeholder:text-stone-400 shadow-xs font-sans"
+                className="w-full pl-9 pr-4 py-2.5 text-xs sm:text-sm bg-white dark:bg-[#14141A] border border-[#EAE4DC] dark:border-[#262630] rounded-2xl focus:outline-none focus:ring-2 focus:ring-orange-500/40 text-[#1A1715] dark:text-[#F4F1EC] placeholder:text-stone-400 shadow-xs font-sans"
               />
               {searchQuery && (
                 <button
@@ -318,7 +334,7 @@ export default function App() {
               className={`px-3 py-1.5 rounded-full whitespace-nowrap transition-all active:scale-95 cursor-pointer ${
                 activeTab === 'all'
                   ? 'bg-gradient-to-r from-orange-500 to-rose-500 text-white font-bold shadow-xs'
-                  : 'text-stone-600 dark:text-stone-400 bg-stone-100/90 dark:bg-stone-850 hover:bg-stone-200/70'
+                  : 'text-stone-600 dark:text-stone-300 bg-[#F3EEE7] dark:bg-[#1C1C24] border border-transparent dark:border-[#262630] hover:bg-[#EAE3D9] dark:hover:bg-[#252530]'
               }`}
             >
               #todo ({posts.length})
@@ -333,7 +349,7 @@ export default function App() {
                   className={`px-3 py-1.5 rounded-full whitespace-nowrap transition-all active:scale-95 cursor-pointer ${
                     activeTab === cat.id
                       ? 'bg-gradient-to-r from-orange-500 to-rose-500 text-white font-bold shadow-xs'
-                      : 'text-stone-600 dark:text-stone-400 bg-stone-100/90 dark:bg-stone-850 hover:bg-stone-200/70'
+                      : 'text-stone-600 dark:text-stone-300 bg-[#F3EEE7] dark:bg-[#1C1C24] border border-transparent dark:border-[#262630] hover:bg-[#EAE3D9] dark:hover:bg-[#252530]'
                   }`}
                 >
                   #{cat.label.toLowerCase()} ({count})
@@ -346,7 +362,7 @@ export default function App() {
               className={`px-3 py-1.5 rounded-full whitespace-nowrap transition-all flex items-center gap-1 active:scale-95 cursor-pointer ${
                 activeTab === 'saved'
                   ? 'bg-amber-600 text-white font-bold shadow-xs'
-                  : 'text-stone-600 dark:text-stone-400 bg-stone-100/90 dark:bg-stone-850 hover:bg-stone-200/70'
+                  : 'text-stone-600 dark:text-stone-300 bg-[#F3EEE7] dark:bg-[#1C1C24] border border-transparent dark:border-[#262630] hover:bg-[#EAE3D9] dark:hover:bg-[#252530]'
               }`}
             >
               <Bookmark className="w-3 h-3" />

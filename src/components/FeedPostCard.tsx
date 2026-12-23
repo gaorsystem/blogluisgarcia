@@ -45,7 +45,7 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = ({
     categories.find((c) => c.id === post.category)?.label || post.category;
 
   return (
-    <article className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#16161A] border border-stone-200/90 dark:border-stone-800/90 shadow-xs hover:border-orange-200 dark:hover:border-stone-700 transition-all space-y-3">
+    <article className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#14141A] border border-[#EAE4DC] dark:border-[#262630] shadow-xs hover:border-orange-300/80 dark:hover:border-[#3A3A4A] transition-all space-y-3">
       {/* Header: User Avatar + Name + Time + Category tag */}
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
@@ -106,7 +106,7 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = ({
             rows={4}
             value={editContent}
             onChange={(e) => setEditContent(e.target.value)}
-            className="w-full p-3 text-sm bg-stone-50 dark:bg-stone-800 rounded-2xl border border-stone-300 dark:border-stone-700 text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-orange-500 leading-relaxed font-sans"
+            className="w-full p-3 text-sm bg-[#FAF7F2] dark:bg-[#1C1C24] rounded-2xl border border-[#EAE4DC] dark:border-[#2E2E3A] text-[#1A1715] dark:text-[#F4F1EC] focus:outline-none focus:ring-2 focus:ring-orange-500 leading-relaxed font-sans"
           />
 
           <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -146,7 +146,7 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = ({
           </div>
         </div>
       ) : (
-        <div className="text-sm sm:text-base text-stone-800 dark:text-stone-200 leading-relaxed whitespace-pre-line pl-1 font-sans">
+        <div className="text-sm sm:text-[15px] text-[#2A2521] dark:text-[#E5E1DA] leading-relaxed whitespace-pre-line pl-1 font-sans">
           {post.content}
         </div>
       )}
@@ -175,7 +175,7 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = ({
       )}
 
       {/* Footer Reactions / Action buttons */}
-      <div className="pt-2 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-stone-500 text-xs font-code">
+      <div className="pt-2 border-t border-[#F0EAE2] dark:border-[#23232D] flex items-center justify-between text-stone-500 dark:text-stone-400 text-xs font-code">
         <div className="flex items-center gap-4">
           <button
             onClick={() => onToggleLike(post.id)}

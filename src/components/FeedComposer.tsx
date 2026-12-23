@@ -51,7 +51,7 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({
   };
 
   return (
-    <div className="bg-white dark:bg-[#16161A] border border-stone-200/90 dark:border-stone-800 rounded-3xl p-4 sm:p-5 shadow-xs transition-colors">
+    <div className="bg-white dark:bg-[#14141A] border border-[#EAE4DC] dark:border-[#262630] rounded-3xl p-4 sm:p-5 shadow-xs transition-colors">
       <form onSubmit={handlePublish} className="space-y-3">
         <div className="flex gap-3 items-start">
           <div className="w-10 h-10 rounded-2xl overflow-hidden shrink-0 border border-orange-200 dark:border-stone-700 bg-stone-100 ring-2 ring-orange-400/20">
@@ -118,7 +118,7 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({
         )}
 
         {/* Bottom Bar: Dynamic Category selectors + image attach + Publish button */}
-        <div className="pt-3 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between gap-2 flex-wrap">
+        <div className="pt-3 border-t border-[#F0EAE2] dark:border-[#23232D] flex items-center justify-between gap-2 flex-wrap">
           {/* Dynamic Category Chips */}
           <div className="flex items-center gap-1.5 flex-wrap">
             {categories.map((cat) => (

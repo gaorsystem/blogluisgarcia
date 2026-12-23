@@ -28,7 +28,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
 }) => {
   return (
     <header className="pt-4 sm:pt-6 pb-3 px-4">
-      <div className="max-w-xl mx-auto rounded-[26px] bg-white dark:bg-[#17171C] border border-stone-200/90 dark:border-stone-800 shadow-[0_12px_40px_-18px_rgba(234,88,12,0.18)] dark:shadow-[0_12px_40px_-18px_rgba(0,0,0,0.65)] overflow-hidden transition-colors">
+      <div className="max-w-xl mx-auto rounded-[26px] bg-white dark:bg-[#14141A] border border-[#EAE4DC] dark:border-[#262630] shadow-[0_12px_40px_-18px_rgba(234,88,12,0.16)] dark:shadow-[0_12px_40px_-18px_rgba(0,0,0,0.72)] overflow-hidden transition-colors">
         {/* Warm thin top ribbon matching WelcomePortal */}
         <div
           aria-hidden="true"

@@ -122,7 +122,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
 
         <form onSubmit={handleSave} className="space-y-4">
           {/* Avatar Upload Preview */}
-          <div className="flex items-center gap-4 p-3 rounded-2xl bg-stone-50 dark:bg-stone-850 border border-stone-200/80 dark:border-stone-800">
+          <div className="flex items-center gap-4 p-3 rounded-2xl bg-stone-50 dark:bg-[#1E1E26] border border-stone-200/80 dark:border-[#2C2C36]">
             <div className="relative group shrink-0">
               <div className="w-16 h-16 rounded-2xl overflow-hidden ring-2 ring-orange-500/30 p-0.5 bg-gradient-to-tr from-orange-500 to-rose-400">
                 <img

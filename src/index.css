@@ -10,10 +10,30 @@
     --safe-bottom: env(safe-area-inset-bottom, 0px);
   }
 
+  html {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
   body {
     font-family: var(--font-sans);
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
+    color: #1A1715;
+    background-color: #FDFBF7;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .dark body {
+    color: #F4F1EC;
+    background-color: #0B0B0F;
+    letter-spacing: 0.008em;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
   }
 }
 
@@ -23,13 +43,7 @@
 }
 
 .font-bricolage {
-  font-family: 'Bricolage Grotesque', sans-serif;
-}
-
-/* App-like smooth scroll and mobile momentum */
-html {
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
+  font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
 }
 
 /* Subtle, playful micro-scrollbars */
@@ -43,12 +57,12 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(249, 115, 22, 0.25);
+  background: rgba(249, 115, 22, 0.28);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(249, 115, 22, 0.45);
+  background: rgba(249, 115, 22, 0.5);
 }
 
 /* 3D Presentation Card Utilities */
@@ -71,16 +85,307 @@ html {
 
 /* Subtle Developer Dot Grid Background */
 .bg-dev-dots {
-  background-image: radial-gradient(rgba(249, 115, 22, 0.16) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(234, 88, 12, 0.14) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
 .dark .bg-dev-dots {
-  background-image: radial-gradient(rgba(251, 146, 60, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(251, 146, 60, 0.11) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
-/* Compositor-Only Animations */
+/* ======= CINEMATIC INTRO ANIMATIONS ======= */
+@keyframes arcDraw {
+  0% {
+    stroke-dasharray: 290;
+    stroke-dashoffset: 290;
+    opacity: 0.2;
+  }
+  55% {
+    stroke-dasharray: 290;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dasharray: 290;
+    stroke-dashoffset: -12;
+    opacity: 0.7;
+  }
+}
+
+@keyframes monogramRise {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.84);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(0) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes titleTrackIn {
+  0% {
+    opacity: 0;
+    letter-spacing: 0.22em;
+    transform: scale(0.92);
+    filter: blur(6px);
+  }
+  55% {
+    opacity: 1;
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    letter-spacing: -0.025em;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes cinemaFlare {
+  0% {
+    opacity: 0;
+    transform: translateY(-50%) scaleX(0.1);
+  }
+  35% {
+    opacity: 0.9;
+    transform: translateY(-50%) scaleX(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-50%) scaleX(1.5);
+  }
+}
+
+@keyframes underlineGrow {
+  0% {
+    width: 0;
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    width: 180px;
+    opacity: 0.9;
+  }
+}
+
+@keyframes cinemaExit {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.08);
+    filter: blur(6px);
+  }
+}
+
+.animate-arc-draw {
+  animation: arcDraw 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-monogram-rise {
+  transform-origin: center;
+  animation: monogramRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-title-track {
+  animation: titleTrackIn 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-cinema-flare {
+  animation: cinemaFlare 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-underline-grow {
+  animation: underlineGrow 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+}
+
+.animate-cinema-exit {
+  animation: cinemaExit 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes introScan {
+  0% {
+    top: -15%;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    top: 105%;
+    opacity: 0;
+  }
+}
+
+@keyframes introGridBreath {
+  0%, 100% {
+    opacity: 0.22;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.38;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes caretGlow {
+  0%, 48% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0.12;
+  }
+}
+
+@keyframes wordRevealUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-intro-scan {
+  animation: introScan 3.4s ease-in-out infinite;
+}
+
+.animate-intro-grid {
+  animation: introGridBreath 4s ease-in-out infinite;
+}
+
+.animate-caret-glow {
+  animation: caretGlow 0.72s steps(1) infinite;
+}
+
+.animate-word-reveal {
+  animation: wordRevealUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.animate-word-reveal-delay {
+  animation: wordRevealUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
+}
+
+@keyframes titleTrackInSlow {
+  0% {
+    opacity: 0;
+    letter-spacing: 0.14em;
+    transform: scale(0.95);
+    filter: blur(5px);
+  }
+  60% {
+    opacity: 1;
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    letter-spacing: -0.025em;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes cinemaFlareSlow {
+  0% {
+    opacity: 0;
+    transform: translateY(-50%) scaleX(0.08);
+  }
+  40% {
+    opacity: 0.85;
+    transform: translateY(-50%) scaleX(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-50%) scaleX(1.45);
+  }
+}
+
+@keyframes underlineGrowSlow {
+  0% {
+    width: 0;
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    width: 190px;
+    opacity: 0.9;
+  }
+}
+
+@keyframes cinemaExitSlow {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.05);
+    filter: blur(6px);
+  }
+}
+
+@keyframes introProgress {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.animate-intro-scan-slow {
+  animation: introScan 6.2s ease-in-out infinite;
+}
+
+.animate-title-track-slow {
+  animation: titleTrackInSlow 1.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-cinema-flare-slow {
+  animation: cinemaFlareSlow 1.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-underline-grow-slow {
+  animation: underlineGrowSlow 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
+}
+
+.animate-cinema-exit-slow {
+  animation: cinemaExitSlow 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+}
+
+.animate-word-reveal-slow {
+  animation: wordRevealUp 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+
+.animate-word-reveal-delay-slow {
+  animation: wordRevealUp 1.05s cubic-bezier(0.16, 1, 0.3, 1) 1.05s both;
+}
+
+.animate-intro-progress {
+  animation: introProgress 14.7s linear forwards;
+}
+
+/* ======= PORTAL & CARD ANIMATIONS ======= */
 @keyframes orbDriftA {
   0%, 100% {
     transform: translate3d(0, 0, 0) scale(1);
@@ -104,14 +409,14 @@ html {
     transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(0, -8px, 0);
+    transform: translate3d(0, -7px, 0);
   }
 }
 
 @keyframes cardEnter {
   0% {
     opacity: 0;
-    transform: translate3d(0, 28px, 0) scale(0.94);
+    transform: translate3d(0, 26px, 0) scale(0.95);
   }
   100% {
     opacity: 1;
@@ -133,7 +438,7 @@ html {
 @keyframes feedEnter {
   0% {
     opacity: 0;
-    transform: translate3d(0, 16px, 0);
+    transform: translate3d(0, 14px, 0);
   }
   100% {
     opacity: 1;
@@ -200,7 +505,7 @@ html {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 255, 255, 0.32),
+    rgba(255, 255, 255, 0.3),
     transparent
   );
   transform: translateX(-120%) skewX(-18deg);
@@ -209,6 +514,25 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .animate-arc-draw,
+  .animate-monogram-rise,
+  .animate-title-track,
+  .animate-cinema-flare,
+  .animate-underline-grow,
+  .animate-cinema-exit,
+  .animate-intro-scan,
+  .animate-intro-grid,
+  .animate-caret-glow,
+  .animate-word-reveal,
+  .animate-word-reveal-delay,
+  .animate-intro-scan-slow,
+  .animate-title-track-slow,
+  .animate-cinema-flare-slow,
+  .animate-underline-grow-slow,
+  .animate-cinema-exit-slow,
+  .animate-word-reveal-slow,
+  .animate-word-reveal-delay-slow,
+  .animate-intro-progress,
   .animate-orb-a,
   .animate-orb-b,
   .animate-card-float,

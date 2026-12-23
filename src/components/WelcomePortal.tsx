@@ -22,6 +22,7 @@ interface WelcomePortalProps {
   onToggleDarkMode: () => void;
   onEnter: (category?: string) => void;
   onOpenAdminModal: () => void;
+  onReplayIntro?: () => void;
 }
 
 const TYPED_PHRASES = [
@@ -40,6 +41,7 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({
   onToggleDarkMode,
   onEnter,
   onOpenAdminModal,
+  onReplayIntro,
 }) => {
   const [isFlipped, setIsFlipped] = useState(false);
   const [isExiting, setIsExiting] = useState(false);
@@ -105,7 +107,7 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({
 
   return (
     <div
-      className={`fixed inset-0 z-50 min-h-[100dvh] w-full overflow-y-auto overflow-x-hidden bg-[#FFFBF5] dark:bg-[#0E0E11] text-stone-900 dark:text-stone-100 bg-dev-dots flex flex-col justify-between transition-colors ${
+      className={`fixed inset-0 z-50 min-h-[100dvh] w-full overflow-y-auto overflow-x-hidden bg-[#FDFBF7] dark:bg-[#0B0B0F] text-[#1A1715] dark:text-[#F4F1EC] bg-dev-dots flex flex-col justify-between transition-colors ${
         isExiting ? 'animate-portal-exit pointer-events-none' : ''
       }`}
     >
@@ -117,17 +119,29 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({
 
       {/* Top Portal Bar (minimal, airy, single row) */}
       <div className="relative z-10 w-full max-w-4xl mx-auto px-5 pt-5 pb-2 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-2 font-code text-xs font-semibold text-stone-700 dark:text-stone-300 whitespace-nowrap shrink-0">
-          <Terminal className="w-4 h-4 text-orange-500" />
-          <span>{profile.handle}.blog</span>
-        </div>
+        {onReplayIntro ? (
+          <button
+            type="button"
+            onClick={onReplayIntro}
+            title="Ver intro"
+            className="flex items-center gap-2 font-code text-xs font-semibold text-stone-700 dark:text-stone-300 hover:text-orange-600 dark:hover:text-orange-400 transition-colors whitespace-nowrap shrink-0 cursor-pointer active:scale-95"
+          >
+            <Terminal className="w-4 h-4 text-orange-500" />
+            <span>{profile.handle}.blog</span>
+          </button>
+        ) : (
+          <div className="flex items-center gap-2 font-code text-xs font-semibold text-stone-700 dark:text-stone-300 whitespace-nowrap shrink-0">
+            <Terminal className="w-4 h-4 text-orange-500" />
+            <span>{profile.handle}.blog</span>
+          </div>
+        )}
 
         <div className="flex items-center gap-2 shrink-0">
           <PWAInstallButton />
           <button
             onClick={onToggleDarkMode}
             title={isDarkMode ? 'Modo día' : 'Modo nocturno'}
-            className="p-2 rounded-xl bg-white/80 dark:bg-stone-900/80 border border-stone-200/80 dark:border-stone-800 text-stone-600 dark:text-stone-300 hover:border-orange-300 dark:hover:border-orange-700 transition-colors cursor-pointer active:scale-95"
+            className="p-2 rounded-xl bg-white/85 dark:bg-[#14141A]/90 border border-[#EAE4DC] dark:border-[#262630] text-stone-600 dark:text-stone-300 hover:border-orange-300 dark:hover:border-orange-700 transition-colors cursor-pointer active:scale-95"
           >
             {isDarkMode ? (
               <Sun className="w-4 h-4 text-amber-400" />
@@ -168,7 +182,7 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({
               {/* FRONT FACE */}
               <section
                 aria-label="Tarjeta de presentación de Luis Garcia"
-                className="backface-hidden col-start-1 row-start-1 relative rounded-[28px] bg-white/92 dark:bg-[#17171C]/92 backdrop-blur-xl border border-stone-200/90 dark:border-stone-800 shadow-[0_24px_70px_-20px_rgba(234,88,12,0.22)] dark:shadow-[0_24px_70px_-20px_rgba(0,0,0,0.75)] p-6 sm:p-8 overflow-hidden"
+                className="backface-hidden col-start-1 row-start-1 relative rounded-[28px] bg-white/95 dark:bg-[#14141A]/95 backdrop-blur-xl border border-[#EAE4DC] dark:border-[#262630] shadow-[0_24px_70px_-20px_rgba(234,88,12,0.20)] dark:shadow-[0_24px_70px_-20px_rgba(0,0,0,0.82)] p-6 sm:p-8 overflow-hidden"
               >
                 {/* Specular glare overlay following pointer */}
                 {tilt.active && !isFlipped && (
@@ -273,7 +287,7 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({
               {/* BACK FACE */}
               <section
                 aria-label="Reverso de la tarjeta con accesos rápidos"
-                className="backface-hidden rotate-y-180 col-start-1 row-start-1 relative rounded-[28px] bg-white/95 dark:bg-[#17171C]/95 backdrop-blur-xl border border-stone-200/90 dark:border-stone-800 shadow-[0_24px_70px_-20px_rgba(234,88,12,0.22)] dark:shadow-[0_24px_70px_-20px_rgba(0,0,0,0.75)] p-6 sm:p-8 flex flex-col justify-between overflow-hidden"
+                className="backface-hidden rotate-y-180 col-start-1 row-start-1 relative rounded-[28px] bg-white/95 dark:bg-[#14141A]/95 backdrop-blur-xl border border-[#EAE4DC] dark:border-[#262630] shadow-[0_24px_70px_-20px_rgba(234,88,12,0.20)] dark:shadow-[0_24px_70px_-20px_rgba(0,0,0,0.82)] p-6 sm:p-8 flex flex-col justify-between overflow-hidden"
               >
                 <div
                   aria-hidden="true"
@@ -296,8 +310,8 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({
                   </div>
 
                   {/* Friendly Quote Block */}
-                  <div className="rounded-2xl bg-orange-50/75 dark:bg-stone-800/70 border border-orange-200/70 dark:border-stone-700/80 p-4 space-y-1.5">
-                    <p className="font-bricolage text-lg font-bold text-stone-900 dark:text-stone-100 leading-snug">
+                  <div className="rounded-2xl bg-orange-50/75 dark:bg-[#1C1C24] border border-orange-200/70 dark:border-[#2C2C38] p-4 space-y-1.5">
+                    <p className="font-bricolage text-lg font-bold text-[#1A1715] dark:text-[#F4F1EC] leading-snug">
                       "Leer y escribir despacio también es una forma de cuidarse."
                     </p>
                     <p className="font-code text-[11px] text-stone-500 dark:text-stone-400">
@@ -312,9 +326,9 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({
                         key={cat.id}
                         type="button"
                         onClick={() => triggerEnter(cat.id)}
-                        className="group flex items-center justify-between px-3.5 py-3 rounded-2xl bg-stone-50 dark:bg-stone-800/80 border border-stone-200/80 dark:border-stone-700 hover:border-orange-400 dark:hover:border-orange-500 hover:bg-orange-50/60 dark:hover:bg-orange-950/30 text-left transition-all active:scale-95 cursor-pointer"
+                        className="group flex items-center justify-between px-3.5 py-3 rounded-2xl bg-[#FAF7F2] dark:bg-[#1C1C24] border border-[#EAE4DC] dark:border-[#2C2C38] hover:border-orange-400 dark:hover:border-orange-500 hover:bg-orange-50/60 dark:hover:bg-orange-950/30 text-left transition-all active:scale-95 cursor-pointer"
                       >
-                        <span className="font-code text-xs font-semibold text-stone-800 dark:text-stone-100 group-hover:text-orange-700 dark:group-hover:text-orange-300 truncate">
+                        <span className="font-code text-xs font-semibold text-stone-800 dark:text-[#F4F1EC] group-hover:text-orange-700 dark:group-hover:text-orange-300 truncate">
                           #{cat.label.toLowerCase()}
                         </span>
                         <ArrowRight className="w-3.5 h-3.5 text-stone-400 group-hover:text-orange-500 group-hover:translate-x-0.5 transition-all shrink-0" />
@@ -349,11 +363,6 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({
             </div>
           </div>
         </div>
-
-        {/* Quiet helper hint below card */}
-        <p className="mt-6 font-code text-[11px] text-stone-500 dark:text-stone-400 text-center">
-          sin algoritmos · lectura tranquila · listo como app
-        </p>
       </main>
 
       {/* Bottom quiet signature */}
