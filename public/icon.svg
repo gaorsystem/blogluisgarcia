@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="pwaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B4A" />
+      <stop offset="50%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#EC4899" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#FF6B4A" flood-opacity="0.25" />
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="128" fill="#1C1917" />
+  <rect x="24" y="24" width="464" height="464" rx="104" fill="url(#pwaGrad)" filter="url(#shadow)" opacity="0.95" />
+  <g transform="translate(106, 106)" fill="#FFFFFF">
+    <!-- Playful Developer Quill & Terminal Terminal Prompt / >_ -->
+    <path d="M70 40 L180 150 L140 190 L30 80 Z" fill="#FFFFFF" opacity="0.9" />
+    <path d="M180 150 L230 200 L210 230 L150 200 Z" fill="#FFE4E6" />
+    <circle cx="240" cy="245" r="12" fill="#FFFFFF" />
+    <!-- Terminal caret -->
+    <rect x="20" y="240" width="80" height="18" rx="9" fill="#FFFFFF" opacity="0.8" />
+    <path d="M30 180 L75 210 L30 240" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  </g>
+</svg>
