@@ -50,3 +50,173 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(249, 115, 22, 0.45);
 }
+
+/* 3D Presentation Card Utilities */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Subtle Developer Dot Grid Background */
+.bg-dev-dots {
+  background-image: radial-gradient(rgba(249, 115, 22, 0.16) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .bg-dev-dots {
+  background-image: radial-gradient(rgba(251, 146, 60, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Compositor-Only Animations */
+@keyframes orbDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(32px, -24px, 0) scale(1.08);
+  }
+}
+
+@keyframes orbDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-28px, 26px, 0) scale(1.06);
+  }
+}
+
+@keyframes cardFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes cardEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes portalExit {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes feedEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes blinkCaret {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes shimmerSlide {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.animate-orb-a {
+  animation: orbDriftA 11s ease-in-out infinite;
+}
+
+.animate-orb-b {
+  animation: orbDriftB 13s ease-in-out infinite;
+}
+
+.animate-card-float {
+  animation: cardFloat 5.5s ease-in-out infinite;
+}
+
+.animate-card-enter {
+  animation: cardEnter 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-portal-exit {
+  animation: portalExit 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-feed-enter {
+  animation: feedEnter 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-caret {
+  animation: blinkCaret 1s steps(1) infinite;
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.32),
+    transparent
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  animation: shimmerSlide 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orb-a,
+  .animate-orb-b,
+  .animate-card-float,
+  .animate-card-enter,
+  .animate-portal-exit,
+  .animate-feed-enter,
+  .animate-caret,
+  .btn-shimmer::after {
+    animation: none !important;
+  }
+}

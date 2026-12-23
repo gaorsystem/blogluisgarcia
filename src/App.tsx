@@ -21,6 +21,7 @@ import { AdminLoginModal } from './components/AdminLoginModal';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { EditProfileModal } from './components/EditProfileModal';
+import { WelcomePortal } from './components/WelcomePortal';
 
 export default function App() {
   const [posts, setPosts] = useState<BlogPost[]>([]);
@@ -33,6 +34,7 @@ export default function App() {
   const [isCategoryModalOpen, setIsCategoryModalOpen] = useState(false);
   const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
   const [isEditProfileModalOpen, setIsEditProfileModalOpen] = useState(false);
+  const [showPortal, setShowPortal] = useState(true);
 
   const composerRef = useRef<HTMLDivElement>(null);
 
@@ -199,8 +201,33 @@ export default function App() {
     [posts]
   );
 
+  const handleEnterFromPortal = (category?: string) => {
+    if (category) {
+      setActiveTab(category);
+    }
+    setShowPortal(false);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
   return (
     <div className="min-h-screen bg-[#FFFDF9] dark:bg-[#121214] text-stone-900 dark:text-stone-100 flex flex-col transition-colors selection:bg-orange-200 selection:text-orange-950 dark:selection:bg-orange-950 dark:selection:text-orange-200 pb-20 sm:pb-8">
+      {/* Animated Entry Welcome Portal */}
+      {showPortal && (
+        <WelcomePortal
+          profile={profile}
+          categories={categories}
+          postsCount={posts.length}
+          totalLikes={totalLikes}
+          isDarkMode={isDarkMode}
+          onToggleDarkMode={handleToggleDarkMode}
+          onEnter={handleEnterFromPortal}
+          onOpenAdminModal={() => setIsAdminModalOpen(true)}
+        />
+      )}
+
+      {/* Main Blog Feed Wrapper */}
+      {!showPortal && (
+        <div className="flex-1 flex flex-col animate-feed-enter">
       {/* Top Admin Notice Bar (Only shown when author is logged in) */}
       {isAdmin && (
         <div className="bg-gradient-to-r from-orange-500/15 via-rose-500/15 to-amber-500/15 text-orange-900 dark:text-orange-200 border-b border-orange-200/80 dark:border-orange-800/80 text-xs py-1.5 px-4 font-code">
@@ -232,6 +259,7 @@ export default function App() {
         onToggleDarkMode={handleToggleDarkMode}
         isAdmin={isAdmin}
         onOpenAdminModal={() => setIsAdminModalOpen(true)}
+        onOpenPortal={() => setShowPortal(true)}
       />
 
       {/* Main Single Feed Column */}
@@ -415,6 +443,8 @@ export default function App() {
         onOpenAdminModal={() => setIsAdminModalOpen(true)}
         onScrollToTop={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       />
+        </div>
+      )}
 
       {/* Offline Toast Indicator */}
       <OfflineIndicator />

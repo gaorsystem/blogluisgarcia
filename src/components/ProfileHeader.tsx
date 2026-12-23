@@ -1,6 +1,6 @@
 import React from 'react';
 import { UserProfile } from '../types/journal';
-import { Edit2, Moon, Sun, Shield, ShieldCheck, Terminal, Camera } from 'lucide-react';
+import { Edit2, Moon, Sun, Shield, ShieldCheck, Sparkles, Camera, BookOpen, Heart } from 'lucide-react';
 import { PWAInstallButton } from './PWAInstallButton';
 
 interface ProfileHeaderProps {
@@ -12,6 +12,7 @@ interface ProfileHeaderProps {
   onToggleDarkMode: () => void;
   isAdmin: boolean;
   onOpenAdminModal: () => void;
+  onOpenPortal: () => void;
 }
 
 export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
@@ -23,113 +24,127 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
   onToggleDarkMode,
   isAdmin,
   onOpenAdminModal,
+  onOpenPortal,
 }) => {
   return (
-    <div className="pt-4 sm:pt-6 pb-5 px-4 sm:px-6 bg-white dark:bg-[#16161A] border-b border-stone-200/90 dark:border-stone-800 transition-colors shadow-xs">
-      <div className="max-w-xl mx-auto flex items-start justify-between gap-4">
-        {/* Left: Avatar + Details */}
-        <div className="flex items-start gap-3.5 sm:gap-4 flex-1">
-          <div
-            onClick={isAdmin ? onOpenEditProfile : undefined}
-            className={`relative group shrink-0 ${isAdmin ? 'cursor-pointer' : ''}`}
-            title={isAdmin ? 'Toca para cambiar foto y presentación' : undefined}
+    <header className="pt-4 sm:pt-6 pb-3 px-4">
+      <div className="max-w-xl mx-auto rounded-[26px] bg-white dark:bg-[#17171C] border border-stone-200/90 dark:border-stone-800 shadow-[0_12px_40px_-18px_rgba(234,88,12,0.18)] dark:shadow-[0_12px_40px_-18px_rgba(0,0,0,0.65)] overflow-hidden transition-colors">
+        {/* Warm thin top ribbon matching WelcomePortal */}
+        <div
+          aria-hidden="true"
+          className="h-1 w-full bg-gradient-to-r from-orange-500 via-rose-500 to-amber-400"
+        />
+
+        {/* Compact top utility row inside the presentation card */}
+        <div className="px-4 sm:px-5 pt-3 flex items-center justify-between gap-2">
+          <button
+            onClick={onOpenPortal}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-orange-50 dark:bg-orange-950/50 border border-orange-200/70 dark:border-orange-800/70 text-[11px] font-code font-semibold text-orange-700 dark:text-orange-300 hover:bg-orange-100 dark:hover:bg-orange-950/80 transition-all active:scale-95 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden ring-2 ring-orange-400/40 dark:ring-orange-500/30 p-0.5 bg-gradient-to-tr from-orange-400 via-rose-400 to-amber-300">
+            <Sparkles className="w-3 h-3" />
+            <span>Portada</span>
+          </button>
+
+          <div className="flex items-center gap-1.5 shrink-0">
+            <PWAInstallButton />
+
+            <button
+              onClick={onOpenAdminModal}
+              title={isAdmin ? 'Modo autor activo' : 'Acceso autor / admin'}
+              className={`p-1.5 rounded-xl transition-colors flex items-center gap-1 text-xs cursor-pointer active:scale-95 whitespace-nowrap shrink-0 ${
+                isAdmin
+                  ? 'bg-amber-100 text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 px-2'
+                  : 'text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800'
+              }`}
+            >
+              {isAdmin ? (
+                <ShieldCheck className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+              ) : (
+                <Shield className="w-4 h-4" />
+              )}
+              {isAdmin && (
+                <span className="font-code text-[11px] font-bold hidden sm:inline">admin</span>
+              )}
+            </button>
+
+            {isAdmin && (
+              <button
+                onClick={onOpenEditProfile}
+                title="Editar foto, nombre y presentación"
+                className="p-1.5 text-stone-500 hover:text-orange-600 dark:text-stone-400 dark:hover:text-orange-400 rounded-xl hover:bg-orange-50 dark:hover:bg-stone-800 transition-colors active:scale-95 cursor-pointer"
+              >
+                <Edit2 className="w-4 h-4" />
+              </button>
+            )}
+
+            <button
+              onClick={onToggleDarkMode}
+              title={isDarkMode ? 'Cambiar a modo día' : 'Cambiar a modo noche'}
+              className="p-1.5 text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100 rounded-xl hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors active:scale-95 cursor-pointer"
+            >
+              {isDarkMode ? (
+                <Sun className="w-4 h-4 text-amber-400" />
+              ) : (
+                <Moon className="w-4 h-4 text-orange-600" />
+              )}
+            </button>
+          </div>
+        </div>
+
+        {/* Main Identity Block */}
+        <div className="px-4 sm:px-5 pt-4 pb-5 flex items-start gap-4">
+          <div
+            onClick={isAdmin ? onOpenEditProfile : onOpenPortal}
+            className="relative group shrink-0 cursor-pointer"
+            title={isAdmin ? 'Cambiar foto y presentación' : 'Abrir tarjeta de presentación'}
+          >
+            <div className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-2xl p-[3px] bg-gradient-to-tr from-orange-500 via-rose-500 to-amber-300 shadow-md shadow-orange-500/15 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-[-2deg]">
               <img
                 src={profile.avatar}
                 alt={profile.name}
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover rounded-[14px]"
+                className="w-full h-full object-cover rounded-[13px] bg-stone-100 dark:bg-stone-800"
               />
             </div>
 
             {isAdmin && (
-              <div className="absolute inset-0 bg-stone-900/30 rounded-2xl flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+              <div className="absolute inset-0 bg-stone-950/40 rounded-2xl flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                 <Camera className="w-4 h-4 text-white drop-shadow" />
               </div>
             )}
-
-            <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-white dark:border-stone-900 flex items-center justify-center text-[10px] text-white">
-              ⚡
-            </div>
           </div>
 
-          <div className="flex-1 min-w-0">
-            <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="font-bricolage text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-100 tracking-tight">
-                  {profile.name}
-                </h1>
-                <span className="text-xs text-orange-600 dark:text-orange-400 font-code font-medium bg-orange-50 dark:bg-orange-950/60 px-1.5 py-0.5 rounded-md border border-orange-200/60 dark:border-orange-800/60">
-                  @{profile.handle}
-                </span>
-              </div>
+          <div className="flex-1 min-w-0 space-y-1.5">
+            <div className="flex items-baseline gap-2 flex-wrap">
+              <h1 className="font-bricolage text-xl sm:text-2xl font-extrabold text-stone-900 dark:text-stone-50 tracking-tight">
+                {profile.name}
+              </h1>
+              <span className="text-xs text-orange-600 dark:text-orange-400 font-code font-medium">
+                @{profile.handle}
+              </span>
+            </div>
 
-              {/* Bio / Presentation text */}
-              <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300 mt-1.5 leading-relaxed font-sans">
-                {profile.bio}
-              </p>
+            <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed font-sans">
+              {profile.bio}
+            </p>
 
-              {/* Developer Stats bar with JetBrains Mono */}
-              <div className="flex items-center gap-3 text-xs text-stone-500 dark:text-stone-400 mt-2.5 font-code">
-                <span className="flex items-center gap-1">
-                  <span className="font-bold text-stone-800 dark:text-stone-200">{postsCount}</span>
-                  <span className="text-[11px]">posts</span>
-                </span>
-                <span>·</span>
-                <span className="flex items-center gap-1">
-                  <span className="font-bold text-rose-600 dark:text-rose-400">{totalLikes}</span>
-                  <span className="text-[11px]">likes</span>
-                </span>
-                <span>·</span>
-                <span className="text-[11px] text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                  <Terminal className="w-3 h-3" />
-                  <span>pwa online</span>
-                </span>
-              </div>
+            {/* Clean unboxed stats row */}
+            <div className="pt-1 flex items-center gap-4 text-xs text-stone-500 dark:text-stone-400 font-code tabular-nums">
+              <span className="flex items-center gap-1.5">
+                <BookOpen className="w-3.5 h-3.5 text-orange-500" />
+                <strong className="text-stone-900 dark:text-stone-100">{postsCount}</strong>
+                <span>posts</span>
+              </span>
+              <span aria-hidden="true">·</span>
+              <span className="flex items-center gap-1.5">
+                <Heart className="w-3.5 h-3.5 text-rose-500" />
+                <strong className="text-stone-900 dark:text-stone-100">{totalLikes}</strong>
+                <span>likes</span>
+              </span>
             </div>
           </div>
-        </div>
-
-        {/* Right: PWA Install + Theme toggle + Admin Trigger */}
-        <div className="flex items-center gap-1.5 shrink-0">
-          <PWAInstallButton />
-
-          {/* Admin badge / login button */}
-          <button
-            onClick={onOpenAdminModal}
-            title={isAdmin ? 'Modo autor activo' : 'Acceso autor / admin'}
-            className={`p-1.5 rounded-xl transition-colors flex items-center gap-1 text-xs cursor-pointer active:scale-95 ${
-              isAdmin
-                ? 'bg-amber-100 text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 px-2'
-                : 'text-stone-400 hover:text-stone-700 dark:hover:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800'
-            }`}
-          >
-            {isAdmin ? <ShieldCheck className="w-4 h-4 text-amber-600" /> : <Shield className="w-4 h-4" />}
-            {isAdmin && <span className="font-code text-[11px] font-bold hidden sm:inline">ADMIN</span>}
-          </button>
-
-          {/* Edit Profile pencil ONLY if admin */}
-          {isAdmin && (
-            <button
-              onClick={onOpenEditProfile}
-              title="Editar foto, nombre y presentación"
-              className="p-1.5 text-stone-500 hover:text-orange-600 dark:text-stone-400 dark:hover:text-orange-400 rounded-xl hover:bg-orange-50 dark:hover:bg-stone-800 transition-colors active:scale-95 cursor-pointer"
-            >
-              <Edit2 className="w-4 h-4" />
-            </button>
-          )}
-
-          {/* Day / Night Theme Switch */}
-          <button
-            onClick={onToggleDarkMode}
-            title={isDarkMode ? 'Cambiar a modo día' : 'Cambiar a modo noche'}
-            className="p-1.5 text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100 rounded-xl hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors active:scale-95 cursor-pointer"
-          >
-            {isDarkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-indigo-400" />}
-          </button>
         </div>
       </div>
-    </div>
+    </header>
   );
 };
