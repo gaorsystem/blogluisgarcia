@@ -7,9 +7,11 @@ import {
   Video,
   Link2,
   Upload,
+  Loader2,
 } from 'lucide-react';
 import { BlogCategory, UserProfile } from '../types/journal';
 import { PostMediaEmbed } from './PostMediaEmbed';
+import { uploadMediaImage } from '../lib/supabase';
 
 export interface ComposerPayload {
   content: string;
@@ -53,6 +55,8 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({
   const [linkLabel, setLinkLabel] = useState<string>('');
   const [activePanel, setActivePanel] = useState<AttachmentPanel>('none');
   const [tagInput, setTagInput] = useState('');
+  const [isUploadingImage, setIsUploadingImage] = useState(false);
+  const [uploadError, setUploadError] = useState('');
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -66,32 +70,21 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({
     setActivePanel((prev) => (prev === panel ? 'none' : panel));
   };
 
-  const handleImageFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file || !file.type.startsWith('image/')) return;
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      const img = new Image();
-      img.onload = () => {
-        const canvas = document.createElement('canvas');
-        const maxWidth = 960;
-        let { width, height } = img;
-        if (width > maxWidth) {
-          height = Math.round((height * maxWidth) / width);
-          width = maxWidth;
-        }
-        canvas.width = width;
-        canvas.height = height;
-        const ctx = canvas.getContext('2d');
-        if (ctx) {
-          ctx.drawImage(img, 0, 0, width, height);
-          setSelectedImage(canvas.toDataURL('image/jpeg', 0.84));
-          setImageUrlInput('');
-        }
-      };
-      img.src = ev.target?.result as string;
-    };
-    reader.readAsDataURL(file);
+    e.target.value = '';
+    if (!file) return;
+    setUploadError('');
+    setIsUploadingImage(true);
+    try {
+      const { url } = await uploadMediaImage(file, 'posts');
+      setSelectedImage(url);
+      setImageUrlInput('');
+    } catch (err) {
+      setUploadError(err instanceof Error ? err.message : 'No se pudo subir la imagen.');
+    } finally {
+      setIsUploadingImage(false);
+    }
   };
 
   const handlePublish = (e: React.FormEvent) => {
@@ -207,16 +200,21 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({
             <div className="flex items-center gap-2 flex-wrap">
               <button
                 type="button"
+                disabled={isUploadingImage}
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFFDF9] dark:bg-[#131E2E] border border-[#DFD8CB] dark:border-[#2A3F5B] text-[#16243B] dark:text-[#E9EFF6] font-code font-medium hover:border-[#6B86A1] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFFDF9] dark:bg-[#131E2E] border border-[#DFD8CB] dark:border-[#2A3F5B] text-[#16243B] dark:text-[#E9EFF6] font-code font-medium hover:border-[#6B86A1] transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait"
               >
-                <Upload className="w-3.5 h-3.5 text-[#4F6A85] dark:text-[#93ABC4]" />
-                <span>Subir foto</span>
+                {isUploadingImage ? (
+                  <Loader2 className="w-3.5 h-3.5 text-[#4F6A85] dark:text-[#93ABC4] animate-spin" />
+                ) : (
+                  <Upload className="w-3.5 h-3.5 text-[#4F6A85] dark:text-[#93ABC4]" />
+                )}
+                <span>{isUploadingImage ? 'Subiendo...' : 'Subir foto'}</span>
               </button>
               <input
                 ref={fileInputRef}
                 type="file"
-                accept="image/*"
+                accept="image/jpeg,image/png,image/webp,image/gif"
                 onChange={handleImageFileUpload}
                 className="hidden"
               />
@@ -227,6 +225,7 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({
                   onClick={() => {
                     setSelectedImage(img.url);
                     setImageUrlInput('');
+                    setUploadError('');
                   }}
                   className={`px-2.5 py-1.5 rounded-xl border font-code transition-colors cursor-pointer ${
                     selectedImage === img.url
@@ -238,12 +237,18 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({
                 </button>
               ))}
             </div>
+            {uploadError && (
+              <p className="text-[11px] font-medium text-[#2C425B] dark:text-[#C5D5E6]">
+                {uploadError}
+              </p>
+            )}
             <input
               type="url"
               value={imageUrlInput}
               onChange={(e) => {
                 setImageUrlInput(e.target.value);
                 setSelectedImage(e.target.value.trim());
+                setUploadError('');
               }}
               placeholder="O pega la URL de una imagen (https://...)"
               className="w-full px-3 py-2 rounded-xl bg-[#FFFDF9] dark:bg-[#131E2E] border border-[#DFD8CB] dark:border-[#2A3F5B] text-xs font-code text-[#16243B] dark:text-[#E9EFF6] focus:outline-none focus:ring-2 focus:ring-[#4F6A85]/40"
@@ -363,7 +368,7 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({
 
             <button
               type="submit"
-              disabled={!content.trim() && !hasAnyAttachment}
+              disabled={isUploadingImage || (!content.trim() && !hasAnyAttachment)}
               className="ml-1 flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-[#F7F3EB] dark:text-[#0D1522] bg-[#16243B] dark:bg-[#DCE6F0] hover:opacity-90 rounded-full transition-all shadow-sm active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed font-code cursor-pointer"
             >
               <Send className="w-3.5 h-3.5" />

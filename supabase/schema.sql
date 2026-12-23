@@ -146,3 +146,40 @@ values
   ('diario', 'Diario', 2),
   ('ensayo', 'Ensayos', 3)
 on conflict (id) do nothing;
+
+-- 9) STORAGE PÚBLICO PARA IMÁGENES (posts y avatar del perfil)
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values (
+  'media',
+  'media',
+  true,
+  5242880,
+  array['image/jpeg', 'image/png', 'image/webp', 'image/gif']
+)
+on conflict (id) do update
+set
+  public = true,
+  file_size_limit = 5242880,
+  allowed_mime_types = array['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+
+drop policy if exists "Lectura publica media" on storage.objects;
+create policy "Lectura publica media"
+  on storage.objects for select
+  using (bucket_id = 'media');
+
+drop policy if exists "Subida media" on storage.objects;
+create policy "Subida media"
+  on storage.objects for insert
+  with check (bucket_id = 'media');
+
+drop policy if exists "Actualizacion media" on storage.objects;
+create policy "Actualizacion media"
+  on storage.objects for update
+  using (bucket_id = 'media')
+  with check (bucket_id = 'media');
+
+drop policy if exists "Eliminacion media" on storage.objects;
+create policy "Eliminacion media"
+  on storage.objects for delete
+  using (bucket_id = 'media');
+

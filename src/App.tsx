@@ -23,6 +23,7 @@ import {
   upsertProfileRemote,
   syncCategoriesRemote,
   subscribeToRealtime,
+  removeRealtimeChannel,
 } from './lib/supabase';
 import { ProfileHeader } from './components/ProfileHeader';
 import { FeedComposer, ComposerPayload } from './components/FeedComposer';
@@ -51,6 +52,7 @@ export default function App() {
   const [showIntro, setShowIntro] = useState(true);
 
   const composerRef = useRef<HTMLDivElement>(null);
+  const isSavingProfileRef = useRef(false);
 
   const syncFromSupabase = async () => {
     if (!isSupabaseConfigured) return;
@@ -65,7 +67,7 @@ export default function App() {
       setCategories(remote.categories);
       saveStoredCategories(remote.categories);
     }
-    if (remote.profile) {
+    if (remote.profile && !isSavingProfileRef.current) {
       setProfile(remote.profile);
       saveStoredProfile(remote.profile);
     }
@@ -95,10 +97,19 @@ export default function App() {
         onCategoriesChange: () => void syncFromSupabase(),
         onProfileChange: () => void syncFromSupabase(),
       });
-      return () => {
-        if (channel) {
-          void channel.unsubscribe();
+
+      const handleFocusSync = () => {
+        if (document.visibilityState === 'visible') {
+          void syncFromSupabase();
         }
+      };
+      window.addEventListener('focus', handleFocusSync);
+      document.addEventListener('visibilitychange', handleFocusSync);
+
+      return () => {
+        window.removeEventListener('focus', handleFocusSync);
+        document.removeEventListener('visibilitychange', handleFocusSync);
+        removeRealtimeChannel(channel);
       };
     }
   }, []);
@@ -122,12 +133,36 @@ export default function App() {
     saveStoredPosts(newPosts);
   };
 
-  const handleUpdateProfile = (newProfile: UserProfile) => {
-    setProfile(newProfile);
-    saveStoredProfile(newProfile);
+  const handleUpdateProfile = async (
+    newProfile: UserProfile
+  ): Promise<{ ok: boolean; error?: string }> => {
     if (isSupabaseConfigured) {
-      void upsertProfileRemote(newProfile);
+      isSavingProfileRef.current = true;
+      try {
+        const result = await upsertProfileRemote(newProfile);
+        if (!result.ok) {
+          return {
+            ok: false,
+            error: `Error al guardar en Supabase: ${result.error || 'revisa tus tablas y permisos.'}`,
+          };
+        }
+        setProfile(newProfile);
+        saveStoredProfile(newProfile);
+        return { ok: true };
+      } finally {
+        isSavingProfileRef.current = false;
+      }
     }
+
+    setProfile(newProfile);
+    const savedLocally = saveStoredProfile(newProfile);
+    if (!savedLocally) {
+      return {
+        ok: false,
+        error: 'No se pudo guardar localmente (imagen muy pesada o almacenamiento lleno).',
+      };
+    }
+    return { ok: true };
   };
 
   const handleSaveCategories = (updatedCategories: BlogCategory[]) => {

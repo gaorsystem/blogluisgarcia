@@ -109,10 +109,14 @@ export function getStoredProfile(): UserProfile {
   return DEFAULT_PROFILE;
 }
 
-export function saveStoredProfile(profile: UserProfile): void {
+export function saveStoredProfile(profile: UserProfile): boolean {
   try {
     localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
-  } catch (err) {}
+    return true;
+  } catch (err) {
+    console.error('Error saving profile locally (storage quota may be full):', err);
+    return false;
+  }
 }
 
 export function getStoredCategories(): BlogCategory[] {

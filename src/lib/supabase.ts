@@ -2,7 +2,12 @@ import { createClient, SupabaseClient, RealtimeChannel } from '@supabase/supabas
 import { BlogCategory, BlogPost, UserProfile, SocialLinks } from '../types/journal';
 
 const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim() || '';
-const supabaseAnonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() || '';
+const supabaseAnonKey =
+  (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() ||
+  (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined)?.trim() ||
+  '';
+
+export const MEDIA_BUCKET = 'media';
 
 export const isSupabaseConfigured: boolean = Boolean(
   supabaseUrl &&
@@ -115,8 +120,13 @@ export async function fetchAllRemoteData(
   }
 }
 
-export async function upsertPostRemote(post: BlogPost): Promise<boolean> {
-  if (!supabase) return false;
+export interface RemoteResult {
+  ok: boolean;
+  error?: string;
+}
+
+export async function upsertPostRemote(post: BlogPost): Promise<RemoteResult> {
+  if (!supabase) return { ok: false, error: 'Supabase no está configurado.' };
   const { error } = await supabase.from('posts').upsert({
     id: post.id,
     content: post.content,
@@ -131,19 +141,19 @@ export async function upsertPostRemote(post: BlogPost): Promise<boolean> {
   });
   if (error) {
     console.error('Supabase upsert post error:', error);
-    return false;
+    return { ok: false, error: error.message };
   }
-  return true;
+  return { ok: true };
 }
 
-export async function deletePostRemote(postId: string): Promise<boolean> {
-  if (!supabase) return false;
+export async function deletePostRemote(postId: string): Promise<RemoteResult> {
+  if (!supabase) return { ok: false, error: 'Supabase no está configurado.' };
   const { error } = await supabase.from('posts').delete().eq('id', postId);
   if (error) {
     console.error('Supabase delete post error:', error);
-    return false;
+    return { ok: false, error: error.message };
   }
-  return true;
+  return { ok: true };
 }
 
 export async function adjustPostLikeRemote(postId: string, delta: number): Promise<number | null> {
@@ -159,25 +169,28 @@ export async function adjustPostLikeRemote(postId: string, delta: number): Promi
   return typeof data === 'number' ? data : null;
 }
 
-export async function upsertProfileRemote(profile: UserProfile): Promise<boolean> {
-  if (!supabase) return false;
-  const { error } = await supabase.from('profiles').upsert({
-    id: 'main',
-    name: profile.name,
-    handle: profile.handle,
-    bio: profile.bio,
-    avatar: profile.avatar || '',
-    socials: profile.socials || {},
-  });
+export async function upsertProfileRemote(profile: UserProfile): Promise<RemoteResult> {
+  if (!supabase) return { ok: false, error: 'Supabase no está configurado.' };
+  const { error } = await supabase.from('profiles').upsert(
+    {
+      id: 'main',
+      name: profile.name,
+      handle: profile.handle,
+      bio: profile.bio,
+      avatar: profile.avatar || '',
+      socials: profile.socials || {},
+    },
+    { onConflict: 'id' }
+  );
   if (error) {
     console.error('Supabase upsert profile error:', error);
-    return false;
+    return { ok: false, error: error.message };
   }
-  return true;
+  return { ok: true };
 }
 
-export async function syncCategoriesRemote(categories: BlogCategory[]): Promise<boolean> {
-  if (!supabase) return false;
+export async function syncCategoriesRemote(categories: BlogCategory[]): Promise<RemoteResult> {
+  if (!supabase) return { ok: false, error: 'Supabase no está configurado.' };
   try {
     const existingRes = await supabase.from('categories').select('id');
     const keepIds = new Set(categories.map((c) => c.id));
@@ -186,7 +199,10 @@ export async function syncCategoriesRemote(categories: BlogCategory[]): Promise<
         .map((r: { id: string }) => r.id)
         .filter((id) => !keepIds.has(id));
       if (toDelete.length > 0) {
-        await supabase.from('categories').delete().in('id', toDelete);
+        const { error: delError } = await supabase.from('categories').delete().in('id', toDelete);
+        if (delError) {
+          console.error('Supabase delete categories error:', delError);
+        }
       }
     }
 
@@ -198,12 +214,13 @@ export async function syncCategoriesRemote(categories: BlogCategory[]): Promise<
     const { error } = await supabase.from('categories').upsert(rows);
     if (error) {
       console.error('Supabase sync categories error:', error);
-      return false;
+      return { ok: false, error: error.message };
     }
-    return true;
+    return { ok: true };
   } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Error sincronizando categorías.';
     console.error('Supabase sync categories error:', err);
-    return false;
+    return { ok: false, error: msg };
   }
 }
 
@@ -215,7 +232,7 @@ export function subscribeToRealtime(handlers: {
   if (!supabase) return null;
 
   return supabase
-    .channel('tintero-realtime-feed')
+    .channel('adentro-escampa-realtime')
     .on('postgres_changes', { event: '*', schema: 'public', table: 'posts' }, () => {
       handlers.onPostsChange();
     })
@@ -227,3 +244,105 @@ export function subscribeToRealtime(handlers: {
     })
     .subscribe();
 }
+
+export function removeRealtimeChannel(channel: RealtimeChannel | null): void {
+  if (!supabase || !channel) return;
+  void supabase.removeChannel(channel);
+}
+
+const ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
+const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
+
+function compressImage(
+  file: File,
+  maxDimension: number,
+  quality: number
+): Promise<{ blob: Blob; dataUrl: string }> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('No se pudo leer la imagen.'));
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Archivo de imagen inválido.'));
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        let { width, height } = img;
+        if (width > height) {
+          if (width > maxDimension) {
+            height = Math.round((height * maxDimension) / width);
+            width = maxDimension;
+          }
+        } else if (height > maxDimension) {
+          width = Math.round((width * maxDimension) / height);
+          height = maxDimension;
+        }
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          reject(new Error('No se pudo procesar la imagen.'));
+          return;
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+        const dataUrl = canvas.toDataURL('image/jpeg', quality);
+        canvas.toBlob(
+          (blob) => {
+            if (!blob) {
+              reject(new Error('No se pudo comprimir la imagen.'));
+              return;
+            }
+            resolve({ blob, dataUrl });
+          },
+          'image/jpeg',
+          quality
+        );
+      };
+      img.src = ev.target?.result as string;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+export async function uploadMediaImage(
+  file: File,
+  folder: 'posts' | 'avatars'
+): Promise<{ url: string; source: 'storage' | 'local' }> {
+  if (!ALLOWED_IMAGE_TYPES.has(file.type)) {
+    throw new Error('Usa una imagen JPG, PNG, WEBP o GIF.');
+  }
+  if (file.size > MAX_UPLOAD_BYTES) {
+    throw new Error('La imagen supera el límite de 10 MB.');
+  }
+
+  const maxDim = folder === 'avatars' ? 400 : 1280;
+  const quality = folder === 'avatars' ? 0.88 : 0.84;
+  const { blob, dataUrl } = await compressImage(file, maxDim, quality);
+
+  if (supabase) {
+    const uniqueSuffix =
+      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+    const filePath = `${folder}/${Date.now()}-${uniqueSuffix}.jpg`;
+
+    const { error: uploadError } = await supabase.storage
+      .from(MEDIA_BUCKET)
+      .upload(filePath, blob, {
+        contentType: 'image/jpeg',
+        cacheControl: '31536000',
+        upsert: false,
+      });
+
+    if (!uploadError) {
+      const { data } = supabase.storage.from(MEDIA_BUCKET).getPublicUrl(filePath);
+      if (data?.publicUrl) {
+        return { url: data.publicUrl, source: 'storage' };
+      }
+    } else {
+      console.error('Supabase Storage upload error:', uploadError);
+    }
+  }
+
+  return { url: dataUrl, source: 'local' };
+}
+

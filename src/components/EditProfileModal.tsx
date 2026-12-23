@@ -1,12 +1,13 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { X, Camera, Save, User, AlertCircle, Share2 } from 'lucide-react';
+import { X, Camera, Save, User, AlertCircle, Share2, Loader2 } from 'lucide-react';
 import { UserProfile, SocialLinks } from '../types/journal';
+import { uploadMediaImage } from '../lib/supabase';
 
 interface EditProfileModalProps {
   isOpen: boolean;
   onClose: () => void;
   profile: UserProfile;
-  onSaveProfile: (updated: UserProfile) => void;
+  onSaveProfile: (updated: UserProfile) => Promise<{ ok: boolean; error?: string }> | void;
 }
 
 const PRESET_AVATARS = [
@@ -39,6 +40,8 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
   const [socials, setSocials] = useState<SocialLinks>(profile.socials || {});
   const [showSocials, setShowSocials] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -55,56 +58,32 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
 
   if (!isOpen) return null;
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
 
-    if (!file.type.startsWith('image/')) {
-      setErrorMsg('Por favor selecciona un archivo de imagen (PNG, JPG, WEBP).');
-      return;
+    setErrorMsg('');
+    setIsUploadingAvatar(true);
+    try {
+      const { url } = await uploadMediaImage(file, 'avatars');
+      setAvatar(url);
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error
+          ? err.message
+          : 'Por favor selecciona un archivo de imagen (JPG, PNG, WEBP o GIF).'
+      );
+    } finally {
+      setIsUploadingAvatar(false);
     }
-
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      const img = new Image();
-      img.onload = () => {
-        const canvas = document.createElement('canvas');
-        const maxDim = 320;
-        let width = img.width;
-        let height = img.height;
-
-        if (width > height) {
-          if (width > maxDim) {
-            height = Math.round((height * maxDim) / width);
-            width = maxDim;
-          }
-        } else {
-          if (height > maxDim) {
-            width = Math.round((width * maxDim) / height);
-            height = maxDim;
-          }
-        }
-
-        canvas.width = width;
-        canvas.height = height;
-        const ctx = canvas.getContext('2d');
-        if (ctx) {
-          ctx.drawImage(img, 0, 0, width, height);
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
-          setAvatar(dataUrl);
-          setErrorMsg('');
-        }
-      };
-      img.src = event.target?.result as string;
-    };
-    reader.readAsDataURL(file);
   };
 
   const handleSocialChange = (key: keyof SocialLinks, value: string) => {
     setSocials((prev) => ({ ...prev, [key]: value }));
   };
 
-  const handleSave = (e: React.FormEvent) => {
+  const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) {
       setErrorMsg('El nombre no puede estar vacío.');
@@ -117,14 +96,28 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
       if (val) cleanedSocials[key] = val;
     });
 
-    onSaveProfile({
-      name: name.trim(),
-      handle: handle.trim().replace(/^@/, '') || 'luisgarcia',
-      bio: bio.trim(),
-      avatar: avatar || profile.avatar,
-      socials: cleanedSocials,
-    });
-    onClose();
+    setErrorMsg('');
+    setIsSaving(true);
+    try {
+      const result = await onSaveProfile({
+        name: name.trim(),
+        handle: handle.trim().replace(/^@/, '') || 'luisgarcia',
+        bio: bio.trim(),
+        avatar: avatar || profile.avatar,
+        socials: cleanedSocials,
+      });
+      if (result && !result.ok) {
+        setErrorMsg(
+          result.error || 'No se pudo guardar el perfil en Supabase. Revisa las tablas y políticas RLS.'
+        );
+        return;
+      }
+      onClose();
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'No se pudo guardar el perfil.');
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   return (
@@ -186,16 +179,21 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
               </p>
               <button
                 type="button"
+                disabled={isUploadingAvatar}
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold text-[#2C425B] dark:text-[#C5D5E6] bg-[#EDF2F6] dark:bg-[#1A293D] border border-[#CDD9E5] dark:border-[#2A3F5B] rounded-lg hover:bg-[#E1E9F1] dark:hover:bg-[#22354E] transition-colors cursor-pointer active:scale-95"
+                className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold text-[#2C425B] dark:text-[#C5D5E6] bg-[#EDF2F6] dark:bg-[#1A293D] border border-[#CDD9E5] dark:border-[#2A3F5B] rounded-lg hover:bg-[#E1E9F1] dark:hover:bg-[#22354E] transition-colors cursor-pointer active:scale-95 disabled:opacity-60 disabled:cursor-wait"
               >
-                <Camera className="w-3.5 h-3.5" />
-                <span>Subir foto nueva</span>
+                {isUploadingAvatar ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <Camera className="w-3.5 h-3.5" />
+                )}
+                <span>{isUploadingAvatar ? 'Subiendo...' : 'Subir foto nueva'}</span>
               </button>
               <input
                 ref={fileInputRef}
                 type="file"
-                accept="image/*"
+                accept="image/jpeg,image/png,image/webp,image/gif"
                 onChange={handleFileChange}
                 className="hidden"
               />
@@ -332,10 +330,11 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
             </button>
             <button
               type="submit"
-              className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-[#F7F3EB] dark:text-[#0D1522] bg-[#16243B] dark:bg-[#DCE6F0] hover:opacity-90 rounded-xl transition-opacity shadow-sm active:scale-95 cursor-pointer font-code"
+              disabled={isUploadingAvatar || isSaving}
+              className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-[#F7F3EB] dark:text-[#0D1522] bg-[#16243B] dark:bg-[#DCE6F0] hover:opacity-90 rounded-xl transition-opacity shadow-sm active:scale-95 cursor-pointer font-code disabled:opacity-50 disabled:cursor-wait"
             >
-              <Save className="w-3.5 h-3.5" />
-              <span>Guardar Perfil</span>
+              {isSaving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
+              <span>{isSaving ? 'Guardando...' : 'Guardar Perfil'}</span>
             </button>
           </div>
         </form>
