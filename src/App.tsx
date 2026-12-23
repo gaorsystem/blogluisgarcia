@@ -351,7 +351,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F3EB] dark:bg-[#0D1522] text-[#16243B] dark:text-[#E9EFF6] bg-calm-dots flex flex-col transition-colors selection:bg-[#D5E1EC] selection:text-[#16243B] dark:selection:bg-[#2C4563] dark:selection:text-[#F0F4F8] pb-20 sm:pb-8">
+    <div className="min-h-screen bg-calm-canvas text-[#0F2340] dark:text-[#EEF4FA] flex flex-col transition-colors selection:bg-[#CBE4F2] selection:text-[#0F2340] dark:selection:bg-[#1E4F73] dark:selection:text-[#F0F7FC] pb-20 sm:pb-8">
       {/* Streaming-style Cinematic Intro */}
       {showIntro && (
         <CinematicIntro
@@ -473,10 +473,10 @@ export default function App() {
             <button
               type="button"
               onClick={() => setActiveTab('all')}
-              className={`px-3 py-1.5 rounded-full whitespace-nowrap transition-all active:scale-95 cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-full whitespace-nowrap transition-all active:scale-95 cursor-pointer ${
                 activeTab === 'all'
-                  ? 'bg-[#16243B] dark:bg-[#DCE6F0] text-[#F7F3EB] dark:text-[#0D1522] font-bold shadow-xs'
-                  : 'text-[#3B526B] dark:text-[#A8BCCD] bg-[#EFEAE0] dark:bg-[#19273B] border border-transparent dark:border-[#24364F] hover:bg-[#E4DDD0] dark:hover:bg-[#21334B]'
+                  ? 'cta-ocean text-[#F6F2E9] dark:text-[#0B1626] font-bold shadow-sm shadow-[#1C5D88]/20'
+                  : 'text-[#2C455F] dark:text-[#B5CEE3] bg-[#FFFDF9]/85 dark:bg-[#131F32]/90 border border-[#D4E1EA] dark:border-[#243955] hover:border-[#2274A5] dark:hover:border-[#64B5D6]'
               }`}
             >
               #todo ({posts.length})
@@ -489,10 +489,10 @@ export default function App() {
                   type="button"
                   key={cat.id}
                   onClick={() => setActiveTab(cat.id)}
-                  className={`px-3 py-1.5 rounded-full whitespace-nowrap transition-all active:scale-95 cursor-pointer ${
+                  className={`px-3.5 py-1.5 rounded-full whitespace-nowrap transition-all active:scale-95 cursor-pointer ${
                     activeTab === cat.id
-                      ? 'bg-[#16243B] dark:bg-[#DCE6F0] text-[#F7F3EB] dark:text-[#0D1522] font-bold shadow-xs'
-                      : 'text-[#3B526B] dark:text-[#A8BCCD] bg-[#EFEAE0] dark:bg-[#19273B] border border-transparent dark:border-[#24364F] hover:bg-[#E4DDD0] dark:hover:bg-[#21334B]'
+                      ? 'cta-ocean text-[#F6F2E9] dark:text-[#0B1626] font-bold shadow-sm shadow-[#1C5D88]/20'
+                      : 'text-[#2C455F] dark:text-[#B5CEE3] bg-[#FFFDF9]/85 dark:bg-[#131F32]/90 border border-[#D4E1EA] dark:border-[#243955] hover:border-[#2274A5] dark:hover:border-[#64B5D6]'
                   }`}
                 >
                   #{cat.label.toLowerCase()} ({count})
@@ -503,10 +503,10 @@ export default function App() {
             <button
               type="button"
               onClick={() => setActiveTab('saved')}
-              className={`px-3 py-1.5 rounded-full whitespace-nowrap transition-all flex items-center gap-1 active:scale-95 cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-full whitespace-nowrap transition-all flex items-center gap-1 active:scale-95 cursor-pointer ${
                 activeTab === 'saved'
-                  ? 'bg-[#354F6B] dark:bg-[#9BB5CE] text-[#F7F3EB] dark:text-[#0D1522] font-bold shadow-xs'
-                  : 'text-[#3B526B] dark:text-[#A8BCCD] bg-[#EFEAE0] dark:bg-[#19273B] border border-transparent dark:border-[#24364F] hover:bg-[#E4DDD0] dark:hover:bg-[#21334B]'
+                  ? 'bg-gradient-to-r from-[#1A5D6C] to-[#1F7A6B] dark:from-[#80D0DF] dark:to-[#7CD5C5] text-[#F6F2E9] dark:text-[#0B1626] font-bold shadow-sm'
+                  : 'text-[#2C455F] dark:text-[#B5CEE3] bg-[#FFFDF9]/85 dark:bg-[#131F32]/90 border border-[#D4E1EA] dark:border-[#243955] hover:border-[#1F7A6B] dark:hover:border-[#7CD5C5]'
               }`}
             >
               <Bookmark className="w-3 h-3" />
@@ -529,9 +529,10 @@ export default function App() {
               )}
             </div>
           ) : (
-            filteredPosts.map((post) => (
+            filteredPosts.map((post, idx) => (
               <FeedPostCard
                 key={post.id}
+                index={idx}
                 post={post}
                 profile={profile}
                 categories={categories}

@@ -190,59 +190,59 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
           handleSkip();
         }
       }}
-      className={`fixed inset-0 z-[100] flex items-center justify-center bg-[#F7F3EB] dark:bg-[#0D1522] text-[#16243B] dark:text-[#E9EFF6] overflow-hidden select-none cursor-pointer transition-colors ${
+      className={`fixed inset-0 z-[100] flex items-center justify-center bg-[#F6F2E9] dark:bg-[#0B1626] text-[#0F2340] dark:text-[#EEF4FA] overflow-hidden select-none cursor-pointer transition-colors ${
         phase === 'exit' ? 'animate-cinema-exit-slow' : ''
       }`}
     >
-      {/* Calm misty radial atmosphere matching portada */}
+      {/* Luminous rain-clearing radial atmosphere */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 68% 55% at 50% 50%, rgba(111,138,166,0.18) 0%, rgba(79,106,133,0.08) 42%, transparent 76%)',
+            'radial-gradient(ellipse 68% 55% at 28% 24%, rgba(34,116,165,0.20) 0%, transparent 60%), radial-gradient(ellipse 62% 52% at 76% 74%, rgba(33,138,122,0.16) 0%, transparent 62%)',
         }}
       />
 
-      {/* Subtle breathing slate-blue dot matrix */}
+      {/* Subtle breathing cerulean dot matrix */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 animate-intro-grid bg-calm-dots"
         style={{
           maskImage:
-            'radial-gradient(ellipse 58% 48% at 50% 50%, black 20%, transparent 78%)',
+            'radial-gradient(ellipse 62% 52% at 50% 50%, black 22%, transparent 80%)',
           WebkitMaskImage:
-            'radial-gradient(ellipse 58% 48% at 50% 50%, black 20%, transparent 78%)',
+            'radial-gradient(ellipse 62% 52% at 50% 50%, black 22%, transparent 80%)',
         }}
       />
 
       {/* Slow ambient light curtain */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 h-44 bg-gradient-to-b from-transparent via-[#6F8AA6]/[0.10] dark:via-[#9BB5CE]/[0.07] to-transparent animate-intro-scan-slow"
+        className="pointer-events-none absolute inset-x-0 h-44 bg-gradient-to-b from-transparent via-[#2274A5]/[0.11] dark:via-[#64B5D6]/[0.09] to-transparent animate-intro-scan-slow"
       />
 
       {/* Velvety horizontal flare on Act 2 */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[1.5px] bg-gradient-to-r from-transparent via-[#5B7692]/75 dark:via-[#B8CCE0]/80 to-transparent blur-[1px] ${
+        className={`pointer-events-none absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[2px] bg-gradient-to-r from-transparent via-[#2274A5]/80 dark:via-[#7AC7E0]/85 to-transparent blur-[1px] ${
           phase === 'reveal' ? 'animate-cinema-flare-slow' : 'opacity-0'
         }`}
       />
 
-      {/* Deep misty bloom behind typography */}
+      {/* Deep luminous bloom behind typography */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute w-[560px] max-w-[92vw] h-[260px] rounded-full blur-3xl transition-all duration-[1600ms] ease-out ${
+        className={`pointer-events-none absolute w-[580px] max-w-[92vw] h-[280px] rounded-full blur-3xl transition-all duration-[1600ms] ease-out ${
           phase === 'reveal'
-            ? 'opacity-65 scale-105'
+            ? 'opacity-75 scale-105'
             : phase === 'exit'
             ? 'opacity-0 scale-150'
-            : 'opacity-35 scale-90'
+            : 'opacity-40 scale-90'
         }`}
         style={{
           background:
-            'radial-gradient(circle, rgba(124,150,176,0.34) 0%, rgba(45,68,94,0.14) 50%, transparent 76%)',
+            'radial-gradient(circle, rgba(34,116,165,0.28) 0%, rgba(33,138,122,0.16) 46%, transparent 76%)',
         }}
       />
 
@@ -261,7 +261,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
             {(!line1Complete || !showLine2) && (
               <span
                 aria-hidden="true"
-                className="inline-block w-[3px] h-[1.05em] align-middle ml-1.5 rounded-full bg-[#4F6A85] dark:bg-[#93ABC4] animate-caret-glow"
+                className="inline-block w-[3px] h-[1.05em] align-middle ml-1.5 rounded-full bg-[#1D6A96] dark:bg-[#72C2DF] animate-caret-glow"
               />
             )}
           </p>
@@ -272,13 +272,13 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
               showLine2 ? 'opacity-100' : 'opacity-0'
             }`}
           >
-            <span className="text-[#16243B] dark:text-[#F0F4F8]">
+            <span className="text-[#0F2340] dark:text-[#F2F7FC]">
               {typedLine2}
             </span>
             {showLine2 && (
               <span
                 aria-hidden="true"
-                className="inline-block w-[3px] h-[1.05em] align-middle ml-1.5 rounded-full bg-[#16243B] dark:bg-[#B8CCE0] animate-caret-glow"
+                className="inline-block w-[3px] h-[1.05em] align-middle ml-1.5 rounded-full bg-[#1F7A6B] dark:bg-[#7CD5C5] animate-caret-glow"
               />
             )}
           </p>
@@ -286,8 +286,8 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
           {/* Subtle minimal horizon line */}
           <div className="pt-4 flex justify-center">
             <div
-              className={`h-[1px] rounded-full bg-gradient-to-r from-transparent via-[#5B7692]/60 dark:via-[#8FA8C3]/55 to-transparent transition-all duration-[1800ms] ease-out ${
-                showLine2 ? 'w-36 opacity-100' : 'w-12 opacity-40'
+              className={`h-[1.5px] rounded-full bg-gradient-to-r from-transparent via-[#2274A5]/70 dark:via-[#7AC7E0]/65 to-transparent transition-all duration-[1800ms] ease-out ${
+                showLine2 ? 'w-40 opacity-100' : 'w-14 opacity-45'
               }`}
             />
           </div>
@@ -317,17 +317,17 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
             phase === 'reveal' ? 'animate-title-track-slow' : ''
           }`}
         >
-          <span className="block text-[#16243B] dark:text-[#EDF2F7]">
+          <span className="block text-[#0F2340] dark:text-[#EEF4FA]">
             Hacer lo complejo,
           </span>
-          <span className="block text-[#4F6A85] dark:text-[#9BB5CE] italic">
+          <span className="block bg-gradient-to-r from-[#1D5F8A] to-[#1F8273] dark:from-[#82C9E5] dark:to-[#7CD5C5] bg-clip-text text-transparent italic">
             simple.
           </span>
         </h1>
 
         <div
           aria-hidden="true"
-          className={`mt-6 h-[1.5px] rounded-full bg-gradient-to-r from-transparent via-[#4F6A85]/80 dark:via-[#93ABC4]/80 to-transparent ${
+          className={`mt-6 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#2274A5]/85 dark:via-[#7AC7E0]/85 to-transparent ${
             phase === 'reveal' ? 'animate-underline-grow-slow' : 'w-0 opacity-0'
           }`}
         />
@@ -379,7 +379,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
         aria-hidden="true"
         className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-[#16243B]/[0.08] dark:bg-white/[0.08]"
       >
-        <div className="h-full bg-gradient-to-r from-[#2D445E] via-[#6B86A1] to-[#98AEC2] animate-intro-progress" />
+        <div className="h-full bg-gradient-to-r from-[#102A49] via-[#2274A5] to-[#2B9382] animate-intro-progress" />
       </div>
     </div>
   );

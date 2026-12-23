@@ -88,14 +88,14 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({
 
   return (
     <div
-      className={`fixed inset-0 z-50 min-h-[100dvh] w-full overflow-y-auto overflow-x-hidden bg-[#F7F3EB] dark:bg-[#0D1522] text-[#16243B] dark:text-[#E9EFF6] bg-calm-dots flex flex-col justify-between transition-colors ${
+      className={`fixed inset-0 z-50 min-h-[100dvh] w-full overflow-y-auto overflow-x-hidden bg-calm-canvas text-[#0F2340] dark:text-[#EEF4FA] flex flex-col justify-between transition-colors ${
         isExiting ? 'animate-portal-exit pointer-events-none' : ''
       }`}
     >
-      {/* Soft misty slate-blue & cream ambient orbs */}
+      {/* Luminous rain-clearing ambient orbs */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
-        <div className="animate-orb-a absolute -top-28 -left-24 h-72 w-72 sm:h-96 sm:w-96 rounded-full bg-gradient-to-br from-[#9FB4C9]/35 via-[#C8D6E3]/25 to-[#EAE3D5]/20 dark:from-[#2C4766]/30 dark:via-[#1E314A]/20 dark:to-transparent blur-3xl" />
-        <div className="animate-orb-b absolute -bottom-28 -right-24 h-72 w-72 sm:h-96 sm:w-96 rounded-full bg-gradient-to-tl from-[#7E99B4]/30 via-[#B7C7D8]/25 to-[#EDE7DC]/25 dark:from-[#243B55]/30 dark:via-[#1A2B42]/20 dark:to-transparent blur-3xl" />
+        <div className="animate-orb-a absolute -top-28 -left-24 h-80 w-80 sm:h-[26rem] sm:w-[26rem] rounded-full bg-gradient-to-br from-[#64B5D6]/40 via-[#9ED2E6]/28 to-transparent dark:from-[#1E6A98]/35 dark:via-[#143D5C]/25 dark:to-transparent blur-3xl" />
+        <div className="animate-orb-b absolute -bottom-28 -right-24 h-80 w-80 sm:h-[26rem] sm:w-[26rem] rounded-full bg-gradient-to-tl from-[#55B3A4]/35 via-[#A6DDD4]/25 to-transparent dark:from-[#1E756B]/32 dark:via-[#123D3B]/22 dark:to-transparent blur-3xl" />
       </div>
 
       {/* Top Portal Bar */}
@@ -179,34 +179,38 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({
                   />
                 )}
 
-                {/* Calm slate-blue top ribbon */}
+                {/* Vivid ocean-to-seafoam top ribbon */}
                 <div
                   aria-hidden="true"
-                  className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#2D445E] via-[#6B86A1] to-[#98AEC2]"
+                  className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#102A49] via-[#2274A5] to-[#2B9382]"
                 />
 
                 <div className="relative z-10 flex flex-col items-center text-center space-y-5 pt-1 min-w-0">
                   {/* 3. Lema superior con cursor parpadeando */}
-                  <div className="font-code text-xs text-[#4F6A85] dark:text-[#8FA8C3] flex items-center justify-center max-w-full tracking-tight">
+                  <div className="font-code text-xs text-[#1D5F8A] dark:text-[#82C9E5] flex items-center justify-center max-w-full tracking-tight font-medium">
                     <span>$ adentro --escampa</span>
                     <span
                       aria-hidden="true"
-                      className="inline-block w-[6px] h-3.5 bg-[#4F6A85] dark:bg-[#8FA8C3] ml-1 animate-caret rounded-[1px] shrink-0"
+                      className="inline-block w-[6px] h-3.5 bg-[#1F7A6B] dark:bg-[#7CD5C5] ml-1 animate-caret rounded-[1px] shrink-0"
                     />
                   </div>
 
                   {/* Profile photo synced in real time (falls back to rain-on-window image) */}
                   <div className="relative">
                     <div
+                      aria-hidden="true"
+                      className="absolute -inset-2 rounded-[30px] bg-gradient-to-br from-[#2274A5]/25 via-[#2B9382]/20 to-transparent blur-xl pointer-events-none"
+                    />
+                    <div
                       onClick={handleAvatarTap}
-                      className="w-24 h-24 sm:w-28 sm:h-28 rounded-[24px] p-1 bg-gradient-to-br from-[#3B5570] via-[#7A94AE] to-[#C8D4E0] shadow-lg shadow-[#16243B]/12 dark:shadow-black/40 cursor-pointer select-none transition-transform duration-300 hover:scale-[1.03]"
+                      className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-[24px] p-[3px] bg-gradient-to-br from-[#102A49] via-[#2274A5] to-[#2B9382] shadow-lg shadow-[#1D5F8A]/22 dark:shadow-black/50 cursor-pointer select-none transition-transform duration-300 hover:scale-[1.05]"
                     >
                       <img
                         src={profile.avatar || PORTAL_IMAGE}
                         alt={profile.name}
                         referrerPolicy="no-referrer"
                         draggable={false}
-                        className="w-full h-full object-cover rounded-[20px] bg-[#E8E2D7] dark:bg-[#1B2A3E]"
+                        className="w-full h-full object-cover rounded-[21px] bg-[#E8E2D7] dark:bg-[#1B2A3E]"
                       />
                     </div>
                   </div>
@@ -214,30 +218,30 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({
                   {/* 1 & 2. Título principal (Lora) + autor + línea de código */}
                   <div className="space-y-1.5 w-full min-w-0">
                     <h1
-                      className="font-lora text-[2rem] sm:text-[2.45rem] font-semibold tracking-tight text-[#16243B] dark:text-[#EDF2F7] leading-[1.12] break-words"
+                      className="font-lora text-[2rem] sm:text-[2.45rem] font-semibold tracking-tight text-[#0F2340] dark:text-[#EEF4FA] leading-[1.12] break-words"
                       style={{ textWrap: 'balance' }}
                     >
                       Adentro escampa
                     </h1>
-                    <p className="font-sans text-sm sm:text-[15px] font-medium text-[#3B526B] dark:text-[#B5C6D8]">
+                    <p className="font-sans text-sm sm:text-[15px] font-medium text-[#2A4A69] dark:text-[#B5CEE3]">
                       por {profile.name}
                     </p>
-                    <p className="font-code text-[11px] sm:text-xs text-[#5B7692] dark:text-[#86A0BA] pt-0.5 break-words">
+                    <p className="font-code text-[11px] sm:text-xs text-[#1D5F8A] dark:text-[#7BC1DD] pt-0.5 break-words">
                       // desarrollador que también escribe
                     </p>
                   </div>
 
                   {/* 4. Texto descriptivo legible en sans */}
-                  <p className="font-sans text-sm sm:text-[15px] leading-relaxed text-[#334861] dark:text-[#C5D2DF] max-w-[32ch] break-words">
+                  <p className="font-sans text-sm sm:text-[15px] leading-relaxed text-[#2C455F] dark:text-[#C8D9E8] max-w-[32ch] break-words">
                     Pensamientos sencillos para cuando necesitas bajar el ritmo.
                   </p>
 
-                  {/* 5. Botón principal (sin contadores de posts, likes ni temas) */}
+                  {/* 5. Botón principal (con gradiente océano y brillo suave) */}
                   <div className="w-full flex flex-col gap-2.5 pt-2">
                     <button
                       type="button"
                       onClick={() => triggerEnter('all')}
-                      className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl bg-[#16243B] hover:bg-[#243958] dark:bg-[#DCE6F0] dark:hover:bg-[#EBF1F7] text-[#F7F3EB] dark:text-[#0D1522] font-sans font-semibold text-sm sm:text-[15px] shadow-md shadow-[#16243B]/15 active:scale-[0.98] transition-all cursor-pointer"
+                      className="cta-ocean btn-shimmer w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl text-[#F6F2E9] dark:text-[#0B1626] font-sans font-semibold text-sm sm:text-[15px] shadow-lg shadow-[#1C5D88]/25 dark:shadow-[#000]/45 active:scale-[0.98] cursor-pointer"
                     >
                       <span>Leer con calma →</span>
                     </button>
@@ -261,30 +265,30 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({
               >
                 <div
                   aria-hidden="true"
-                  className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#98AEC2] via-[#6B86A1] to-[#2D445E]"
+                  className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#2B9382] via-[#2274A5] to-[#102A49]"
                 />
 
                 <div className="space-y-5 pt-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-code text-xs font-medium text-[#4F6A85] dark:text-[#8FA8C3]">
+                    <span className="font-code text-xs font-semibold text-[#1D5F8A] dark:text-[#82C9E5]">
                       explorar por tema
                     </span>
                     <button
                       type="button"
                       onClick={() => setIsFlipped(false)}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-code text-[#3B526B] dark:text-[#B5C6D8] hover:bg-[#EFEAE0] dark:hover:bg-[#1B2A3E] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-code text-[#2C455F] dark:text-[#B5CEE3] hover:bg-[#E6F1F7] dark:hover:bg-[#1B2F47] transition-colors cursor-pointer"
                     >
                       <RotateCw className="w-3 h-3" />
                       <span>Frente</span>
                     </button>
                   </div>
 
-                  {/* Quiet Quote Block */}
-                  <div className="rounded-2xl bg-[#F3EEE5] dark:bg-[#19273B] border border-[#E0D9CD] dark:border-[#273B56] p-4 space-y-1.5">
-                    <p className="font-lora text-base sm:text-lg font-medium text-[#16243B] dark:text-[#E9EFF6] leading-snug">
+                  {/* Quiet Quote Block with luminous border */}
+                  <div className="rounded-2xl bg-gradient-to-br from-[#EEF6FA] via-[#F4F1EA] to-[#EAF5F2] dark:from-[#162A42] dark:via-[#152438] dark:to-[#132E34] border border-[#C7DCE8] dark:border-[#24445F] p-4 space-y-1.5">
+                    <p className="font-lora text-base sm:text-lg font-medium text-[#0F2340] dark:text-[#EEF4FA] leading-snug">
                       "Leer y escribir despacio también es una forma de cuidarse."
                     </p>
-                    <p className="font-code text-[11px] text-[#5B7692] dark:text-[#8FA8C3]">
+                    <p className="font-code text-[11px] text-[#1D5F8A] dark:text-[#82C9E5]">
                       — {profile.name}
                     </p>
                   </div>
@@ -296,12 +300,12 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({
                         key={cat.id}
                         type="button"
                         onClick={() => triggerEnter(cat.id)}
-                        className="group flex items-center justify-between gap-2 px-3 py-3 rounded-2xl bg-[#F7F3EB] dark:bg-[#19273B] border border-[#DFD8CB] dark:border-[#273B56] hover:border-[#6B86A1] dark:hover:border-[#7E9BB8] hover:bg-[#EEF2F6] dark:hover:bg-[#21334B] text-left transition-all active:scale-95 cursor-pointer min-w-0"
+                        className="group flex items-center justify-between gap-2 px-3 py-3 rounded-2xl bg-[#F4F7F9] dark:bg-[#17283D] border border-[#D4E1EA] dark:border-[#253D5A] hover:border-[#2274A5] dark:hover:border-[#64B5D6] hover:bg-[#E8F3F8] dark:hover:bg-[#1E3550] text-left transition-all active:scale-95 cursor-pointer min-w-0"
                       >
-                        <span className="font-code text-xs font-medium text-[#16243B] dark:text-[#E9EFF6] truncate">
+                        <span className="font-code text-xs font-medium text-[#0F2340] dark:text-[#EEF4FA] truncate">
                           #{cat.label.toLowerCase()}
                         </span>
-                        <ArrowRight className="w-3.5 h-3.5 text-[#6B86A1] group-hover:translate-x-0.5 transition-all shrink-0" />
+                        <ArrowRight className="w-3.5 h-3.5 text-[#1D5F8A] dark:text-[#7AC7E0] group-hover:translate-x-0.5 transition-all shrink-0" />
                       </button>
                     ))}
                   </div>
@@ -313,7 +317,7 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({
                   <button
                     type="button"
                     onClick={() => triggerEnter('all')}
-                    className="w-full flex items-center justify-center gap-2 py-3 px-5 rounded-2xl bg-[#16243B] hover:bg-[#243958] dark:bg-[#DCE6F0] dark:hover:bg-[#EBF1F7] text-[#F7F3EB] dark:text-[#0D1522] font-sans font-semibold text-sm active:scale-[0.98] transition-all cursor-pointer"
+                    className="cta-ocean btn-shimmer w-full flex items-center justify-center gap-2 py-3 px-5 rounded-2xl text-[#F6F2E9] dark:text-[#0B1626] font-sans font-semibold text-sm shadow-md shadow-[#1C5D88]/20 active:scale-[0.98] cursor-pointer"
                   >
                     <span>Ver todas las publicaciones</span>
                     <ArrowRight className="w-4 h-4" />

@@ -40,6 +40,11 @@ export const PostReaderModal: React.FC<PostReaderModalProps> = ({
   onDelete,
 }) => {
   const [copied, setCopied] = useState(false);
+  const [readProgress, setReadProgress] = useState(0);
+
+  useEffect(() => {
+    setReadProgress(0);
+  }, [post?.id]);
 
   useEffect(() => {
     if (!post) return;
@@ -83,11 +88,16 @@ export const PostReaderModal: React.FC<PostReaderModalProps> = ({
         className="w-full sm:max-w-xl max-h-[92dvh] sm:max-h-[88vh] flex flex-col bg-[#FFFDF9] dark:bg-[#131E2E] border-t sm:border border-[#DFD8CB] dark:border-[#24364F] rounded-t-[28px] sm:rounded-[28px] shadow-2xl overflow-hidden animate-feed-enter"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Top ribbon */}
+        {/* Top reading progress ribbon */}
         <div
           aria-hidden="true"
-          className="h-1 w-full bg-gradient-to-r from-[#2D445E] via-[#6B86A1] to-[#98AEC2] shrink-0"
-        />
+          className="h-1.5 w-full bg-[#E6EFF5] dark:bg-[#192A40] shrink-0 overflow-hidden"
+        >
+          <div
+            className="h-full bg-gradient-to-r from-[#102A49] via-[#2274A5] to-[#2B9382] transition-[width] duration-150 ease-out"
+            style={{ width: `${Math.max(12, readProgress)}%` }}
+          />
+        </div>
 
         {/* Modal Header */}
         <div className="px-4 sm:px-6 py-3.5 border-b border-[#EBE5DA] dark:border-[#21324B] flex items-center justify-between gap-3 shrink-0">
@@ -128,7 +138,18 @@ export const PostReaderModal: React.FC<PostReaderModalProps> = ({
         </div>
 
         {/* Scrollable Full Article Body */}
-        <div className="flex-1 overflow-y-auto px-5 sm:px-6 py-5 space-y-5">
+        <div
+          onScroll={(e) => {
+            const el = e.currentTarget;
+            const max = el.scrollHeight - el.clientHeight;
+            if (max <= 0) {
+              setReadProgress(100);
+            } else {
+              setReadProgress(Math.min(100, Math.round((el.scrollTop / max) * 100)));
+            }
+          }}
+          className="flex-1 overflow-y-auto px-5 sm:px-6 py-5 space-y-5"
+        >
           {post.content && (
             <div className="text-[15px] sm:text-base text-[#1F3147] dark:text-[#DCE6F0] leading-[1.78] whitespace-pre-line font-sans break-words">
               {post.content}
@@ -166,7 +187,7 @@ export const PostReaderModal: React.FC<PostReaderModalProps> = ({
               <Heart
                 className={`w-4 h-4 ${
                   post.isLiked
-                    ? 'fill-[#3B5570] text-[#3B5570] dark:fill-[#9BB5CE] dark:text-[#9BB5CE]'
+                    ? 'fill-[#1F7A6B] text-[#1F7A6B] dark:fill-[#7CD5C5] dark:text-[#7CD5C5] animate-heart-pop'
                     : ''
                 }`}
               />
@@ -178,14 +199,14 @@ export const PostReaderModal: React.FC<PostReaderModalProps> = ({
               onClick={() => onToggleSave(post.id)}
               className={`flex items-center gap-1 transition-all active:scale-110 cursor-pointer ${
                 post.isSaved
-                  ? 'text-[#16243B] dark:text-[#E9EFF6] font-bold'
-                  : 'hover:text-[#16243B] dark:hover:text-[#E9EFF6]'
+                  ? 'text-[#0F2340] dark:text-[#EEF4FA] font-bold'
+                  : 'hover:text-[#0F2340] dark:hover:text-[#EEF4FA]'
               }`}
             >
               <Bookmark
                 className={`w-4 h-4 ${
                   post.isSaved
-                    ? 'fill-[#4F6A85] text-[#4F6A85] dark:fill-[#93ABC4] dark:text-[#93ABC4]'
+                    ? 'fill-[#1D5F8A] text-[#1D5F8A] dark:fill-[#7AC7E0] dark:text-[#7AC7E0]'
                     : ''
                 }`}
               />

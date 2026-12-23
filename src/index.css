@@ -87,26 +87,52 @@
   transform: rotateY(180deg);
 }
 
-/* Subtle Developer Dot Grid Background */
-.bg-dev-dots {
-  background-image: radial-gradient(rgba(234, 88, 12, 0.14) 1px, transparent 1px);
-  background-size: 24px 24px;
+/* Luminous Rain-Clearing Canvas Background */
+.bg-calm-canvas {
+  background-color: #F6F2E9;
+  background-image:
+    radial-gradient(ellipse 70% 55% at 12% 8%, rgba(44, 130, 179, 0.14) 0%, transparent 62%),
+    radial-gradient(ellipse 65% 50% at 88% 18%, rgba(34, 138, 122, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 55% at 50% 95%, rgba(61, 102, 168, 0.10) 0%, transparent 65%),
+    radial-gradient(rgba(29, 95, 138, 0.13) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
 }
 
-.dark .bg-dev-dots {
-  background-image: radial-gradient(rgba(251, 146, 60, 0.11) 1px, transparent 1px);
-  background-size: 24px 24px;
+.dark .bg-calm-canvas {
+  background-color: #0B1626;
+  background-image:
+    radial-gradient(ellipse 70% 55% at 14% 10%, rgba(34, 116, 165, 0.22) 0%, transparent 62%),
+    radial-gradient(ellipse 65% 50% at 86% 20%, rgba(43, 147, 130, 0.17) 0%, transparent 60%),
+    radial-gradient(ellipse 65% 55% at 50% 96%, rgba(68, 104, 178, 0.16) 0%, transparent 65%),
+    radial-gradient(rgba(125, 184, 218, 0.10) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
 }
 
-/* Calm Slate-Blue Dot Grid for Portada */
+/* Calm Cerulean Dot Grid */
 .bg-calm-dots {
-  background-image: radial-gradient(rgba(79, 106, 133, 0.16) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(29, 95, 138, 0.15) 1px, transparent 1px);
   background-size: 26px 26px;
 }
 
 .dark .bg-calm-dots {
-  background-image: radial-gradient(rgba(143, 168, 195, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(125, 184, 218, 0.12) 1px, transparent 1px);
   background-size: 26px 26px;
+}
+
+/* Primary Ocean-to-Seafoam Gradient CTA */
+.cta-ocean {
+  background-image: linear-gradient(125deg, #102A49 0%, #1C5D88 58%, #217C77 100%);
+  background-size: 160% 160%;
+  transition: background-position 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.18s ease, box-shadow 0.3s ease;
+}
+
+.cta-ocean:hover {
+  background-position: 100% 50%;
+}
+
+.dark .cta-ocean {
+  background-image: linear-gradient(125deg, #D8ECF8 0%, #9DD0E8 56%, #92D6C8 100%);
+  color: #0B1626;
 }
 
 /* ======= CINEMATIC INTRO ANIMATIONS ======= */
@@ -528,6 +554,53 @@
   pointer-events: none;
 }
 
+@keyframes feedCardRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes heartPop {
+  0% {
+    transform: scale(1);
+  }
+  38% {
+    transform: scale(1.36);
+  }
+  70% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-feed-stagger {
+  animation: feedCardRise 0.52s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-heart-pop {
+  animation: heartPop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-lift {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.25s ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 38px -18px rgba(29, 95, 138, 0.24);
+}
+
+.dark .card-lift:hover {
+  box-shadow: 0 18px 42px -18px rgba(34, 116, 165, 0.35);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-arc-draw,
   .animate-monogram-rise,
@@ -554,8 +627,13 @@
   .animate-card-enter,
   .animate-portal-exit,
   .animate-feed-enter,
+  .animate-feed-stagger,
+  .animate-heart-pop,
   .animate-caret,
   .btn-shimmer::after {
     animation: none !important;
+  }
+  .card-lift:hover {
+    transform: none !important;
   }
 }

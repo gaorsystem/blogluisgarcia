@@ -53,8 +53,8 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = () => {
   };
 
   const btnClass = isInstallable
-    ? 'inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#F7F3EB] bg-[#16243B] hover:bg-[#243958] dark:bg-[#DCE6F0] dark:hover:bg-[#EBF1F7] dark:text-[#0D1522] rounded-full shadow-xs active:scale-95 transition-all whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-70'
-    : 'inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#16243B] dark:text-[#DCE6F0] bg-[#FFFDF9]/90 dark:bg-[#182538] hover:bg-[#EAE4D9] dark:hover:bg-[#22324A] border border-[#D8D1C4] dark:border-[#2B3E59] rounded-full shadow-xs active:scale-95 transition-all whitespace-nowrap shrink-0 cursor-pointer';
+    ? 'cta-ocean btn-shimmer inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#F6F2E9] dark:text-[#0B1626] rounded-full shadow-sm shadow-[#1C5D88]/25 active:scale-95 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-70'
+    : 'inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#0F2340] dark:text-[#DCECF8] bg-[#EBF4F9]/95 dark:bg-[#162C42] hover:bg-[#DCEBF4] dark:hover:bg-[#1C3854] border border-[#BDD8E8] dark:border-[#254764] rounded-full shadow-xs active:scale-95 transition-all whitespace-nowrap shrink-0 cursor-pointer';
 
   return (
     <>
@@ -91,7 +91,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = () => {
             {/* Top ribbon */}
             <div
               aria-hidden="true"
-              className="h-1 w-full bg-gradient-to-r from-[#2D445E] via-[#6B86A1] to-[#98AEC2]"
+              className="h-1.5 w-full bg-gradient-to-r from-[#102A49] via-[#2274A5] to-[#2B9382]"
             />
 
             <div className="p-5 sm:p-6 space-y-4">

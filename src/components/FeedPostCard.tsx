@@ -42,6 +42,46 @@ interface FeedPostCardProps {
   onOpenReader: (post: BlogPost) => void;
   autoEdit?: boolean;
   onAutoEditConsumed?: () => void;
+  index?: number;
+}
+
+function getCategoryAccent(categoryId: string): {
+  text: string;
+  tileBg: string;
+  tileText: string;
+  borderHover: string;
+} {
+  const key = categoryId.toLowerCase();
+  if (key.includes('idea')) {
+    return {
+      text: 'text-[#1B7566] dark:text-[#7AD3C4]',
+      tileBg: 'from-[#E2F4EF] to-[#D4ECE8] dark:from-[#123133] dark:to-[#153D3B]',
+      tileText: 'text-[#1B7566] dark:text-[#7AD3C4]',
+      borderHover: 'hover:border-[#5DB4A4] dark:hover:border-[#3A8E80]',
+    };
+  }
+  if (key.includes('diario')) {
+    return {
+      text: 'text-[#365694] dark:text-[#98B4EB]',
+      tileBg: 'from-[#E7EEFA] to-[#DCE5F6] dark:from-[#18294A] dark:to-[#1E3359]',
+      tileText: 'text-[#365694] dark:text-[#98B4EB]',
+      borderHover: 'hover:border-[#7B9CD6] dark:hover:border-[#4D72B0]',
+    };
+  }
+  if (key.includes('ensayo')) {
+    return {
+      text: 'text-[#214B6E] dark:text-[#86B8DC]',
+      tileBg: 'from-[#E5EEF4] to-[#D8E6F0] dark:from-[#142A40] dark:to-[#1B3752]',
+      tileText: 'text-[#214B6E] dark:text-[#86B8DC]',
+      borderHover: 'hover:border-[#6EA0C4] dark:hover:border-[#4378A0]',
+    };
+  }
+  return {
+    text: 'text-[#1D5F8A] dark:text-[#7AC7E0]',
+    tileBg: 'from-[#E3F1F8] to-[#D5E9F4] dark:from-[#132C42] dark:to-[#183854]',
+    tileText: 'text-[#1D5F8A] dark:text-[#7AC7E0]',
+    borderHover: 'hover:border-[#6BB0D4] dark:hover:border-[#3C83AB]',
+  };
 }
 
 function estimateReadingMinutes(text: string): number {
@@ -60,6 +100,7 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = ({
   onOpenReader,
   autoEdit = false,
   onAutoEditConsumed,
+  index = 0,
 }) => {
   const [copied, setCopied] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
@@ -110,6 +151,7 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = ({
 
   const categoryLabel =
     categories.find((c) => c.id === post.category)?.label || post.category;
+  const accent = getCategoryAccent(post.category);
 
   // Determine compact thumbnail visual
   const isDataOrLocalImage = Boolean(
@@ -137,7 +179,10 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = ({
   })();
 
   return (
-    <article className="rounded-3xl bg-[#FFFDF9] dark:bg-[#131E2E] border border-[#DFD8CB] dark:border-[#24364F] shadow-xs hover:border-[#8FA8C3] dark:hover:border-[#3D5778] transition-all overflow-hidden">
+    <article
+      style={{ animationDelay: `${Math.min(index, 8) * 55}ms` }}
+      className={`animate-feed-stagger card-lift rounded-3xl bg-[#FFFDF9]/95 dark:bg-[#131F32]/95 border border-[#DCE3EA] dark:border-[#243955] shadow-xs overflow-hidden ${accent.borderHover}`}
+    >
       {isEditing && isAdmin ? (
         <div className="p-4 sm:p-5 space-y-2.5">
           <div className="flex items-center justify-between text-xs font-code text-[#4F6A85] dark:text-[#8FA8C3] pb-1">
@@ -258,22 +303,22 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = ({
                   )}
                 </>
               ) : hasDirectVideo || (safeVideo && !ytId) ? (
-                <div className="w-full h-full flex flex-col items-center justify-center gap-1.5 bg-[#E6EDF4] dark:bg-[#1A293D] text-[#2C425B] dark:text-[#B5C6D8]">
-                  <Play className="w-6 h-6 fill-current opacity-85" />
-                  <span className="font-code text-[10px] uppercase tracking-wider opacity-80">
+                <div className={`w-full h-full flex flex-col items-center justify-center gap-1.5 bg-gradient-to-br ${accent.tileBg} ${accent.tileText}`}>
+                  <Play className="w-6 h-6 fill-current opacity-90" />
+                  <span className="font-code text-[10px] uppercase tracking-wider font-semibold">
                     video
                   </span>
                 </div>
               ) : linkPlatform ? (
-                <div className="w-full h-full flex flex-col items-center justify-center gap-1.5 bg-[#E6EDF4] dark:bg-[#1A293D] text-[#2C425B] dark:text-[#B5C6D8] px-2 text-center">
-                  <Link2 className="w-5 h-5 opacity-85" />
-                  <span className="font-code text-[10px] font-medium truncate max-w-full">
+                <div className={`w-full h-full flex flex-col items-center justify-center gap-1.5 bg-gradient-to-br ${accent.tileBg} ${accent.tileText} px-2 text-center`}>
+                  <Link2 className="w-5 h-5 opacity-90" />
+                  <span className="font-code text-[10px] font-semibold truncate max-w-full">
                     {linkPlatform.name}
                   </span>
                 </div>
               ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#F3EEE5] to-[#E5ECF2] dark:from-[#1B2B40] dark:to-[#132032] text-[#4F6A85] dark:text-[#8FA8C3]">
-                  <Feather className="w-6 h-6 opacity-70" />
+                <div className={`w-full h-full flex flex-col items-center justify-center bg-gradient-to-br ${accent.tileBg} ${accent.tileText}`}>
+                  <Feather className="w-6 h-6 opacity-80 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110" />
                 </div>
               )}
             </div>
@@ -282,8 +327,8 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = ({
             <div className="flex-1 min-w-0 flex flex-col justify-between min-h-[96px] sm:min-h-[112px]">
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5 text-[11px] font-code text-[#4F6A85] dark:text-[#8FA8C3] min-w-0 truncate">
-                    <span className="font-semibold text-[#2C425B] dark:text-[#C5D5E6] truncate">
+                  <div className="flex items-center gap-1.5 text-[11px] font-code text-[#4C6883] dark:text-[#8FB0C9] min-w-0 truncate">
+                    <span className={`font-semibold truncate ${accent.text}`}>
                       #{categoryLabel}
                     </span>
                     <span aria-hidden="true">·</span>
@@ -336,13 +381,13 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = ({
               </div>
 
               <div className="pt-2 flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1 text-xs font-code font-semibold text-[#16243B] dark:text-[#C5D5E6] group-hover:text-[#4F6A85] dark:group-hover:text-white transition-colors">
+                <span className={`inline-flex items-center gap-1 text-xs font-code font-semibold transition-colors ${accent.text} group-hover:underline`}>
                   <span>Leer completo</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                 </span>
 
                 {hasMediaAttachment && (
-                  <span className="text-[10px] font-code text-[#5B7692] dark:text-[#86A0BA] shrink-0">
+                  <span className="text-[10px] font-code text-[#4C6883] dark:text-[#8FB0C9] shrink-0">
                     {ytId || safeVideo ? 'con video' : 'con enlace'}
                   </span>
                 )}
@@ -351,21 +396,21 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = ({
           </div>
 
           {/* Compact Footer Actions */}
-          <div className="pt-2.5 border-t border-[#EBE5DA] dark:border-[#21324B] flex items-center justify-between text-[#546E89] dark:text-[#8FA8C3] text-xs font-code">
+          <div className="pt-2.5 border-t border-[#E6EDF3] dark:border-[#21354F] flex items-center justify-between text-[#4C6883] dark:text-[#8FB0C9] text-xs font-code">
             <div className="flex items-center gap-4">
               <button
                 type="button"
                 onClick={() => onToggleLike(post.id)}
                 className={`flex items-center gap-1.5 transition-all active:scale-125 cursor-pointer ${
                   post.isLiked
-                    ? 'text-[#16243B] dark:text-[#E9EFF6] font-bold'
-                    : 'hover:text-[#16243B] dark:hover:text-[#E9EFF6]'
+                    ? 'text-[#1F7A6B] dark:text-[#7CD5C5] font-bold'
+                    : 'hover:text-[#1F7A6B] dark:hover:text-[#7CD5C5]'
                 }`}
               >
                 <Heart
                   className={`w-4 h-4 ${
                     post.isLiked
-                      ? 'fill-[#3B5570] text-[#3B5570] dark:fill-[#9BB5CE] dark:text-[#9BB5CE]'
+                      ? 'fill-[#1F7A6B] text-[#1F7A6B] dark:fill-[#7CD5C5] dark:text-[#7CD5C5] animate-heart-pop'
                       : ''
                   }`}
                 />
@@ -377,14 +422,14 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = ({
                 onClick={() => onToggleSave(post.id)}
                 className={`flex items-center gap-1 transition-all active:scale-110 cursor-pointer ${
                   post.isSaved
-                    ? 'text-[#16243B] dark:text-[#E9EFF6] font-bold'
-                    : 'hover:text-[#16243B] dark:hover:text-[#E9EFF6]'
+                    ? 'text-[#1D5F8A] dark:text-[#7AC7E0] font-bold'
+                    : 'hover:text-[#1D5F8A] dark:hover:text-[#7AC7E0]'
                 }`}
               >
                 <Bookmark
                   className={`w-4 h-4 ${
                     post.isSaved
-                      ? 'fill-[#4F6A85] text-[#4F6A85] dark:fill-[#93ABC4] dark:text-[#93ABC4]'
+                      ? 'fill-[#1D5F8A] text-[#1D5F8A] dark:fill-[#7AC7E0] dark:text-[#7AC7E0]'
                       : ''
                   }`}
                 />
