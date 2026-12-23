@@ -4,7 +4,6 @@ import {
   RotateCw,
   Moon,
   Sun,
-  Lock,
   BookOpen,
   Heart,
   Layers,
@@ -12,6 +11,7 @@ import {
 } from 'lucide-react';
 import { UserProfile, BlogCategory } from '../types/journal';
 import { PWAInstallButton } from './PWAInstallButton';
+import { SocialLinksBar } from './SocialLinksBar';
 
 interface WelcomePortalProps {
   profile: UserProfile;
@@ -53,6 +53,24 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({
   const [isDeleting, setIsDeleting] = useState(false);
 
   const cardWrapRef = useRef<HTMLDivElement>(null);
+  const avatarTapCountRef = useRef(0);
+  const avatarTapTimerRef = useRef<number | null>(null);
+
+  const handleAvatarTap = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    avatarTapCountRef.current += 1;
+    if (avatarTapTimerRef.current) {
+      window.clearTimeout(avatarTapTimerRef.current);
+    }
+    if (avatarTapCountRef.current >= 3) {
+      avatarTapCountRef.current = 0;
+      onOpenAdminModal();
+      return;
+    }
+    avatarTapTimerRef.current = window.setTimeout(() => {
+      avatarTapCountRef.current = 0;
+    }, 1200);
+  };
 
   useEffect(() => {
     const currentPhrase = TYPED_PHRASES[phraseIndex];
@@ -213,13 +231,17 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({
                     />
                   </div>
 
-                  {/* Avatar Frame with warm gradient ring */}
+                  {/* Avatar Frame with warm gradient ring (triple-click for admin) */}
                   <div className="relative">
-                    <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-[26px] p-1 bg-gradient-to-tr from-orange-500 via-rose-500 to-amber-300 shadow-lg shadow-orange-500/20 rotate-[-2deg] hover:rotate-0 transition-transform duration-300">
+                    <div
+                      onClick={handleAvatarTap}
+                      className="w-24 h-24 sm:w-28 sm:h-28 rounded-[26px] p-1 bg-gradient-to-tr from-orange-500 via-rose-500 to-amber-300 shadow-lg shadow-orange-500/20 rotate-[-2deg] hover:rotate-0 transition-transform duration-300 cursor-pointer select-none"
+                    >
                       <img
                         src={profile.avatar}
                         alt={profile.name}
                         referrerPolicy="no-referrer"
+                        draggable={false}
                         className="w-full h-full object-cover rounded-[22px] bg-stone-100 dark:bg-stone-800"
                       />
                     </div>
@@ -335,6 +357,9 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({
                       </button>
                     ))}
                   </div>
+
+                  {/* Social Links & WhatsApp (shown only if configured) */}
+                  <SocialLinksBar socials={profile.socials} compact />
                 </div>
 
                 {/* Bottom Back Face Actions */}
@@ -345,18 +370,6 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({
                   >
                     <span>Ver todas las publicaciones</span>
                     <ArrowRight className="w-4 h-4" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onOpenAdminModal();
-                      onEnter('all');
-                    }}
-                    className="w-full flex items-center justify-center gap-1.5 py-2 text-xs font-code text-stone-500 dark:text-stone-400 hover:text-orange-600 dark:hover:text-orange-400 transition-colors cursor-pointer"
-                  >
-                    <Lock className="w-3 h-3" />
-                    <span>Acceso autor</span>
                   </button>
                 </div>
               </section>

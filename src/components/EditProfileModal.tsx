@@ -1,6 +1,6 @@
-import React, { useState, useRef } from 'react';
-import { X, Camera, Save, User, Check, AlertCircle } from 'lucide-react';
-import { UserProfile } from '../types/journal';
+import React, { useState, useRef, useEffect } from 'react';
+import { X, Camera, Save, User, AlertCircle, Share2 } from 'lucide-react';
+import { UserProfile, SocialLinks } from '../types/journal';
 
 interface EditProfileModalProps {
   isOpen: boolean;
@@ -15,6 +15,17 @@ const PRESET_AVATARS = [
   { url: '/src/assets/images/reading_sanctuary_corner_1798051546707.jpg', label: 'Biblioteca' },
 ];
 
+const SOCIAL_FIELDS: { key: keyof SocialLinks; label: string; placeholder: string }[] = [
+  { key: 'whatsapp', label: 'WhatsApp', placeholder: '+51 999 888 777 o link wa.me' },
+  { key: 'instagram', label: 'Instagram', placeholder: 'https://instagram.com/tuusuario' },
+  { key: 'tiktok', label: 'TikTok', placeholder: 'https://tiktok.com/@tuusuario' },
+  { key: 'youtube', label: 'YouTube', placeholder: 'https://youtube.com/@tucanal' },
+  { key: 'x', label: 'X / Twitter', placeholder: 'https://x.com/tuusuario' },
+  { key: 'linkedin', label: 'LinkedIn', placeholder: 'https://linkedin.com/in/tuperfil' },
+  { key: 'github', label: 'GitHub', placeholder: 'https://github.com/tuusuario' },
+  { key: 'website', label: 'Sitio web', placeholder: 'https://tusitio.com' },
+];
+
 export const EditProfileModal: React.FC<EditProfileModalProps> = ({
   isOpen,
   onClose,
@@ -25,13 +36,25 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
   const [handle, setHandle] = useState(profile.handle);
   const [bio, setBio] = useState(profile.bio);
   const [avatar, setAvatar] = useState(profile.avatar);
+  const [socials, setSocials] = useState<SocialLinks>(profile.socials || {});
+  const [showSocials, setShowSocials] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  useEffect(() => {
+    if (isOpen) {
+      setName(profile.name);
+      setHandle(profile.handle);
+      setBio(profile.bio);
+      setAvatar(profile.avatar);
+      setSocials(profile.socials || {});
+      setErrorMsg('');
+    }
+  }, [isOpen, profile]);
+
   if (!isOpen) return null;
 
-  // Handle native photo upload from mobile phone camera/gallery or desktop
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -41,13 +64,12 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
       return;
     }
 
-    // Read and compress image via canvas to keep it lightweight in localStorage (<200KB)
     const reader = new FileReader();
     reader.onload = (event) => {
       const img = new Image();
       img.onload = () => {
         const canvas = document.createElement('canvas');
-        const maxDim = 320; // Perfect high-DPI avatar size
+        const maxDim = 320;
         let width = img.width;
         let height = img.height;
 
@@ -78,6 +100,10 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
     reader.readAsDataURL(file);
   };
 
+  const handleSocialChange = (key: keyof SocialLinks, value: string) => {
+    setSocials((prev) => ({ ...prev, [key]: value }));
+  };
+
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) {
@@ -85,34 +111,42 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
       return;
     }
 
+    const cleanedSocials: SocialLinks = {};
+    SOCIAL_FIELDS.forEach(({ key }) => {
+      const val = socials[key]?.trim();
+      if (val) cleanedSocials[key] = val;
+    });
+
     onSaveProfile({
       name: name.trim(),
-      handle: handle.trim().replace(/^@/, '') || 'luis',
+      handle: handle.trim().replace(/^@/, '') || 'luisgarcia',
       bio: bio.trim(),
       avatar: avatar || profile.avatar,
+      socials: cleanedSocials,
     });
     onClose();
   };
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-stone-950/60 backdrop-blur-xs p-4 flex items-center justify-center">
-      <div className="w-full max-w-md bg-white dark:bg-[#16161A] border border-stone-200 dark:border-stone-800 rounded-3xl shadow-xl p-5 sm:p-6 space-y-5">
+      <div className="w-full max-w-md max-h-[90vh] overflow-y-auto bg-white dark:bg-[#14141A] border border-[#EAE4DC] dark:border-[#262630] rounded-3xl shadow-xl p-5 sm:p-6 space-y-5">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-stone-100 dark:border-stone-800 pb-3">
+        <div className="flex items-center justify-between border-b border-[#F0EAE2] dark:border-[#23232D] pb-3">
           <div className="flex items-center gap-2">
             <div className="p-2 rounded-xl bg-orange-50 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400">
               <User className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-stone-900 dark:text-stone-100 font-bricolage">
-                Editar Perfil & Foto de Autor
+              <h2 className="text-base font-bold text-[#1A1715] dark:text-[#F4F1EC] font-bricolage">
+                Editar Perfil & Redes
               </h2>
               <p className="text-xs text-stone-500 font-code">
-                Personaliza tu nombre, presentación y foto
+                Foto, bio, WhatsApp y redes sociales
               </p>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
             className="p-1.5 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 rounded-lg cursor-pointer"
           >
@@ -122,7 +156,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
 
         <form onSubmit={handleSave} className="space-y-4">
           {/* Avatar Upload Preview */}
-          <div className="flex items-center gap-4 p-3 rounded-2xl bg-stone-50 dark:bg-[#1E1E26] border border-stone-200/80 dark:border-[#2C2C36]">
+          <div className="flex items-center gap-4 p-3 rounded-2xl bg-[#FAF7F2] dark:bg-[#1E1E26] border border-[#EAE4DC] dark:border-[#2C2C36]">
             <div className="relative group shrink-0">
               <div className="w-16 h-16 rounded-2xl overflow-hidden ring-2 ring-orange-500/30 p-0.5 bg-gradient-to-tr from-orange-500 to-rose-400">
                 <img
@@ -133,7 +167,6 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
                 />
               </div>
 
-              {/* Upload trigger overlay button */}
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
@@ -149,7 +182,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
                 Foto de perfil
               </div>
               <p className="text-[11px] text-stone-500 dark:text-stone-400">
-                Sube una imagen desde tu móvil o computadora
+                Sube una imagen desde tu móvil o PC
               </p>
               <button
                 type="button"
@@ -179,7 +212,9 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
                   key={idx}
                   onClick={() => setAvatar(av.url)}
                   className={`w-10 h-10 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
-                    avatar === av.url ? 'border-orange-500 scale-105 shadow-xs' : 'border-stone-200 dark:border-stone-700 opacity-60 hover:opacity-100'
+                    avatar === av.url
+                      ? 'border-orange-500 scale-105 shadow-xs'
+                      : 'border-stone-200 dark:border-stone-700 opacity-60 hover:opacity-100'
                   }`}
                 >
                   <img src={av.url} alt={av.label} className="w-full h-full object-cover" />
@@ -199,7 +234,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Luis Garcia"
-                className="w-full text-xs sm:text-sm px-3.5 py-2 bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded-xl text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-orange-500 font-sans"
+                className="w-full text-xs sm:text-sm px-3.5 py-2 bg-[#FAF7F2] dark:bg-[#1C1C24] border border-[#EAE4DC] dark:border-[#2E2E3A] rounded-xl text-[#1A1715] dark:text-[#F4F1EC] focus:outline-none focus:ring-2 focus:ring-orange-500 font-sans"
               />
             </div>
 
@@ -208,13 +243,15 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
                 Usuario / Handle:
               </label>
               <div className="relative">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-stone-400 font-code">@</span>
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-stone-400 font-code">
+                  @
+                </span>
                 <input
                   type="text"
                   value={handle}
                   onChange={(e) => setHandle(e.target.value)}
                   placeholder="luisgarcia"
-                  className="w-full text-xs sm:text-sm pl-7 pr-3 py-2 bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded-xl text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-orange-500 font-code"
+                  className="w-full text-xs sm:text-sm pl-7 pr-3 py-2 bg-[#FAF7F2] dark:bg-[#1C1C24] border border-[#EAE4DC] dark:border-[#2E2E3A] rounded-xl text-[#1A1715] dark:text-[#F4F1EC] focus:outline-none focus:ring-2 focus:ring-orange-500 font-code"
                 />
               </div>
             </div>
@@ -226,12 +263,53 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
               Presentación / Biografía:
             </label>
             <textarea
-              rows={4}
+              rows={3}
               value={bio}
               onChange={(e) => setBio(e.target.value)}
               placeholder="Escribe tu presentación..."
-              className="w-full text-xs sm:text-sm p-3 bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded-xl text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-orange-500 font-sans leading-relaxed resize-none"
+              className="w-full text-xs sm:text-sm p-3 bg-[#FAF7F2] dark:bg-[#1C1C24] border border-[#EAE4DC] dark:border-[#2E2E3A] rounded-xl text-[#1A1715] dark:text-[#F4F1EC] focus:outline-none focus:ring-2 focus:ring-orange-500 font-sans leading-relaxed resize-none"
             />
+          </div>
+
+          {/* Toggleable Social Networks & WhatsApp Section */}
+          <div className="border border-[#EAE4DC] dark:border-[#262630] rounded-2xl overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setShowSocials((prev) => !prev)}
+              className="w-full flex items-center justify-between px-3.5 py-2.5 bg-[#FAF7F2] dark:bg-[#1C1C24] text-xs font-code font-semibold text-stone-800 dark:text-stone-200 cursor-pointer hover:bg-orange-50/70 dark:hover:bg-[#23232E] transition-colors"
+            >
+              <span className="inline-flex items-center gap-2">
+                <Share2 className="w-3.5 h-3.5 text-orange-500" />
+                <span>Redes sociales y WhatsApp</span>
+              </span>
+              <span className="text-[11px] text-orange-600 dark:text-orange-400">
+                {showSocials ? 'Ocultar' : 'Editar'}
+              </span>
+            </button>
+
+            {showSocials && (
+              <div className="p-3.5 space-y-2.5 bg-white dark:bg-[#14141A] border-t border-[#EAE4DC] dark:border-[#262630]">
+                <p className="text-[11px] text-stone-500 dark:text-stone-400 font-sans">
+                  Deja en blanco las que no quieras mostrar en tu perfil.
+                </p>
+                <div className="grid grid-cols-1 gap-2.5">
+                  {SOCIAL_FIELDS.map(({ key, label, placeholder }) => (
+                    <div key={key} className="space-y-1">
+                      <label className="text-[11px] font-code font-medium text-stone-600 dark:text-stone-300">
+                        {label}
+                      </label>
+                      <input
+                        type="text"
+                        value={socials[key] || ''}
+                        onChange={(e) => handleSocialChange(key, e.target.value)}
+                        placeholder={placeholder}
+                        className="w-full text-xs px-3 py-2 bg-[#FAF7F2] dark:bg-[#1C1C24] border border-[#EAE4DC] dark:border-[#2E2E3A] rounded-xl text-[#1A1715] dark:text-[#F4F1EC] focus:outline-none focus:ring-2 focus:ring-orange-500 font-code placeholder:text-stone-400"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           {errorMsg && (
@@ -242,7 +320,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
           )}
 
           {/* Footer buttons */}
-          <div className="flex items-center justify-end gap-2 pt-2 border-t border-stone-100 dark:border-stone-800">
+          <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#F0EAE2] dark:border-[#23232D]">
             <button
               type="button"
               onClick={onClose}

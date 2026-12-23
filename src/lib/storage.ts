@@ -5,12 +5,15 @@ const PROFILE_KEY = 'tintero_social_profile_v1';
 const CATEGORIES_KEY = 'tintero_social_categories_v1';
 const ADMIN_SESSION_KEY = 'tintero_admin_session_v1';
 const ADMIN_PIN_KEY = 'tintero_admin_pin_v1';
+const LIKED_IDS_KEY = 'tintero_liked_ids_v1';
+const SAVED_IDS_KEY = 'tintero_saved_ids_v1';
 
 export const DEFAULT_PROFILE: UserProfile = {
   name: 'Luis Garcia',
   handle: 'luisgarcia',
   bio: 'Escribo para detenerme un momento, ordenar lo que siento y guardar lo que la vida me va enseñando. Aquí comparto pensamientos sencillos, de esos que llegan cuando uno baja el ritmo. Si algo de esto te acompaña, qué bueno que estés aquí.',
   avatar: '/src/assets/images/author_profile_avatar_1798051975080.jpg',
+  socials: {},
 };
 
 export const DEFAULT_CATEGORIES: BlogCategory[] = [
@@ -148,9 +151,13 @@ export function setAdminSession(active: boolean): void {
 
 export function getAdminPin(): string {
   try {
-    return localStorage.getItem(ADMIN_PIN_KEY) || '1234';
+    const saved = localStorage.getItem(ADMIN_PIN_KEY);
+    if (!saved || saved.trim() === '1234') {
+      return '1982';
+    }
+    return saved;
   } catch (_) {
-    return '1234';
+    return '1982';
   }
 }
 
@@ -163,6 +170,27 @@ export function setAdminPin(newPin: string): void {
 export function verifyAdminPin(enteredPin: string): boolean {
   const currentPin = getAdminPin();
   return enteredPin.trim() === currentPin.trim();
+}
+
+export function getLocalIdSet(kind: 'liked' | 'saved'): Set<string> {
+  const key = kind === 'liked' ? LIKED_IDS_KEY : SAVED_IDS_KEY;
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        return new Set(parsed.filter((v): v is string => typeof v === 'string'));
+      }
+    }
+  } catch (_) {}
+  return new Set();
+}
+
+export function saveLocalIdSet(kind: 'liked' | 'saved', ids: Set<string>): void {
+  const key = kind === 'liked' ? LIKED_IDS_KEY : SAVED_IDS_KEY;
+  try {
+    localStorage.setItem(key, JSON.stringify(Array.from(ids)));
+  } catch (_) {}
 }
 
 export function formatTimeAgo(isoString: string): string {

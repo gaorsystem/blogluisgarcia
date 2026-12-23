@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { Search, Download, Bookmark, Tags, ShieldCheck, Lock, Terminal } from 'lucide-react';
+import { Search, Download, Bookmark, Tags, ShieldCheck, Terminal } from 'lucide-react';
 import { BlogPost, UserProfile, BlogCategory } from './types/journal';
 import {
   getStoredPosts,
@@ -10,12 +10,23 @@ import {
   saveStoredCategories,
   getAdminSession,
   setAdminSession,
-  INITIAL_POSTS,
-  DEFAULT_CATEGORIES,
+  DEFAULT_PROFILE,
+  getLocalIdSet,
+  saveLocalIdSet,
 } from './lib/storage';
+import {
+  isSupabaseConfigured,
+  fetchAllRemoteData,
+  upsertPostRemote,
+  deletePostRemote,
+  adjustPostLikeRemote,
+  upsertProfileRemote,
+  syncCategoriesRemote,
+  subscribeToRealtime,
+} from './lib/supabase';
 import { ProfileHeader } from './components/ProfileHeader';
-import { FeedComposer } from './components/FeedComposer';
-import { FeedPostCard } from './components/FeedPostCard';
+import { FeedComposer, ComposerPayload } from './components/FeedComposer';
+import { FeedPostCard, PostUpdateFields } from './components/FeedPostCard';
 import { CategoryManagerModal } from './components/CategoryManagerModal';
 import { AdminLoginModal } from './components/AdminLoginModal';
 import { MobileBottomNav } from './components/MobileBottomNav';
@@ -41,7 +52,26 @@ export default function App() {
 
   const composerRef = useRef<HTMLDivElement>(null);
 
-  // Initial load
+  const syncFromSupabase = async () => {
+    if (!isSupabaseConfigured) return;
+    const likedIds = getLocalIdSet('liked');
+    const savedIds = getLocalIdSet('saved');
+    const remote = await fetchAllRemoteData(DEFAULT_PROFILE.avatar, likedIds, savedIds);
+    if (remote.posts) {
+      setPosts(remote.posts);
+      saveStoredPosts(remote.posts);
+    }
+    if (remote.categories) {
+      setCategories(remote.categories);
+      saveStoredCategories(remote.categories);
+    }
+    if (remote.profile) {
+      setProfile(remote.profile);
+      saveStoredProfile(remote.profile);
+    }
+  };
+
+  // Initial load + Supabase Realtime subscription
   useEffect(() => {
     setPosts(getStoredPosts());
     setProfile(getStoredProfile());
@@ -56,6 +86,20 @@ export default function App() {
       document.documentElement.classList.add('dark');
     } else {
       document.documentElement.classList.remove('dark');
+    }
+
+    if (isSupabaseConfigured) {
+      void syncFromSupabase();
+      const channel = subscribeToRealtime({
+        onPostsChange: () => void syncFromSupabase(),
+        onCategoriesChange: () => void syncFromSupabase(),
+        onProfileChange: () => void syncFromSupabase(),
+      });
+      return () => {
+        if (channel) {
+          void channel.unsubscribe();
+        }
+      };
     }
   }, []);
 
@@ -81,11 +125,17 @@ export default function App() {
   const handleUpdateProfile = (newProfile: UserProfile) => {
     setProfile(newProfile);
     saveStoredProfile(newProfile);
+    if (isSupabaseConfigured) {
+      void upsertProfileRemote(newProfile);
+    }
   };
 
   const handleSaveCategories = (updatedCategories: BlogCategory[]) => {
     setCategories(updatedCategories);
     saveStoredCategories(updatedCategories);
+    if (isSupabaseConfigured) {
+      void syncCategoriesRemote(updatedCategories);
+    }
   };
 
   const handleAdminStateChange = (newAdminState: boolean) => {
@@ -93,53 +143,102 @@ export default function App() {
   };
 
   // Publish new post (Admin only)
-  const handlePublish = (
-    content: string,
-    category: string,
-    image?: string,
-    tags?: string[]
-  ) => {
+  const handlePublish = (payload: ComposerPayload) => {
     if (!isAdmin) return;
     const newPost: BlogPost = {
       id: `post-${Date.now()}`,
-      content,
-      category,
-      image,
-      tags: tags || [],
+      content: payload.content,
+      category: payload.category,
+      image: payload.image,
+      videoUrl: payload.videoUrl,
+      linkUrl: payload.linkUrl,
+      linkLabel: payload.linkLabel,
+      tags: payload.tags || [],
       createdAt: new Date().toISOString(),
       likes: 0,
       isLiked: false,
       isSaved: false,
     };
     updatePosts([newPost, ...posts]);
+    if (isSupabaseConfigured) {
+      void upsertPostRemote(newPost);
+    }
   };
 
-  // Update existing post content & category (Admin only)
-  const handleUpdatePost = (id: string, newContent: string, newCategory: string) => {
+  // Update existing post content, category & media links (Admin only)
+  const handleUpdatePost = (id: string, fields: PostUpdateFields) => {
     if (!isAdmin) return;
-    const updated = posts.map((p) =>
-      p.id === id ? { ...p, content: newContent, category: newCategory } : p
-    );
+    let updatedTarget: BlogPost | null = null;
+    const updated = posts.map((p) => {
+      if (p.id !== id) return p;
+      updatedTarget = {
+        ...p,
+        content: fields.content,
+        category: fields.category,
+        image: fields.image,
+        videoUrl: fields.videoUrl,
+        linkUrl: fields.linkUrl,
+        linkLabel: fields.linkLabel,
+      };
+      return updatedTarget;
+    });
     updatePosts(updated);
+    if (isSupabaseConfigured && updatedTarget) {
+      void upsertPostRemote(updatedTarget);
+    }
   };
 
-  // Toggle like (Any visitor can like)
+  // Toggle like (Any visitor can like — synced atomically when Supabase is active)
   const handleToggleLike = (id: string) => {
+    const likedIds = getLocalIdSet('liked');
+    const wasLiked = likedIds.has(id);
+    const delta = wasLiked ? -1 : 1;
+
+    if (wasLiked) {
+      likedIds.delete(id);
+    } else {
+      likedIds.add(id);
+    }
+    saveLocalIdSet('liked', likedIds);
+
     const updated = posts.map((p) => {
       if (p.id === id) {
-        const isLiked = !p.isLiked;
-        const likes = isLiked ? (p.likes || 0) + 1 : Math.max(0, (p.likes || 0) - 1);
-        return { ...p, isLiked, likes };
+        return {
+          ...p,
+          isLiked: !wasLiked,
+          likes: Math.max(0, (p.likes || 0) + delta),
+        };
       }
       return p;
     });
     updatePosts(updated);
+
+    if (isSupabaseConfigured) {
+      void adjustPostLikeRemote(id, delta).then((remoteCount) => {
+        if (typeof remoteCount === 'number') {
+          setPosts((prev) => {
+            const synced = prev.map((p) => (p.id === id ? { ...p, likes: remoteCount } : p));
+            saveStoredPosts(synced);
+            return synced;
+          });
+        }
+      });
+    }
   };
 
-  // Toggle save / bookmark
+  // Toggle save / bookmark (per-visitor local storage)
   const handleToggleSave = (id: string) => {
+    const savedIds = getLocalIdSet('saved');
+    const wasSaved = savedIds.has(id);
+    if (wasSaved) {
+      savedIds.delete(id);
+    } else {
+      savedIds.add(id);
+    }
+    saveLocalIdSet('saved', savedIds);
+
     const updated = posts.map((p) =>
-      p.id === id ? { ...p, isSaved: !p.isSaved } : p
+      p.id === id ? { ...p, isSaved: !wasSaved } : p
     );
     updatePosts(updated);
   };
@@ -150,6 +249,9 @@ export default function App() {
     if (window.confirm('¿Deseas borrar esta publicación?')) {
       const updated = posts.filter((p) => p.id !== id);
       updatePosts(updated);
+      if (isSupabaseConfigured) {
+        void deletePostRemote(id);
+      }
     }
   };
 
@@ -162,13 +264,6 @@ export default function App() {
     document.body.appendChild(a);
     a.click();
     a.remove();
-  };
-
-  const handleResetData = () => {
-    if (window.confirm('¿Quieres reiniciar con los ejemplos iniciales y categorías por defecto?')) {
-      updatePosts(INITIAL_POSTS);
-      handleSaveCategories(DEFAULT_CATEGORIES);
-    }
   };
 
   const handleOpenComposerOnMobile = () => {
@@ -438,13 +533,9 @@ export default function App() {
                 </button>
               </>
             ) : (
-              <button
-                onClick={() => setIsAdminModalOpen(true)}
-                className="hover:text-stone-700 dark:text-stone-300 transition-colors flex items-center gap-1 opacity-70 hover:opacity-100"
-              >
-                <Lock className="w-3 h-3" />
-                <span>acceso autor</span>
-              </button>
+              <span className="text-stone-400 dark:text-stone-500">
+                @{profile.handle}
+              </span>
             )}
           </div>
         </div>

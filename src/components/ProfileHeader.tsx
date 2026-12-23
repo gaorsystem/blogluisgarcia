@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { UserProfile } from '../types/journal';
-import { Edit2, Moon, Sun, Shield, ShieldCheck, Sparkles, Camera, BookOpen, Heart } from 'lucide-react';
+import { Edit2, Moon, Sun, ShieldCheck, Sparkles, Camera, BookOpen, Heart } from 'lucide-react';
 import { PWAInstallButton } from './PWAInstallButton';
+import { SocialLinksBar } from './SocialLinksBar';
 
 interface ProfileHeaderProps {
   profile: UserProfile;
@@ -26,6 +27,31 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
   onOpenAdminModal,
   onOpenPortal,
 }) => {
+  const tapCountRef = useRef(0);
+  const tapTimerRef = useRef<number | null>(null);
+
+  const handleAvatarClick = () => {
+    if (isAdmin) {
+      onOpenEditProfile();
+      return;
+    }
+
+    tapCountRef.current += 1;
+    if (tapTimerRef.current) {
+      window.clearTimeout(tapTimerRef.current);
+    }
+
+    if (tapCountRef.current >= 3) {
+      tapCountRef.current = 0;
+      onOpenAdminModal();
+      return;
+    }
+
+    tapTimerRef.current = window.setTimeout(() => {
+      tapCountRef.current = 0;
+    }, 1200);
+  };
+
   return (
     <header className="pt-4 sm:pt-6 pb-3 px-4">
       <div className="max-w-xl mx-auto rounded-[26px] bg-white dark:bg-[#14141A] border border-[#EAE4DC] dark:border-[#262630] shadow-[0_12px_40px_-18px_rgba(234,88,12,0.16)] dark:shadow-[0_12px_40px_-18px_rgba(0,0,0,0.72)] overflow-hidden transition-colors">
@@ -48,24 +74,16 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
           <div className="flex items-center gap-1.5 shrink-0">
             <PWAInstallButton />
 
-            <button
-              onClick={onOpenAdminModal}
-              title={isAdmin ? 'Modo autor activo' : 'Acceso autor / admin'}
-              className={`p-1.5 rounded-xl transition-colors flex items-center gap-1 text-xs cursor-pointer active:scale-95 whitespace-nowrap shrink-0 ${
-                isAdmin
-                  ? 'bg-amber-100 text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 px-2'
-                  : 'text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800'
-              }`}
-            >
-              {isAdmin ? (
+            {isAdmin && (
+              <button
+                onClick={onOpenAdminModal}
+                title="Modo autor activo"
+                className="p-1.5 rounded-xl transition-colors flex items-center gap-1 text-xs cursor-pointer active:scale-95 whitespace-nowrap shrink-0 bg-amber-100 text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 px-2"
+              >
                 <ShieldCheck className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-              ) : (
-                <Shield className="w-4 h-4" />
-              )}
-              {isAdmin && (
                 <span className="font-code text-[11px] font-bold hidden sm:inline">admin</span>
-              )}
-            </button>
+              </button>
+            )}
 
             {isAdmin && (
               <button
@@ -94,9 +112,9 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
         {/* Main Identity Block */}
         <div className="px-4 sm:px-5 pt-4 pb-5 flex items-start gap-4">
           <div
-            onClick={isAdmin ? onOpenEditProfile : onOpenPortal}
-            className="relative group shrink-0 cursor-pointer"
-            title={isAdmin ? 'Cambiar foto y presentación' : 'Abrir tarjeta de presentación'}
+            onClick={handleAvatarClick}
+            className="relative group shrink-0 cursor-pointer select-none"
+            title={isAdmin ? 'Cambiar foto y presentación' : profile.name}
           >
             <div className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-2xl p-[3px] bg-gradient-to-tr from-orange-500 via-rose-500 to-amber-300 shadow-md shadow-orange-500/15 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-[-2deg]">
               <img
@@ -141,6 +159,10 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                 <strong className="text-stone-900 dark:text-stone-100">{totalLikes}</strong>
                 <span>likes</span>
               </span>
+            </div>
+
+            <div className="pt-1.5">
+              <SocialLinksBar socials={profile.socials} />
             </div>
           </div>
         </div>
