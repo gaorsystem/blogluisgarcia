@@ -3,6 +3,7 @@ import { X, Heart, Bookmark, Share2, Check, Edit2, Trash2 } from 'lucide-react';
 import { BlogCategory, BlogPost, UserProfile } from '../types/journal';
 import { formatTimeAgo } from '../lib/storage';
 import { PostMediaEmbed } from './PostMediaEmbed';
+import { sharePostUrl } from '../lib/share';
 
 interface PostReaderModalProps {
   post: BlogPost | null;
@@ -67,13 +68,12 @@ export const PostReaderModal: React.FC<PostReaderModalProps> = ({
   const categoryLabel =
     categories.find((c) => c.id === post.category)?.label || post.category;
 
-  const handleShare = () => {
-    const shareText = [post.content, post.videoUrl || '', post.linkUrl || '']
-      .filter(Boolean)
-      .join('\n');
-    navigator.clipboard.writeText(shareText);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleShare = async () => {
+    const result = await sharePostUrl(post.id, 'Adentro escampa');
+    if (result === 'copied') {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    }
   };
 
   return (
@@ -216,14 +216,15 @@ export const PostReaderModal: React.FC<PostReaderModalProps> = ({
             <button
               type="button"
               onClick={handleShare}
-              className="flex items-center gap-1 hover:text-[#16243B] dark:hover:text-[#E9EFF6] transition-colors active:scale-95 cursor-pointer"
+              title="Copiar enlace directo de la publicación"
+              className="flex items-center gap-1 hover:text-[#0F2340] dark:hover:text-[#EEF4FA] transition-colors active:scale-95 cursor-pointer"
             >
               {copied ? (
-                <Check className="w-3.5 h-3.5 text-[#3B6D5C] dark:text-[#8FD1B8]" />
+                <Check className="w-3.5 h-3.5 text-[#1F7A6B] dark:text-[#7CD5C5]" />
               ) : (
                 <Share2 className="w-3.5 h-3.5" />
               )}
-              <span>{copied ? '¡Copiado!' : 'Compartir'}</span>
+              <span>{copied ? '¡Link copiado!' : 'Compartir'}</span>
             </button>
           </div>
 

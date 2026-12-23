@@ -37,6 +37,7 @@ import { EditProfileModal } from './components/EditProfileModal';
 import { WelcomePortal } from './components/WelcomePortal';
 import { CinematicIntro } from './components/CinematicIntro';
 import { unlockIntroAudio } from './lib/introAudio';
+import { clearPostParamFromUrl } from './lib/share';
 
 export default function App() {
   const [posts, setPosts] = useState<BlogPost[]>([]);
@@ -49,9 +50,14 @@ export default function App() {
   const [isCategoryModalOpen, setIsCategoryModalOpen] = useState(false);
   const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
   const [isEditProfileModalOpen, setIsEditProfileModalOpen] = useState(false);
-  const [showPortal, setShowPortal] = useState(true);
-  const [showIntro, setShowIntro] = useState(true);
-  const [selectedPostId, setSelectedPostId] = useState<string | null>(null);
+  const initialSharedPostId =
+    typeof window !== 'undefined'
+      ? new URLSearchParams(window.location.search).get('post')
+      : null;
+
+  const [showPortal, setShowPortal] = useState(!initialSharedPostId);
+  const [showIntro, setShowIntro] = useState(!initialSharedPostId);
+  const [selectedPostId, setSelectedPostId] = useState<string | null>(initialSharedPostId);
   const [autoEditPostId, setAutoEditPostId] = useState<string | null>(null);
 
   const composerRef = useRef<HTMLDivElement>(null);
@@ -634,11 +640,15 @@ export default function App() {
         profile={profile}
         categories={categories}
         isAdmin={isAdmin}
-        onClose={() => setSelectedPostId(null)}
+        onClose={() => {
+          setSelectedPostId(null);
+          clearPostParamFromUrl();
+        }}
         onToggleLike={handleToggleLike}
         onToggleSave={handleToggleSave}
         onEdit={(target) => {
           setSelectedPostId(null);
+          clearPostParamFromUrl();
           setAutoEditPostId(target.id);
         }}
         onDelete={handleDeletePost}

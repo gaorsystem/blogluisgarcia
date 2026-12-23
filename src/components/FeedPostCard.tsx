@@ -20,6 +20,7 @@ import {
   isDirectVideoUrl,
   detectSocialPlatform,
 } from '../lib/media';
+import { sharePostUrl } from '../lib/share';
 
 export interface PostUpdateFields {
   content: string;
@@ -124,14 +125,13 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = ({
     }
   }, [autoEdit, isAdmin, post, onAutoEditConsumed]);
 
-  const handleShare = (e: React.MouseEvent) => {
+  const handleShare = async (e: React.MouseEvent) => {
     e.stopPropagation();
-    const shareText = [post.content, post.videoUrl || '', post.linkUrl || '']
-      .filter(Boolean)
-      .join('\n');
-    navigator.clipboard.writeText(shareText);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    const result = await sharePostUrl(post.id, 'Adentro escampa');
+    if (result === 'copied') {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    }
   };
 
   const handleSaveEdit = () => {
@@ -440,15 +440,15 @@ export const FeedPostCard: React.FC<FeedPostCardProps> = ({
             <button
               type="button"
               onClick={handleShare}
-              title="Copiar texto de la publicación"
-              className="flex items-center gap-1 hover:text-[#16243B] dark:hover:text-[#E9EFF6] transition-colors active:scale-95 cursor-pointer"
+              title="Copiar enlace directo de la publicación"
+              className="flex items-center gap-1 hover:text-[#0F2340] dark:hover:text-[#EEF4FA] transition-colors active:scale-95 cursor-pointer"
             >
               {copied ? (
-                <Check className="w-3.5 h-3.5 text-[#3B6D5C] dark:text-[#8FD1B8]" />
+                <Check className="w-3.5 h-3.5 text-[#1F7A6B] dark:text-[#7CD5C5]" />
               ) : (
                 <Share2 className="w-3.5 h-3.5" />
               )}
-              <span>{copied ? '¡Copiado!' : 'Compartir'}</span>
+              <span>{copied ? '¡Link copiado!' : 'Compartir'}</span>
             </button>
           </div>
         </div>
