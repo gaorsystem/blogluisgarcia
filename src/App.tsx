@@ -28,6 +28,7 @@ import {
 import { ProfileHeader } from './components/ProfileHeader';
 import { FeedComposer, ComposerPayload } from './components/FeedComposer';
 import { FeedPostCard, PostUpdateFields } from './components/FeedPostCard';
+import { PostReaderModal } from './components/PostReaderModal';
 import { CategoryManagerModal } from './components/CategoryManagerModal';
 import { AdminLoginModal } from './components/AdminLoginModal';
 import { MobileBottomNav } from './components/MobileBottomNav';
@@ -50,6 +51,8 @@ export default function App() {
   const [isEditProfileModalOpen, setIsEditProfileModalOpen] = useState(false);
   const [showPortal, setShowPortal] = useState(true);
   const [showIntro, setShowIntro] = useState(true);
+  const [selectedPostId, setSelectedPostId] = useState<string | null>(null);
+  const [autoEditPostId, setAutoEditPostId] = useState<string | null>(null);
 
   const composerRef = useRef<HTMLDivElement>(null);
   const isSavingProfileRef = useRef(false);
@@ -334,6 +337,11 @@ export default function App() {
     [posts]
   );
 
+  const selectedPost = useMemo(
+    () => (selectedPostId ? posts.find((p) => p.id === selectedPostId) || null : null),
+    [posts, selectedPostId]
+  );
+
   const handleEnterFromPortal = (category?: string) => {
     if (category) {
       setActiveTab(category);
@@ -532,6 +540,9 @@ export default function App() {
                 onToggleSave={handleToggleSave}
                 onDelete={handleDeletePost}
                 onUpdatePost={handleUpdatePost}
+                onOpenReader={(target) => setSelectedPostId(target.id)}
+                autoEdit={autoEditPostId === post.id}
+                onAutoEditConsumed={() => setAutoEditPostId(null)}
               />
             ))
           )}
@@ -614,6 +625,22 @@ export default function App() {
         onClose={() => setIsCategoryModalOpen(false)}
         categories={categories}
         onSaveCategories={handleSaveCategories}
+      />
+
+      {/* Full Post Reader Modal */}
+      <PostReaderModal
+        post={selectedPost}
+        profile={profile}
+        categories={categories}
+        isAdmin={isAdmin}
+        onClose={() => setSelectedPostId(null)}
+        onToggleLike={handleToggleLike}
+        onToggleSave={handleToggleSave}
+        onEdit={(target) => {
+          setSelectedPostId(null);
+          setAutoEditPostId(target.id);
+        }}
+        onDelete={handleDeletePost}
       />
 
       {/* Admin Login / Session Modal */}
