@@ -100,91 +100,48 @@ export function detectSocialPlatform(rawUrl: string): DetectedPlatform {
     host = 'enlace';
   }
 
+  const calmSlate =
+    'text-[#2C425B] dark:text-[#C8D8E8] bg-[#EEF3F7] dark:bg-[#19283C] border-[#CBD8E4] dark:border-[#2A405C]';
+  const calmNavy =
+    'text-[#16243B] dark:text-[#E2EAF2] bg-[#F3EEE5] dark:bg-[#1B2A3E] border-[#DDD6C9] dark:border-[#2A3F5B]';
+  const calmSage =
+    'text-[#1E4639] dark:text-[#9ED3BD] bg-[#E8F2EE] dark:bg-[#17302A] border-[#C4DDD3] dark:border-[#275146]';
+
   if (host.includes('tiktok.com')) {
-    return {
-      name: 'TikTok',
-      domain: host,
-      accentClass: 'text-pink-600 dark:text-pink-400 bg-pink-50 dark:bg-pink-950/40 border-pink-200/80 dark:border-pink-800/60',
-      badgeText: 'Ver en TikTok',
-    };
+    return { name: 'TikTok', domain: host, accentClass: calmSlate, badgeText: 'Ver en TikTok' };
   }
   if (host.includes('instagram.com')) {
-    return {
-      name: 'Instagram',
-      domain: host,
-      accentClass: 'text-fuchsia-600 dark:text-fuchsia-400 bg-fuchsia-50 dark:bg-fuchsia-950/40 border-fuchsia-200/80 dark:border-fuchsia-800/60',
-      badgeText: 'Ver en Instagram',
-    };
+    return { name: 'Instagram', domain: host, accentClass: calmSlate, badgeText: 'Ver en Instagram' };
   }
   if (host.includes('youtube.com') || host.includes('youtu.be')) {
-    return {
-      name: 'YouTube',
-      domain: host,
-      accentClass: 'text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40 border-red-200/80 dark:border-red-800/60',
-      badgeText: 'Abrir en YouTube',
-    };
+    return { name: 'YouTube', domain: host, accentClass: calmSlate, badgeText: 'Abrir en YouTube' };
   }
   if (host.includes('x.com') || host.includes('twitter.com')) {
-    return {
-      name: 'X',
-      domain: host,
-      accentClass: 'text-stone-800 dark:text-stone-200 bg-stone-100 dark:bg-stone-800/80 border-stone-300/80 dark:border-stone-700',
-      badgeText: 'Ver en X',
-    };
+    return { name: 'X', domain: host, accentClass: calmNavy, badgeText: 'Ver en X' };
   }
   if (host.includes('facebook.com') || host.includes('fb.watch')) {
-    return {
-      name: 'Facebook',
-      domain: host,
-      accentClass: 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 border-blue-200/80 dark:border-blue-800/60',
-      badgeText: 'Ver en Facebook',
-    };
+    return { name: 'Facebook', domain: host, accentClass: calmSlate, badgeText: 'Ver en Facebook' };
   }
   if (host.includes('linkedin.com')) {
-    return {
-      name: 'LinkedIn',
-      domain: host,
-      accentClass: 'text-sky-700 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/40 border-sky-200/80 dark:border-sky-800/60',
-      badgeText: 'Ver en LinkedIn',
-    };
+    return { name: 'LinkedIn', domain: host, accentClass: calmSlate, badgeText: 'Ver en LinkedIn' };
   }
   if (host.includes('threads.net')) {
-    return {
-      name: 'Threads',
-      domain: host,
-      accentClass: 'text-stone-800 dark:text-stone-200 bg-stone-100 dark:bg-stone-800/80 border-stone-300/80 dark:border-stone-700',
-      badgeText: 'Ver en Threads',
-    };
+    return { name: 'Threads', domain: host, accentClass: calmNavy, badgeText: 'Ver en Threads' };
   }
   if (host.includes('spotify.com')) {
-    return {
-      name: 'Spotify',
-      domain: host,
-      accentClass: 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200/80 dark:border-emerald-800/60',
-      badgeText: 'Escuchar en Spotify',
-    };
+    return { name: 'Spotify', domain: host, accentClass: calmSage, badgeText: 'Escuchar en Spotify' };
   }
   if (host.includes('wa.me') || host.includes('whatsapp.com')) {
-    return {
-      name: 'WhatsApp',
-      domain: host,
-      accentClass: 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200/80 dark:border-emerald-800/60',
-      badgeText: 'Abrir WhatsApp',
-    };
+    return { name: 'WhatsApp', domain: host, accentClass: calmSage, badgeText: 'Abrir WhatsApp' };
   }
   if (host.includes('github.com')) {
-    return {
-      name: 'GitHub',
-      domain: host,
-      accentClass: 'text-stone-800 dark:text-stone-200 bg-stone-100 dark:bg-stone-800/80 border-stone-300/80 dark:border-stone-700',
-      badgeText: 'Ver en GitHub',
-    };
+    return { name: 'GitHub', domain: host, accentClass: calmNavy, badgeText: 'Ver en GitHub' };
   }
 
   return {
     name: host.replace(/\.(com|net|org|io|app|blog|co)$/i, '') || 'Enlace',
     domain: host,
-    accentClass: 'text-orange-700 dark:text-orange-300 bg-orange-50 dark:bg-orange-950/40 border-orange-200/80 dark:border-orange-800/60',
+    accentClass: calmSlate,
     badgeText: 'Abrir complemento',
   };
 }

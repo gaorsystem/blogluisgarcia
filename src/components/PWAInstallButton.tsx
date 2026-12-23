@@ -2,7 +2,11 @@ import React, { useState } from 'react';
 import { Download, X, Share } from 'lucide-react';
 import { usePWAInstall } from '../lib/usePWAInstall';
 
-export const PWAInstallButton: React.FC = () => {
+interface PWAInstallButtonProps {
+  tone?: 'default' | 'calm';
+}
+
+export const PWAInstallButton: React.FC<PWAInstallButtonProps> = () => {
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [showIOSGuide, setShowIOSGuide] = useState(false);
 
@@ -11,13 +15,19 @@ export const PWAInstallButton: React.FC = () => {
     return null;
   }
 
+  const primaryBtnClass =
+    'inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#F7F3EB] bg-[#2C425B] hover:bg-[#1E3147] dark:bg-[#6F8AA6] dark:hover:bg-[#849FB9] dark:text-[#0D1522] rounded-full shadow-xs active:scale-95 transition-all whitespace-nowrap shrink-0 cursor-pointer';
+
+  const secondaryBtnClass =
+    'inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#16243B] dark:text-[#DCE6F0] bg-[#FFFDF9]/90 dark:bg-[#182538] hover:bg-[#EAE4D9] dark:hover:bg-[#22324A] border border-[#D8D1C4] dark:border-[#2B3E59] rounded-full shadow-xs active:scale-95 transition-all whitespace-nowrap shrink-0 cursor-pointer';
+
+  const iconAccentClass = 'text-[#4F6A85] dark:text-[#93ABC4]';
+  const badgeNumClass = 'bg-[#3A536D]';
+
   // Chromium / Android / Desktop native install prompt
   if (isInstallable) {
     return (
-      <button
-        onClick={install}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-gradient-to-r from-orange-500 to-rose-500 hover:from-orange-600 hover:to-rose-600 rounded-full shadow-sm active:scale-95 transition-all whitespace-nowrap shrink-0 cursor-pointer"
-      >
+      <button type="button" onClick={install} className={primaryBtnClass}>
         <Download className="w-3.5 h-3.5" />
         <span>Instalar</span>
       </button>
@@ -29,41 +39,47 @@ export const PWAInstallButton: React.FC = () => {
     return (
       <>
         <button
+          type="button"
           onClick={() => setShowIOSGuide(true)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-orange-700 dark:text-orange-300 bg-orange-50 dark:bg-orange-950/60 border border-orange-200 dark:border-orange-800/80 rounded-full shadow-xs active:scale-95 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+          className={secondaryBtnClass}
         >
-          <Download className="w-3.5 h-3.5" />
+          <Download className={`w-3.5 h-3.5 ${iconAccentClass}`} />
           <span>Instalar</span>
         </button>
 
         {showIOSGuide && (
-          <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/65 backdrop-blur-sm p-4">
-            <div className="w-full max-w-sm rounded-3xl bg-white dark:bg-[#16161C] border border-stone-200 dark:border-[#2A2A35] p-6 shadow-2xl space-y-4">
+          <div className="fixed inset-0 z-[70] flex items-center justify-center bg-[#0D1522]/70 backdrop-blur-sm p-4">
+            <div className="w-full max-w-sm rounded-3xl bg-[#FFFDF9] dark:bg-[#131E2E] border border-[#DFD9CE] dark:border-[#253750] p-6 shadow-2xl space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="font-bricolage text-base font-bold text-stone-900 dark:text-stone-50">
+                <h3 className="font-bricolage text-base font-bold text-[#16243B] dark:text-[#E9EFF6]">
                   Instalar en tu dispositivo
                 </h3>
                 <button
+                  type="button"
                   onClick={() => setShowIOSGuide(false)}
-                  className="p-1.5 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 rounded-lg cursor-pointer"
+                  className="p-1.5 text-slate-400 hover:text-[#16243B] dark:hover:text-white rounded-lg cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="space-y-2.5 text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
-                <div className="flex items-start gap-2.5 p-3 rounded-2xl bg-stone-50 dark:bg-[#1F1F27] border border-stone-200/70 dark:border-[#2E2E3A]">
-                  <span className="w-5 h-5 rounded-full bg-orange-500 text-white flex items-center justify-center font-bold shrink-0 text-[11px]">
+              <div className="space-y-2.5 text-xs text-[#334863] dark:text-[#B9CADB] leading-relaxed">
+                <div className="flex items-start gap-2.5 p-3 rounded-2xl bg-[#F4EFE6] dark:bg-[#1B293D] border border-[#E2DBD0] dark:border-[#2B3E59]">
+                  <span
+                    className={`w-5 h-5 rounded-full ${badgeNumClass} text-white flex items-center justify-center font-bold shrink-0 text-[11px]`}
+                  >
                     1
                   </span>
                   <p>
                     Pulsa el botón <strong>Compartir</strong>{' '}
-                    <Share className="w-3.5 h-3.5 inline mx-0.5 text-sky-500" /> en la barra de Safari.
+                    <Share className="w-3.5 h-3.5 inline mx-0.5 text-sky-600" /> en la barra de Safari.
                   </p>
                 </div>
 
-                <div className="flex items-start gap-2.5 p-3 rounded-2xl bg-stone-50 dark:bg-[#1F1F27] border border-stone-200/70 dark:border-[#2E2E3A]">
-                  <span className="w-5 h-5 rounded-full bg-orange-500 text-white flex items-center justify-center font-bold shrink-0 text-[11px]">
+                <div className="flex items-start gap-2.5 p-3 rounded-2xl bg-[#F4EFE6] dark:bg-[#1B293D] border border-[#E2DBD0] dark:border-[#2B3E59]">
+                  <span
+                    className={`w-5 h-5 rounded-full ${badgeNumClass} text-white flex items-center justify-center font-bold shrink-0 text-[11px]`}
+                  >
                     2
                   </span>
                   <p>
@@ -73,8 +89,9 @@ export const PWAInstallButton: React.FC = () => {
               </div>
 
               <button
+                type="button"
                 onClick={() => setShowIOSGuide(false)}
-                className="w-full py-2.5 rounded-xl bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer"
+                className="w-full py-2.5 rounded-xl bg-[#16243B] dark:bg-[#DCE6F0] text-[#F7F3EB] dark:text-[#0D1522] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer"
               >
                 Entendido
               </button>
@@ -91,41 +108,41 @@ export const PWAInstallButton: React.FC = () => {
       <button
         type="button"
         onClick={() => setShowIOSGuide(true)}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-stone-700 dark:text-stone-200 bg-stone-100 dark:bg-[#22222B] hover:bg-orange-50 dark:hover:bg-orange-950/50 border border-stone-200/80 dark:border-[#30303C] hover:border-orange-300 dark:hover:border-orange-700 rounded-full transition-all active:scale-95 whitespace-nowrap shrink-0 cursor-pointer"
+        className={secondaryBtnClass}
       >
-        <Download className="w-3.5 h-3.5 text-orange-500" />
+        <Download className={`w-3.5 h-3.5 ${iconAccentClass}`} />
         <span>Instalar</span>
       </button>
 
       {showIOSGuide && (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/65 backdrop-blur-sm p-4 whitespace-normal text-left"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#0D1522]/70 backdrop-blur-sm p-4 whitespace-normal text-left"
           onClick={() => setShowIOSGuide(false)}
         >
           <div
-            className="w-full max-w-sm rounded-3xl bg-white dark:bg-[#16161C] border border-stone-200 dark:border-[#2A2A35] p-6 shadow-2xl space-y-4"
+            className="w-full max-w-sm rounded-3xl bg-[#FFFDF9] dark:bg-[#131E2E] border border-[#DFD9CE] dark:border-[#253750] p-6 shadow-2xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
-              <h3 className="font-bricolage text-base font-bold text-stone-900 dark:text-stone-50">
+              <h3 className="font-bricolage text-base font-bold text-[#16243B] dark:text-[#E9EFF6]">
                 Instalar en tu dispositivo
               </h3>
               <button
                 type="button"
                 onClick={() => setShowIOSGuide(false)}
-                className="p-1.5 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 rounded-lg cursor-pointer"
+                className="p-1.5 text-slate-400 hover:text-[#16243B] dark:hover:text-white rounded-lg cursor-pointer"
                 aria-label="Cerrar"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <p className="text-xs text-stone-600 dark:text-stone-300 leading-relaxed font-normal">
+            <p className="text-xs text-[#334863] dark:text-[#B9CADB] leading-relaxed font-normal">
               Abre el menú de tu navegador y selecciona <strong>&quot;Instalar aplicación&quot;</strong> o <strong>&quot;Añadir a pantalla de inicio&quot;</strong> para abrirlo como app.
             </p>
             <button
               type="button"
               onClick={() => setShowIOSGuide(false)}
-              className="w-full text-center py-2.5 rounded-xl bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer"
+              className="w-full text-center py-2.5 rounded-xl bg-[#16243B] dark:bg-[#DCE6F0] text-[#F7F3EB] dark:text-[#0D1522] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer"
             >
               Entendido
             </button>

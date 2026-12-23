@@ -41,7 +41,7 @@ export const SocialLinksBar: React.FC<SocialLinksBarProps> = ({
       href: waHref,
       icon: <MessageCircle className="w-3.5 h-3.5" />,
       className:
-        'text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200/80 dark:border-emerald-800/60 hover:bg-emerald-100 dark:hover:bg-emerald-950/70',
+        'text-[#1E4639] dark:text-[#9ED3BD] bg-[#E8F2EE] dark:bg-[#17302A] border-[#C4DDD3] dark:border-[#275146] hover:bg-[#DAE9E3] dark:hover:bg-[#1E3E36]',
     });
   }
 
@@ -53,7 +53,7 @@ export const SocialLinksBar: React.FC<SocialLinksBarProps> = ({
       href: igHref,
       icon: <Instagram className="w-3.5 h-3.5" />,
       className:
-        'text-fuchsia-700 dark:text-fuchsia-300 bg-fuchsia-50 dark:bg-fuchsia-950/40 border-fuchsia-200/80 dark:border-fuchsia-800/60 hover:bg-fuchsia-100 dark:hover:bg-fuchsia-950/70',
+        'text-[#2C425B] dark:text-[#C5D5E6] bg-[#EDF2F6] dark:bg-[#1A293D] border-[#CDD9E5] dark:border-[#2A3F5B] hover:bg-[#E1E9F1] dark:hover:bg-[#22354E]',
     });
   }
 
@@ -65,7 +65,7 @@ export const SocialLinksBar: React.FC<SocialLinksBarProps> = ({
       href: ttHref,
       icon: <Music2 className="w-3.5 h-3.5" />,
       className:
-        'text-pink-700 dark:text-pink-300 bg-pink-50 dark:bg-pink-950/40 border-pink-200/80 dark:border-pink-800/60 hover:bg-pink-100 dark:hover:bg-pink-950/70',
+        'text-[#2C425B] dark:text-[#C5D5E6] bg-[#EDF2F6] dark:bg-[#1A293D] border-[#CDD9E5] dark:border-[#2A3F5B] hover:bg-[#E1E9F1] dark:hover:bg-[#22354E]',
     });
   }
 
@@ -77,7 +77,7 @@ export const SocialLinksBar: React.FC<SocialLinksBarProps> = ({
       href: ytHref,
       icon: <Youtube className="w-3.5 h-3.5" />,
       className:
-        'text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-950/40 border-red-200/80 dark:border-red-800/60 hover:bg-red-100 dark:hover:bg-red-950/70',
+        'text-[#2C425B] dark:text-[#C5D5E6] bg-[#EDF2F6] dark:bg-[#1A293D] border-[#CDD9E5] dark:border-[#2A3F5B] hover:bg-[#E1E9F1] dark:hover:bg-[#22354E]',
     });
   }
 
@@ -89,7 +89,7 @@ export const SocialLinksBar: React.FC<SocialLinksBarProps> = ({
       href: xHref,
       icon: <AtSign className="w-3.5 h-3.5" />,
       className:
-        'text-stone-700 dark:text-stone-200 bg-stone-100 dark:bg-[#1E1E26] border-stone-200/80 dark:border-[#2E2E3A] hover:bg-stone-200/70 dark:hover:bg-[#282834]',
+        'text-[#16243B] dark:text-[#D9E4EE] bg-[#F1ECE3] dark:bg-[#19273B] border-[#DDD6C9] dark:border-[#273B56] hover:bg-[#E6DFD3] dark:hover:bg-[#21334B]',
     });
   }
 
@@ -101,7 +101,7 @@ export const SocialLinksBar: React.FC<SocialLinksBarProps> = ({
       href: liHref,
       icon: <Linkedin className="w-3.5 h-3.5" />,
       className:
-        'text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/40 border-sky-200/80 dark:border-sky-800/60 hover:bg-sky-100 dark:hover:bg-sky-950/70',
+        'text-[#2C425B] dark:text-[#C5D5E6] bg-[#EDF2F6] dark:bg-[#1A293D] border-[#CDD9E5] dark:border-[#2A3F5B] hover:bg-[#E1E9F1] dark:hover:bg-[#22354E]',
     });
   }
 
@@ -113,7 +113,7 @@ export const SocialLinksBar: React.FC<SocialLinksBarProps> = ({
       href: ghHref,
       icon: <Github className="w-3.5 h-3.5" />,
       className:
-        'text-stone-700 dark:text-stone-200 bg-stone-100 dark:bg-[#1E1E26] border-stone-200/80 dark:border-[#2E2E3A] hover:bg-stone-200/70 dark:hover:bg-[#282834]',
+        'text-[#16243B] dark:text-[#D9E4EE] bg-[#F1ECE3] dark:bg-[#19273B] border-[#DDD6C9] dark:border-[#273B56] hover:bg-[#E6DFD3] dark:hover:bg-[#21334B]',
     });
   }
 
@@ -125,7 +125,7 @@ export const SocialLinksBar: React.FC<SocialLinksBarProps> = ({
       href: webHref,
       icon: <Globe className="w-3.5 h-3.5" />,
       className:
-        'text-orange-700 dark:text-orange-300 bg-orange-50 dark:bg-orange-950/40 border-orange-200/80 dark:border-orange-800/60 hover:bg-orange-100 dark:hover:bg-orange-950/70',
+        'text-[#2C425B] dark:text-[#C5D5E6] bg-[#EDF2F6] dark:bg-[#1A293D] border-[#CDD9E5] dark:border-[#2A3F5B] hover:bg-[#E1E9F1] dark:hover:bg-[#22354E]',
     });
   }
 

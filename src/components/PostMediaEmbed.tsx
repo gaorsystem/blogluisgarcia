@@ -39,7 +39,7 @@ export const PostMediaEmbed: React.FC<PostMediaEmbedProps> = ({
     <div className="space-y-2.5">
       {/* Attached Image */}
       {safeImage && (
-        <div className="rounded-2xl overflow-hidden border border-[#EAE4DC] dark:border-[#262630] bg-stone-100 dark:bg-[#1C1C24] max-h-80">
+        <div className="rounded-2xl overflow-hidden border border-[#DFD8CB] dark:border-[#24364F] bg-[#EFEAE0] dark:bg-[#19273B] max-h-80">
           <img
             src={safeImage}
             alt="Imagen de la publicación"
@@ -52,7 +52,7 @@ export const PostMediaEmbed: React.FC<PostMediaEmbedProps> = ({
 
       {/* Autoplay Video (YouTube Embed or Direct MP4/WebM) */}
       {ytId && (
-        <div className="relative rounded-2xl overflow-hidden border border-[#EAE4DC] dark:border-[#262630] aspect-video bg-black shadow-xs">
+        <div className="relative rounded-2xl overflow-hidden border border-[#DFD8CB] dark:border-[#24364F] aspect-video bg-[#0D1522] shadow-xs">
           <iframe
             src={getYouTubeEmbedUrl(ytId)}
             title="Video de la publicación"
@@ -65,7 +65,7 @@ export const PostMediaEmbed: React.FC<PostMediaEmbedProps> = ({
       )}
 
       {isMp4 && safeVideo && (
-        <div className="relative rounded-2xl overflow-hidden border border-[#EAE4DC] dark:border-[#262630] bg-black max-h-80 shadow-xs">
+        <div className="relative rounded-2xl overflow-hidden border border-[#DFD8CB] dark:border-[#24364F] bg-[#0D1522] max-h-80 shadow-xs">
           <video
             src={safeVideo}
             autoPlay

@@ -42,7 +42,6 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
   onCompleteRef.current = onComplete;
   const exitingRef = useRef(false);
 
-  // Sync whether audio context is already unlocked on mount
   useEffect(() => {
     setAudioReady(isAudioUnlocked());
     const tryUnlock = async () => {
@@ -74,9 +73,9 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
     // Calm atmospheric opening silence before first keypress
     let cursor = 900;
 
-    // Act 1a: Slow, organic mechanical typewriter for Line 1 (~102ms/char)
+    // Act 1a: Slow, organic mechanical typewriter for Line 1
     LINE_1.split('').forEach((char, i) => {
-      const jitter = ((i * 17) % 26) - 10; // -10..15ms organic feel
+      const jitter = ((i * 17) % 26) - 10;
       cursor += char === ',' ? 360 : char === ' ' ? 115 : 102 + jitter;
       const at = cursor;
       timers.push(
@@ -102,7 +101,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
 
     cursor += 460;
 
-    // Act 1b: Slow, organic mechanical typewriter for Line 2 (~98ms/char)
+    // Act 1b: Slow, organic mechanical typewriter for Line 2
     LINE_2.split('').forEach((char, i) => {
       const jitter = ((i * 23) % 24) - 9;
       cursor += char === ',' ? 360 : char === '.' ? 260 : char === ' ' ? 112 : 98 + jitter;
@@ -130,7 +129,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
       }, revealStart)
     );
 
-    // Hold poetic statement gracefully (~3.6s)
+    // Hold poetic statement gracefully
     const exitStart = revealStart + 3600;
     timers.push(
       window.setTimeout(() => {
@@ -191,28 +190,25 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
           handleSkip();
         }
       }}
-      className={`fixed inset-0 z-[100] flex items-center justify-center bg-[#060609] text-white overflow-hidden select-none cursor-pointer ${
+      className={`fixed inset-0 z-[100] flex items-center justify-center bg-[#F7F3EB] dark:bg-[#0D1522] text-[#16243B] dark:text-[#E9EFF6] overflow-hidden select-none cursor-pointer transition-colors ${
         phase === 'exit' ? 'animate-cinema-exit-slow' : ''
       }`}
     >
-      {/* Calm warm theater vignette */}
+      {/* Calm misty radial atmosphere matching portada */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 68% 55% at 50% 50%, rgba(249,115,22,0.14) 0%, rgba(225,29,72,0.06) 42%, rgba(6,6,9,0) 76%)',
+            'radial-gradient(ellipse 68% 55% at 50% 50%, rgba(111,138,166,0.18) 0%, rgba(79,106,133,0.08) 42%, transparent 76%)',
         }}
       />
 
-      {/* Subtle breathing dot field */}
+      {/* Subtle breathing slate-blue dot matrix */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 animate-intro-grid"
+        className="pointer-events-none absolute inset-0 animate-intro-grid bg-calm-dots"
         style={{
-          backgroundImage:
-            'radial-gradient(rgba(251, 146, 60, 0.24) 1px, transparent 1px)',
-          backgroundSize: '32px 32px',
           maskImage:
             'radial-gradient(ellipse 58% 48% at 50% 50%, black 20%, transparent 78%)',
           WebkitMaskImage:
@@ -223,30 +219,30 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
       {/* Slow ambient light curtain */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 h-44 bg-gradient-to-b from-transparent via-amber-200/[0.045] to-transparent animate-intro-scan-slow"
+        className="pointer-events-none absolute inset-x-0 h-44 bg-gradient-to-b from-transparent via-[#6F8AA6]/[0.10] dark:via-[#9BB5CE]/[0.07] to-transparent animate-intro-scan-slow"
       />
 
-      {/* Velvety horizontal cinema flare on Act 2 */}
+      {/* Velvety horizontal flare on Act 2 */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[1.5px] bg-gradient-to-r from-transparent via-amber-200/90 to-transparent blur-[1px] ${
+        className={`pointer-events-none absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[1.5px] bg-gradient-to-r from-transparent via-[#5B7692]/75 dark:via-[#B8CCE0]/80 to-transparent blur-[1px] ${
           phase === 'reveal' ? 'animate-cinema-flare-slow' : 'opacity-0'
         }`}
       />
 
-      {/* Deep warm bloom behind typography */}
+      {/* Deep misty bloom behind typography */}
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute w-[560px] max-w-[92vw] h-[260px] rounded-full blur-3xl transition-all duration-[1600ms] ease-out ${
           phase === 'reveal'
-            ? 'opacity-70 scale-105'
+            ? 'opacity-65 scale-105'
             : phase === 'exit'
             ? 'opacity-0 scale-150'
             : 'opacity-35 scale-90'
         }`}
         style={{
           background:
-            'radial-gradient(circle, rgba(251,146,60,0.38) 0%, rgba(244,63,94,0.2) 48%, transparent 76%)',
+            'radial-gradient(circle, rgba(124,150,176,0.34) 0%, rgba(45,68,94,0.14) 50%, transparent 76%)',
         }}
       />
 
@@ -260,37 +256,37 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
       >
         <div className="w-full max-w-lg text-center space-y-5">
           {/* Line 1 */}
-          <p className="font-code text-lg sm:text-2xl md:text-[26px] font-normal tracking-tight text-stone-200/95 min-h-[2rem] sm:min-h-[2.4rem]">
+          <p className="font-code text-base sm:text-2xl md:text-[25px] font-normal tracking-tight text-[#2A3F5A] dark:text-[#D9E4EE] min-h-[2rem] sm:min-h-[2.4rem]">
             <span>{typedLine1}</span>
             {(!line1Complete || !showLine2) && (
               <span
                 aria-hidden="true"
-                className="inline-block w-[3px] h-[1.05em] align-middle ml-1.5 rounded-full bg-amber-300 shadow-[0_0_12px_rgba(252,211,77,0.8)] animate-caret-glow"
+                className="inline-block w-[3px] h-[1.05em] align-middle ml-1.5 rounded-full bg-[#4F6A85] dark:bg-[#93ABC4] animate-caret-glow"
               />
             )}
           </p>
 
           {/* Line 2 */}
           <p
-            className={`font-code text-lg sm:text-2xl md:text-[26px] font-medium tracking-tight min-h-[2rem] sm:min-h-[2.4rem] transition-opacity duration-700 ${
+            className={`font-code text-base sm:text-2xl md:text-[25px] font-medium tracking-tight min-h-[2rem] sm:min-h-[2.4rem] transition-opacity duration-700 ${
               showLine2 ? 'opacity-100' : 'opacity-0'
             }`}
           >
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-orange-300 to-rose-300">
+            <span className="text-[#16243B] dark:text-[#F0F4F8]">
               {typedLine2}
             </span>
             {showLine2 && (
               <span
                 aria-hidden="true"
-                className="inline-block w-[3px] h-[1.05em] align-middle ml-1.5 rounded-full bg-orange-400 shadow-[0_0_12px_rgba(251,146,60,0.85)] animate-caret-glow"
+                className="inline-block w-[3px] h-[1.05em] align-middle ml-1.5 rounded-full bg-[#16243B] dark:bg-[#B8CCE0] animate-caret-glow"
               />
             )}
           </p>
 
-          {/* Subtle minimal horizon line that quietly breathes underneath */}
+          {/* Subtle minimal horizon line */}
           <div className="pt-4 flex justify-center">
             <div
-              className={`h-[1px] rounded-full bg-gradient-to-r from-transparent via-orange-300/60 to-transparent transition-all duration-[1800ms] ease-out ${
+              className={`h-[1px] rounded-full bg-gradient-to-r from-transparent via-[#5B7692]/60 dark:via-[#8FA8C3]/55 to-transparent transition-all duration-[1800ms] ease-out ${
                 showLine2 ? 'w-36 opacity-100' : 'w-12 opacity-40'
               }`}
             />
@@ -298,7 +294,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
         </div>
       </div>
 
-      {/* ACT 2: Poetic Closing Statement */}
+      {/* ACT 2: Poetic Closing Statement in Lora */}
       <div
         className={`relative z-10 flex flex-col items-center text-center px-6 transition-all duration-[1200ms] ease-out ${
           phase === 'reveal'
@@ -309,7 +305,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
         }`}
       >
         <p
-          className={`mb-5 font-code text-[11px] sm:text-xs tracking-[0.3em] uppercase text-orange-200/75 ${
+          className={`mb-5 font-code text-[11px] sm:text-xs tracking-[0.28em] uppercase text-[#546E89] dark:text-[#8FA8C3] ${
             phase === 'reveal' ? 'animate-word-reveal-slow' : 'opacity-0'
           }`}
         >
@@ -317,25 +313,27 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
         </p>
 
         <h1
-          className={`font-bricolage text-4xl sm:text-6xl md:text-7xl font-extrabold leading-[1.08] ${
+          className={`font-lora text-3xl sm:text-5xl md:text-6xl font-semibold leading-[1.12] ${
             phase === 'reveal' ? 'animate-title-track-slow' : ''
           }`}
         >
-          <span className="block text-stone-100">Hacer lo complejo,</span>
-          <span className="block text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-orange-400 to-rose-400">
+          <span className="block text-[#16243B] dark:text-[#EDF2F7]">
+            Hacer lo complejo,
+          </span>
+          <span className="block text-[#4F6A85] dark:text-[#9BB5CE] italic">
             simple.
           </span>
         </h1>
 
         <div
           aria-hidden="true"
-          className={`mt-6 h-[2px] rounded-full bg-gradient-to-r from-transparent via-orange-400/90 to-transparent ${
+          className={`mt-6 h-[1.5px] rounded-full bg-gradient-to-r from-transparent via-[#4F6A85]/80 dark:via-[#93ABC4]/80 to-transparent ${
             phase === 'reveal' ? 'animate-underline-grow-slow' : 'w-0 opacity-0'
           }`}
         />
 
         <p
-          className={`mt-5 font-code text-xs text-stone-400/90 tracking-[0.22em] ${
+          className={`mt-5 font-code text-xs text-[#5B7692] dark:text-[#86A0BA] tracking-[0.22em] ${
             phase === 'reveal' ? 'animate-word-reveal-delay-slow' : 'opacity-0'
           }`}
         >
@@ -344,7 +342,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
       </div>
 
       {/* Top-right discrete controls: Sound toggle + Skip */}
-      <div className="absolute top-6 right-6 z-20 flex items-center gap-2">
+      <div className="absolute top-6 right-5 sm:right-6 z-20 flex items-center gap-2">
         <button
           type="button"
           onClick={handleToggleSound}
@@ -352,8 +350,8 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
           aria-label={isAudible ? 'Silenciar sonido' : 'Activar sonido'}
           className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-code font-medium border transition-colors cursor-pointer ${
             isAudible
-              ? 'text-amber-200 bg-orange-500/15 border-orange-400/40 hover:bg-orange-500/25'
-              : 'text-stone-300 bg-white/8 border-white/15 hover:bg-white/15 hover:text-white'
+              ? 'text-[#16243B] dark:text-[#E9EFF6] bg-[#E3EBF3] dark:bg-[#1E314A] border-[#8FA8C3]/60 dark:border-[#5D7A96]/60'
+              : 'text-[#3B526B] dark:text-[#A8BCCD] bg-[#FFFDF9]/80 dark:bg-[#131E2E]/80 border-[#D8D1C4] dark:border-[#263852] hover:text-[#16243B] dark:hover:text-white'
           }`}
         >
           {isAudible ? (
@@ -370,7 +368,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
             e.stopPropagation();
             handleSkip();
           }}
-          className="px-3.5 py-1.5 rounded-full text-[11px] font-code font-medium text-stone-300/90 hover:text-white bg-white/8 hover:bg-white/15 border border-white/15 transition-colors cursor-pointer"
+          className="px-3.5 py-1.5 rounded-full text-[11px] font-code font-medium text-[#3B526B] dark:text-[#A8BCCD] bg-[#FFFDF9]/80 dark:bg-[#131E2E]/80 hover:bg-[#EAE4D9] dark:hover:bg-[#1E314A] hover:text-[#16243B] dark:hover:text-white border border-[#D8D1C4] dark:border-[#263852] transition-colors cursor-pointer"
         >
           Saltar
         </button>
@@ -379,9 +377,9 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
       {/* Whisper-thin bottom progress line synced with ~14.7s intro */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-white/[0.06]"
+        className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-[#16243B]/[0.08] dark:bg-white/[0.08]"
       >
-        <div className="h-full bg-gradient-to-r from-amber-300/70 via-orange-400/80 to-rose-400/70 animate-intro-progress" />
+        <div className="h-full bg-gradient-to-r from-[#2D445E] via-[#6B86A1] to-[#98AEC2] animate-intro-progress" />
       </div>
     </div>
   );

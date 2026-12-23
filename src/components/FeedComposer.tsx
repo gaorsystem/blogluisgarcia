@@ -29,8 +29,9 @@ interface FeedComposerProps {
 }
 
 const PRESET_IMAGES = [
-  { url: '/src/assets/images/journal_desk_atmosphere_1798051545574.jpg', label: 'Cuaderno y pluma' },
-  { url: '/src/assets/images/reading_sanctuary_corner_1798051546707.jpg', label: 'Rincón de lectura' },
+  { url: '/src/assets/images/rain_window_calm_1798058301105.jpg', label: 'Lluvia' },
+  { url: '/src/assets/images/journal_desk_atmosphere_1798051545574.jpg', label: 'Cuaderno' },
+  { url: '/src/assets/images/reading_sanctuary_corner_1798051546707.jpg', label: 'Lectura' },
 ];
 
 type AttachmentPanel = 'none' | 'image' | 'video' | 'link';
@@ -127,10 +128,10 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({
   const hasAnyAttachment = Boolean(selectedImage || videoUrl || linkUrl);
 
   return (
-    <div className="bg-white dark:bg-[#14141A] border border-[#EAE4DC] dark:border-[#262630] rounded-3xl p-4 sm:p-5 shadow-xs transition-colors">
+    <div className="bg-[#FFFDF9] dark:bg-[#131E2E] border border-[#DFD8CB] dark:border-[#24364F] rounded-3xl p-4 sm:p-5 shadow-xs transition-colors">
       <form onSubmit={handlePublish} className="space-y-3">
         <div className="flex gap-3 items-start">
-          <div className="w-10 h-10 rounded-2xl overflow-hidden shrink-0 border border-orange-200 dark:border-stone-700 bg-stone-100 ring-2 ring-orange-400/20">
+          <div className="w-10 h-10 rounded-2xl overflow-hidden shrink-0 border border-[#C8D4E0] dark:border-[#2A3F5B] bg-[#EFEAE0] dark:bg-[#1B2A3E]">
             <img
               src={profile.avatar}
               alt={profile.name}
@@ -145,7 +146,7 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({
               value={content}
               onChange={(e) => setContent(e.target.value)}
               placeholder="¿Qué estás pensando hoy? Puedes adjuntar imagen, video o link de otra red..."
-              className="w-full bg-transparent text-sm sm:text-base text-[#1A1715] dark:text-[#F4F1EC] placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:outline-none resize-none leading-relaxed font-sans"
+              className="w-full bg-transparent text-sm sm:text-base text-[#16243B] dark:text-[#E9EFF6] placeholder:text-[#7B8FA6] dark:placeholder:text-[#667F9B] focus:outline-none resize-none leading-relaxed font-sans"
             />
 
             {/* Live Preview of attached media */}
@@ -165,7 +166,7 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({
                         setSelectedImage('');
                         setImageUrlInput('');
                       }}
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-stone-100 dark:bg-[#1E1E26] text-stone-600 dark:text-stone-300 hover:text-rose-500 cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#EFEAE0] dark:bg-[#1B2A3E] text-[#3B526B] dark:text-[#A8BCCD] hover:text-[#16243B] cursor-pointer"
                     >
                       <X className="w-3 h-3" />
                       <span>Quitar imagen</span>
@@ -175,7 +176,7 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({
                     <button
                       type="button"
                       onClick={() => setVideoUrl('')}
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-stone-100 dark:bg-[#1E1E26] text-stone-600 dark:text-stone-300 hover:text-rose-500 cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#EFEAE0] dark:bg-[#1B2A3E] text-[#3B526B] dark:text-[#A8BCCD] hover:text-[#16243B] cursor-pointer"
                     >
                       <X className="w-3 h-3" />
                       <span>Quitar video</span>
@@ -188,7 +189,7 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({
                         setLinkUrl('');
                         setLinkLabel('');
                       }}
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-stone-100 dark:bg-[#1E1E26] text-stone-600 dark:text-stone-300 hover:text-rose-500 cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#EFEAE0] dark:bg-[#1B2A3E] text-[#3B526B] dark:text-[#A8BCCD] hover:text-[#16243B] cursor-pointer"
                     >
                       <X className="w-3 h-3" />
                       <span>Quitar enlace</span>
@@ -202,14 +203,14 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({
 
         {/* IMAGE PANEL */}
         {activePanel === 'image' && (
-          <div className="p-3 rounded-2xl bg-[#FAF7F2] dark:bg-[#1C1C24] border border-[#EAE4DC] dark:border-[#2C2C38] space-y-2.5 text-xs">
+          <div className="p-3 rounded-2xl bg-[#F7F3EB] dark:bg-[#19273B] border border-[#DFD8CB] dark:border-[#273B56] space-y-2.5 text-xs">
             <div className="flex items-center gap-2 flex-wrap">
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-[#14141A] border border-[#EAE4DC] dark:border-[#2E2E3A] text-stone-800 dark:text-stone-200 font-code font-medium hover:border-orange-400 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFFDF9] dark:bg-[#131E2E] border border-[#DFD8CB] dark:border-[#2A3F5B] text-[#16243B] dark:text-[#E9EFF6] font-code font-medium hover:border-[#6B86A1] transition-colors cursor-pointer"
               >
-                <Upload className="w-3.5 h-3.5 text-orange-500" />
+                <Upload className="w-3.5 h-3.5 text-[#4F6A85] dark:text-[#93ABC4]" />
                 <span>Subir foto</span>
               </button>
               <input
@@ -229,8 +230,8 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({
                   }}
                   className={`px-2.5 py-1.5 rounded-xl border font-code transition-colors cursor-pointer ${
                     selectedImage === img.url
-                      ? 'border-orange-500 bg-orange-50 dark:bg-orange-950/50 text-orange-700 dark:text-orange-300 font-semibold'
-                      : 'border-[#EAE4DC] dark:border-[#2E2E3A] bg-white dark:bg-[#14141A] text-stone-600 dark:text-stone-300'
+                      ? 'border-[#3B5570] bg-[#E3EBF3] dark:bg-[#233752] text-[#16243B] dark:text-[#E9EFF6] font-semibold'
+                      : 'border-[#DFD8CB] dark:border-[#2A3F5B] bg-[#FFFDF9] dark:bg-[#131E2E] text-[#3B526B] dark:text-[#A8BCCD]'
                   }`}
                 >
                   {img.label}
@@ -245,15 +246,15 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({
                 setSelectedImage(e.target.value.trim());
               }}
               placeholder="O pega la URL de una imagen (https://...)"
-              className="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#14141A] border border-[#EAE4DC] dark:border-[#2E2E3A] text-xs font-code text-[#1A1715] dark:text-[#F4F1EC] focus:outline-none focus:ring-2 focus:ring-orange-500/50"
+              className="w-full px-3 py-2 rounded-xl bg-[#FFFDF9] dark:bg-[#131E2E] border border-[#DFD8CB] dark:border-[#2A3F5B] text-xs font-code text-[#16243B] dark:text-[#E9EFF6] focus:outline-none focus:ring-2 focus:ring-[#4F6A85]/40"
             />
           </div>
         )}
 
         {/* VIDEO AUTOPLAY PANEL */}
         {activePanel === 'video' && (
-          <div className="p-3 rounded-2xl bg-[#FAF7F2] dark:bg-[#1C1C24] border border-[#EAE4DC] dark:border-[#2C2C38] space-y-1.5 text-xs">
-            <label className="block font-code font-medium text-stone-700 dark:text-stone-300">
+          <div className="p-3 rounded-2xl bg-[#F7F3EB] dark:bg-[#19273B] border border-[#DFD8CB] dark:border-[#273B56] space-y-1.5 text-xs">
+            <label className="block font-code font-medium text-[#2C425B] dark:text-[#C5D5E6]">
               URL de video (YouTube, Shorts o MP4 con reproducción automática)
             </label>
             <input
@@ -261,9 +262,9 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({
               value={videoUrl}
               onChange={(e) => setVideoUrl(e.target.value)}
               placeholder="https://youtube.com/watch?v=... o https://.../video.mp4"
-              className="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#14141A] border border-[#EAE4DC] dark:border-[#2E2E3A] text-xs font-code text-[#1A1715] dark:text-[#F4F1EC] focus:outline-none focus:ring-2 focus:ring-orange-500/50"
+              className="w-full px-3 py-2 rounded-xl bg-[#FFFDF9] dark:bg-[#131E2E] border border-[#DFD8CB] dark:border-[#2A3F5B] text-xs font-code text-[#16243B] dark:text-[#E9EFF6] focus:outline-none focus:ring-2 focus:ring-[#4F6A85]/40"
             />
-            <p className="text-[11px] text-stone-500 dark:text-stone-400">
+            <p className="text-[11px] text-[#5B7692] dark:text-[#86A0BA]">
               YouTube y MP4 se reproducen automáticamente en silencio y en bucle.
             </p>
           </div>
@@ -271,8 +272,8 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({
 
         {/* COMPANION SOCIAL LINK PANEL */}
         {activePanel === 'link' && (
-          <div className="p-3 rounded-2xl bg-[#FAF7F2] dark:bg-[#1C1C24] border border-[#EAE4DC] dark:border-[#2C2C38] space-y-2 text-xs">
-            <label className="block font-code font-medium text-stone-700 dark:text-stone-300">
+          <div className="p-3 rounded-2xl bg-[#F7F3EB] dark:bg-[#19273B] border border-[#DFD8CB] dark:border-[#273B56] space-y-2 text-xs">
+            <label className="block font-code font-medium text-[#2C425B] dark:text-[#C5D5E6]">
               Link complemento (TikTok, Instagram, Facebook, Spotify, X...)
             </label>
             <input
@@ -280,20 +281,20 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({
               value={linkUrl}
               onChange={(e) => setLinkUrl(e.target.value)}
               placeholder="https://www.tiktok.com/@usuario/video/..."
-              className="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#14141A] border border-[#EAE4DC] dark:border-[#2E2E3A] text-xs font-code text-[#1A1715] dark:text-[#F4F1EC] focus:outline-none focus:ring-2 focus:ring-orange-500/50"
+              className="w-full px-3 py-2 rounded-xl bg-[#FFFDF9] dark:bg-[#131E2E] border border-[#DFD8CB] dark:border-[#2A3F5B] text-xs font-code text-[#16243B] dark:text-[#E9EFF6] focus:outline-none focus:ring-2 focus:ring-[#4F6A85]/40"
             />
             <input
               type="text"
               value={linkLabel}
               onChange={(e) => setLinkLabel(e.target.value)}
               placeholder="Texto del botón (opcional, ej: Ver reel completo)"
-              className="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#14141A] border border-[#EAE4DC] dark:border-[#2E2E3A] text-xs font-sans text-[#1A1715] dark:text-[#F4F1EC] focus:outline-none focus:ring-2 focus:ring-orange-500/50"
+              className="w-full px-3 py-2 rounded-xl bg-[#FFFDF9] dark:bg-[#131E2E] border border-[#DFD8CB] dark:border-[#2A3F5B] text-xs font-sans text-[#16243B] dark:text-[#E9EFF6] focus:outline-none focus:ring-2 focus:ring-[#4F6A85]/40"
             />
           </div>
         )}
 
-        {/* Bottom Bar: Dynamic Category selectors + media buttons + Publish */}
-        <div className="pt-3 border-t border-[#F0EAE2] dark:border-[#23232D] flex items-center justify-between gap-2 flex-wrap">
+        {/* Bottom Bar */}
+        <div className="pt-3 border-t border-[#EBE5DA] dark:border-[#21324B] flex items-center justify-between gap-2 flex-wrap">
           <div className="flex items-center gap-1.5 flex-wrap">
             {categories.map((cat) => (
               <button
@@ -302,8 +303,8 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`px-3 py-1 text-xs rounded-full transition-all font-code cursor-pointer active:scale-95 ${
                   selectedCategory === cat.id
-                    ? 'bg-gradient-to-r from-orange-500 to-rose-500 text-white font-semibold shadow-xs'
-                    : 'text-stone-600 dark:text-stone-300 bg-stone-100 dark:bg-[#1E1E26] hover:bg-stone-200 dark:hover:bg-[#282834]'
+                    ? 'bg-[#16243B] dark:bg-[#DCE6F0] text-[#F7F3EB] dark:text-[#0D1522] font-semibold shadow-xs'
+                    : 'text-[#3B526B] dark:text-[#A8BCCD] bg-[#EFEAE0] dark:bg-[#1B2A3E] hover:bg-[#E4DDD0] dark:hover:bg-[#23354E]'
                 }`}
               >
                 #{cat.label}
@@ -314,7 +315,7 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({
               type="button"
               onClick={onOpenCategoryManager}
               title="Personalizar títulos de categorías"
-              className="p-1.5 text-stone-400 hover:text-orange-600 dark:hover:text-orange-400 rounded-full hover:bg-orange-50 dark:hover:bg-orange-950/40 transition-colors ml-0.5 active:scale-90 cursor-pointer"
+              className="p-1.5 text-[#6B8098] hover:text-[#16243B] dark:hover:text-[#E9EFF6] rounded-full hover:bg-[#EFEAE0] dark:hover:bg-[#1B2A3E] transition-colors ml-0.5 active:scale-90 cursor-pointer"
             >
               <Settings2 className="w-3.5 h-3.5" />
             </button>
@@ -327,8 +328,8 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({
               title="Añadir imagen"
               className={`p-2 rounded-xl border transition-all active:scale-90 cursor-pointer ${
                 activePanel === 'image' || selectedImage
-                  ? 'border-orange-500 text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-950/40'
-                  : 'border-transparent text-stone-500 hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-200 hover:bg-stone-100 dark:hover:bg-[#1E1E26]'
+                  ? 'border-[#4F6A85] text-[#16243B] dark:text-[#E9EFF6] bg-[#E3EBF3] dark:bg-[#22354E]'
+                  : 'border-transparent text-[#5B7692] hover:text-[#16243B] dark:text-[#8FA8C3] dark:hover:text-[#E9EFF6] hover:bg-[#EFEAE0] dark:hover:bg-[#1B2A3E]'
               }`}
             >
               <ImageIcon className="w-4 h-4" />
@@ -340,8 +341,8 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({
               title="Añadir video (YouTube o MP4 autoplay)"
               className={`p-2 rounded-xl border transition-all active:scale-90 cursor-pointer ${
                 activePanel === 'video' || videoUrl
-                  ? 'border-rose-500 text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40'
-                  : 'border-transparent text-stone-500 hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-200 hover:bg-stone-100 dark:hover:bg-[#1E1E26]'
+                  ? 'border-[#4F6A85] text-[#16243B] dark:text-[#E9EFF6] bg-[#E3EBF3] dark:bg-[#22354E]'
+                  : 'border-transparent text-[#5B7692] hover:text-[#16243B] dark:text-[#8FA8C3] dark:hover:text-[#E9EFF6] hover:bg-[#EFEAE0] dark:hover:bg-[#1B2A3E]'
               }`}
             >
               <Video className="w-4 h-4" />
@@ -353,8 +354,8 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({
               title="Añadir enlace complemento (TikTok, Instagram, etc.)"
               className={`p-2 rounded-xl border transition-all active:scale-90 cursor-pointer ${
                 activePanel === 'link' || linkUrl
-                  ? 'border-amber-500 text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40'
-                  : 'border-transparent text-stone-500 hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-200 hover:bg-stone-100 dark:hover:bg-[#1E1E26]'
+                  ? 'border-[#4F6A85] text-[#16243B] dark:text-[#E9EFF6] bg-[#E3EBF3] dark:bg-[#22354E]'
+                  : 'border-transparent text-[#5B7692] hover:text-[#16243B] dark:text-[#8FA8C3] dark:hover:text-[#E9EFF6] hover:bg-[#EFEAE0] dark:hover:bg-[#1B2A3E]'
               }`}
             >
               <Link2 className="w-4 h-4" />
@@ -363,7 +364,7 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({
             <button
               type="submit"
               disabled={!content.trim() && !hasAnyAttachment}
-              className="ml-1 flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-gradient-to-r from-orange-500 via-rose-500 to-amber-500 hover:opacity-95 rounded-full transition-all shadow-sm active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed font-code cursor-pointer"
+              className="ml-1 flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-[#F7F3EB] dark:text-[#0D1522] bg-[#16243B] dark:bg-[#DCE6F0] hover:opacity-90 rounded-full transition-all shadow-sm active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed font-code cursor-pointer"
             >
               <Send className="w-3.5 h-3.5" />
               <span>POST</span>

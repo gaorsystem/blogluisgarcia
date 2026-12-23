@@ -1,23 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <linearGradient id="pwaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FF6B4A" />
-      <stop offset="50%" stop-color="#F59E0B" />
-      <stop offset="100%" stop-color="#EC4899" />
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E314A" />
+      <stop offset="100%" stop-color="#121E30" />
     </linearGradient>
-    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
-      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#FF6B4A" flood-opacity="0.25" />
-    </filter>
+    <linearGradient id="canopy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7F3EB" />
+      <stop offset="100%" stop-color="#C9D7E5" />
+    </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="128" fill="#1C1917" />
-  <rect x="24" y="24" width="464" height="464" rx="104" fill="url(#pwaGrad)" filter="url(#shadow)" opacity="0.95" />
-  <g transform="translate(106, 106)" fill="#FFFFFF">
-    <!-- Playful Developer Quill & Terminal Terminal Prompt / >_ -->
-    <path d="M70 40 L180 150 L140 190 L30 80 Z" fill="#FFFFFF" opacity="0.9" />
-    <path d="M180 150 L230 200 L210 230 L150 200 Z" fill="#FFE4E6" />
-    <circle cx="240" cy="245" r="12" fill="#FFFFFF" />
-    <!-- Terminal caret -->
-    <rect x="20" y="240" width="80" height="18" rx="9" fill="#FFFFFF" opacity="0.8" />
-    <path d="M30 180 L75 210 L30 240" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+  <!-- Rounded deep navy badge -->
+  <rect width="512" height="512" rx="116" fill="url(#bg)" />
+
+  <!-- Subtle outer window/mist halo -->
+  <rect x="28" y="28" width="456" height="456" rx="92" fill="none" stroke="#6B86A1" stroke-opacity="0.22" stroke-width="4" />
+
+  <!-- Gentle falling raindrops -->
+  <g fill="#8FA8C3" opacity="0.9">
+    <path d="M162 100 C162 100 148 120 148 130 A14 14 0 0 0 176 130 C176 120 162 100 162 100 Z" />
+    <path d="M256 72 C256 72 242 92 242 102 A14 14 0 0 0 270 102 C270 92 256 72 256 72 Z" />
+    <path d="M350 100 C350 100 336 120 336 130 A14 14 0 0 0 364 130 C364 120 350 100 350 100 Z" />
   </g>
+
+  <!-- Quiet minimalist umbrella canopy -->
+  <path
+    d="M116 286 C120 198 184 152 256 152 C328 152 392 198 396 286 C373 271 346 271 325 286 C303 271 278 271 256 286 C234 271 209 271 187 286 C166 271 139 271 116 286 Z"
+    fill="url(#canopy)"
+  />
+
+  <!-- Top finial tip -->
+  <path d="M256 136 L256 156" stroke="#F7F3EB" stroke-width="14" stroke-linecap="round" />
+
+  <!-- Umbrella handle shaft & soft J-hook -->
+  <path
+    d="M256 284 L256 368 C256 392 238 408 216 408 C196 408 180 394 180 375"
+    fill="none"
+    stroke="#F7F3EB"
+    stroke-width="20"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Subtle dry shelter line underneath -->
+  <line x1="146" y1="428" x2="366" y2="428" stroke="#364B65" stroke-width="6" stroke-linecap="round" />
 </svg>

@@ -1,12 +1,9 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useRef } from 'react';
 import {
   ArrowRight,
   RotateCw,
   Moon,
   Sun,
-  BookOpen,
-  Heart,
-  Layers,
   Terminal,
 } from 'lucide-react';
 import { UserProfile, BlogCategory } from '../types/journal';
@@ -25,18 +22,11 @@ interface WelcomePortalProps {
   onReplayIntro?: () => void;
 }
 
-const TYPED_PHRASES = [
-  'hola, bienvenido',
-  'baja el ritmo un momento',
-  'pensamientos sencillos',
-  'notas de vida e ideas',
-];
+const PORTAL_IMAGE = '/src/assets/images/rain_window_calm_1798058301105.jpg';
 
 export const WelcomePortal: React.FC<WelcomePortalProps> = ({
   profile,
   categories,
-  postsCount,
-  totalLikes,
   isDarkMode,
   onToggleDarkMode,
   onEnter,
@@ -46,11 +36,6 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({
   const [isFlipped, setIsFlipped] = useState(false);
   const [isExiting, setIsExiting] = useState(false);
   const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0, glareX: 50, glareY: 50, active: false });
-
-  // Typewriter animation state
-  const [phraseIndex, setPhraseIndex] = useState(0);
-  const [displayedText, setDisplayedText] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
 
   const cardWrapRef = useRef<HTMLDivElement>(null);
   const avatarTapCountRef = useRef(0);
@@ -72,36 +57,14 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({
     }, 1200);
   };
 
-  useEffect(() => {
-    const currentPhrase = TYPED_PHRASES[phraseIndex];
-    let timeout: number;
-
-    if (!isDeleting && displayedText.length < currentPhrase.length) {
-      timeout = window.setTimeout(() => {
-        setDisplayedText(currentPhrase.slice(0, displayedText.length + 1));
-      }, 68);
-    } else if (!isDeleting && displayedText.length === currentPhrase.length) {
-      timeout = window.setTimeout(() => setIsDeleting(true), 2000);
-    } else if (isDeleting && displayedText.length > 0) {
-      timeout = window.setTimeout(() => {
-        setDisplayedText(currentPhrase.slice(0, displayedText.length - 1));
-      }, 36);
-    } else if (isDeleting && displayedText.length === 0) {
-      setIsDeleting(false);
-      setPhraseIndex((prev) => (prev + 1) % TYPED_PHRASES.length);
-    }
-
-    return () => window.clearTimeout(timeout);
-  }, [displayedText, isDeleting, phraseIndex]);
-
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!cardWrapRef.current) return;
     const rect = cardWrapRef.current.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
 
-    const rotateY = (px - 0.5) * 14; // max +/- 7deg
-    const rotateX = (0.5 - py) * 14;
+    const rotateY = (px - 0.5) * 12;
+    const rotateX = (0.5 - py) * 12;
 
     setTilt({
       rotateX,
@@ -125,55 +88,57 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({
 
   return (
     <div
-      className={`fixed inset-0 z-50 min-h-[100dvh] w-full overflow-y-auto overflow-x-hidden bg-[#FDFBF7] dark:bg-[#0B0B0F] text-[#1A1715] dark:text-[#F4F1EC] bg-dev-dots flex flex-col justify-between transition-colors ${
+      className={`fixed inset-0 z-50 min-h-[100dvh] w-full overflow-y-auto overflow-x-hidden bg-[#F7F3EB] dark:bg-[#0D1522] text-[#16243B] dark:text-[#E9EFF6] bg-calm-dots flex flex-col justify-between transition-colors ${
         isExiting ? 'animate-portal-exit pointer-events-none' : ''
       }`}
     >
-      {/* Floating ambient warm gradient orbs */}
+      {/* Soft misty slate-blue & cream ambient orbs */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
-        <div className="animate-orb-a absolute -top-24 -left-20 h-72 w-72 sm:h-96 sm:w-96 rounded-full bg-gradient-to-br from-orange-300/45 via-amber-200/35 to-rose-300/30 dark:from-orange-600/20 dark:via-amber-500/10 dark:to-rose-600/15 blur-3xl" />
-        <div className="animate-orb-b absolute -bottom-24 -right-20 h-72 w-72 sm:h-96 sm:w-96 rounded-full bg-gradient-to-tl from-rose-300/40 via-orange-200/35 to-yellow-200/30 dark:from-rose-600/20 dark:via-orange-600/15 dark:to-amber-600/10 blur-3xl" />
+        <div className="animate-orb-a absolute -top-28 -left-24 h-72 w-72 sm:h-96 sm:w-96 rounded-full bg-gradient-to-br from-[#9FB4C9]/35 via-[#C8D6E3]/25 to-[#EAE3D5]/20 dark:from-[#2C4766]/30 dark:via-[#1E314A]/20 dark:to-transparent blur-3xl" />
+        <div className="animate-orb-b absolute -bottom-28 -right-24 h-72 w-72 sm:h-96 sm:w-96 rounded-full bg-gradient-to-tl from-[#7E99B4]/30 via-[#B7C7D8]/25 to-[#EDE7DC]/25 dark:from-[#243B55]/30 dark:via-[#1A2B42]/20 dark:to-transparent blur-3xl" />
       </div>
 
-      {/* Top Portal Bar (minimal, airy, single row) */}
-      <div className="relative z-10 w-full max-w-4xl mx-auto px-5 pt-5 pb-2 flex items-center justify-between gap-4">
+      {/* Top Portal Bar */}
+      <div className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 pt-5 pb-2 flex items-center justify-between gap-3">
         {onReplayIntro ? (
           <button
             type="button"
             onClick={onReplayIntro}
             title="Ver intro"
-            className="flex items-center gap-2 font-code text-xs font-semibold text-stone-700 dark:text-stone-300 hover:text-orange-600 dark:hover:text-orange-400 transition-colors whitespace-nowrap shrink-0 cursor-pointer active:scale-95"
+            className="flex items-center gap-2 font-code text-xs font-medium text-[#354C67] dark:text-[#A8BCCD] hover:text-[#16243B] dark:hover:text-[#E9EFF6] transition-colors whitespace-nowrap shrink-0 cursor-pointer active:scale-95"
           >
-            <Terminal className="w-4 h-4 text-orange-500" />
+            <Terminal className="w-4 h-4 text-[#56718D] dark:text-[#7E9BB8]" />
             <span>{profile.handle}.blog</span>
           </button>
         ) : (
-          <div className="flex items-center gap-2 font-code text-xs font-semibold text-stone-700 dark:text-stone-300 whitespace-nowrap shrink-0">
-            <Terminal className="w-4 h-4 text-orange-500" />
+          <div className="flex items-center gap-2 font-code text-xs font-medium text-[#354C67] dark:text-[#A8BCCD] whitespace-nowrap shrink-0">
+            <Terminal className="w-4 h-4 text-[#56718D] dark:text-[#7E9BB8]" />
             <span>{profile.handle}.blog</span>
           </div>
         )}
 
         <div className="flex items-center gap-2 shrink-0">
-          <PWAInstallButton />
+          <PWAInstallButton tone="calm" />
           <button
+            type="button"
             onClick={onToggleDarkMode}
             title={isDarkMode ? 'Modo día' : 'Modo nocturno'}
-            className="p-2 rounded-xl bg-white/85 dark:bg-[#14141A]/90 border border-[#EAE4DC] dark:border-[#262630] text-stone-600 dark:text-stone-300 hover:border-orange-300 dark:hover:border-orange-700 transition-colors cursor-pointer active:scale-95"
+            aria-label={isDarkMode ? 'Modo día' : 'Modo nocturno'}
+            className="p-2 rounded-xl bg-[#FFFDF9]/90 dark:bg-[#131E2E]/90 border border-[#DDD6C9] dark:border-[#263852] text-[#354C67] dark:text-[#A8BCCD] hover:border-[#6F8AA3] dark:hover:border-[#5D7A96] transition-colors cursor-pointer active:scale-95"
           >
             {isDarkMode ? (
-              <Sun className="w-4 h-4 text-amber-400" />
+              <Sun className="w-4 h-4 text-[#D9E4EE]" />
             ) : (
-              <Moon className="w-4 h-4 text-orange-600" />
+              <Moon className="w-4 h-4 text-[#354C67]" />
             )}
           </button>
         </div>
       </div>
 
       {/* Center Stage: Interactive 3D Tilting & Flippable Presentation Card */}
-      <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 py-8 sm:py-10">
+      <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 py-6 sm:py-10 w-full">
         <div
-          className={`w-full max-w-[440px] perspective-1200 animate-card-enter ${
+          className={`w-full max-w-[420px] min-w-0 perspective-1200 animate-card-enter ${
             !tilt.active && !isFlipped ? 'animate-card-float' : ''
           }`}
         >
@@ -199,108 +164,90 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({
             >
               {/* FRONT FACE */}
               <section
-                aria-label="Tarjeta de presentación de Luis Garcia"
-                className="backface-hidden col-start-1 row-start-1 relative rounded-[28px] bg-white/95 dark:bg-[#14141A]/95 backdrop-blur-xl border border-[#EAE4DC] dark:border-[#262630] shadow-[0_24px_70px_-20px_rgba(234,88,12,0.20)] dark:shadow-[0_24px_70px_-20px_rgba(0,0,0,0.82)] p-6 sm:p-8 overflow-hidden"
+                aria-label="Portada — Adentro escampa"
+                className="backface-hidden col-start-1 row-start-1 relative rounded-[28px] bg-[#FFFDF9]/95 dark:bg-[#131E2E]/95 backdrop-blur-xl border border-[#DFD8CB] dark:border-[#24364F] shadow-[0_22px_60px_-22px_rgba(22,36,59,0.22)] dark:shadow-[0_24px_70px_-22px_rgba(0,0,0,0.75)] px-5 py-7 sm:p-8 overflow-hidden w-full min-w-0"
               >
-                {/* Specular glare overlay following pointer */}
+                {/* Specular subtle cool light overlay following pointer */}
                 {tilt.active && !isFlipped && (
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 rounded-[28px]"
                     style={{
                       background: `radial-gradient(circle at ${tilt.glareX}% ${tilt.glareY}%, rgba(255,255,255,0.45), transparent 55%)`,
-                      opacity: isDarkMode ? 0.14 : 0.65,
+                      opacity: isDarkMode ? 0.09 : 0.45,
                     }}
                   />
                 )}
 
-                {/* Subtle top warm accent ribbon inside card */}
+                {/* Calm slate-blue top ribbon */}
                 <div
                   aria-hidden="true"
-                  className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-orange-500 via-rose-500 to-amber-400"
+                  className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#2D445E] via-[#6B86A1] to-[#98AEC2]"
                 />
 
-                <div className="relative z-10 flex flex-col items-center text-center space-y-5 pt-2">
-                  {/* Typewriter Greeting Line (clean unboxed mono) */}
-                  <div className="font-code text-xs sm:text-[13px] text-orange-600 dark:text-orange-400 h-5 flex items-center justify-center font-medium">
-                    <span className="mr-1 text-stone-400 dark:text-stone-500">$</span>
-                    <span>{displayedText}</span>
+                <div className="relative z-10 flex flex-col items-center text-center space-y-5 pt-1 min-w-0">
+                  {/* 3. Lema superior con cursor parpadeando */}
+                  <div className="font-code text-xs text-[#4F6A85] dark:text-[#8FA8C3] flex items-center justify-center max-w-full tracking-tight">
+                    <span>$ adentro --escampa</span>
                     <span
                       aria-hidden="true"
-                      className="inline-block w-[7px] h-3.5 bg-orange-500 ml-0.5 animate-caret rounded-[1px]"
+                      className="inline-block w-[6px] h-3.5 bg-[#4F6A85] dark:bg-[#8FA8C3] ml-1 animate-caret rounded-[1px] shrink-0"
                     />
                   </div>
 
-                  {/* Avatar Frame with warm gradient ring (triple-click for admin) */}
+                  {/* 7. Rain-on-window photo (triple-click for stealth admin) */}
                   <div className="relative">
                     <div
                       onClick={handleAvatarTap}
-                      className="w-24 h-24 sm:w-28 sm:h-28 rounded-[26px] p-1 bg-gradient-to-tr from-orange-500 via-rose-500 to-amber-300 shadow-lg shadow-orange-500/20 rotate-[-2deg] hover:rotate-0 transition-transform duration-300 cursor-pointer select-none"
+                      className="w-24 h-24 sm:w-28 sm:h-28 rounded-[24px] p-1 bg-gradient-to-br from-[#3B5570] via-[#7A94AE] to-[#C8D4E0] shadow-lg shadow-[#16243B]/12 dark:shadow-black/40 cursor-pointer select-none transition-transform duration-300 hover:scale-[1.03]"
                     >
                       <img
-                        src={profile.avatar}
-                        alt={profile.name}
-                        referrerPolicy="no-referrer"
+                        src={PORTAL_IMAGE}
+                        alt="Lluvia suave sobre una ventana"
                         draggable={false}
-                        className="w-full h-full object-cover rounded-[22px] bg-stone-100 dark:bg-stone-800"
+                        className="w-full h-full object-cover rounded-[20px] bg-[#E8E2D7] dark:bg-[#1B2A3E]"
                       />
                     </div>
                   </div>
 
-                  {/* Name & Handle */}
-                  <div className="space-y-1">
+                  {/* 1 & 2. Título principal (Lora) + autor + línea de código */}
+                  <div className="space-y-1.5 w-full min-w-0">
                     <h1
-                      className="font-bricolage text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900 dark:text-stone-50 leading-tight"
+                      className="font-lora text-[2rem] sm:text-[2.45rem] font-semibold tracking-tight text-[#16243B] dark:text-[#EDF2F7] leading-[1.12] break-words"
                       style={{ textWrap: 'balance' }}
                     >
-                      {profile.name}
+                      Adentro escampa
                     </h1>
-                    <p className="font-code text-xs text-stone-500 dark:text-stone-400">
-                      @{profile.handle} · espacio personal
+                    <p className="font-sans text-sm sm:text-[15px] font-medium text-[#3B526B] dark:text-[#B5C6D8]">
+                      por {profile.name}
+                    </p>
+                    <p className="font-code text-[11px] sm:text-xs text-[#5B7692] dark:text-[#86A0BA] pt-0.5 break-words">
+                      // desarrollador que también escribe
                     </p>
                   </div>
 
-                  {/* Exact Heartfelt Bio */}
-                  <p className="text-sm sm:text-[15px] leading-relaxed text-stone-600 dark:text-stone-300 font-sans max-w-[36ch]">
-                    {profile.bio}
+                  {/* 4. Texto descriptivo legible en sans */}
+                  <p className="font-sans text-sm sm:text-[15px] leading-relaxed text-[#334861] dark:text-[#C5D2DF] max-w-[32ch] break-words">
+                    Pensamientos sencillos para cuando necesitas bajar el ritmo.
                   </p>
 
-                  {/* Clean Unboxed Stats Strip */}
-                  <div className="w-full pt-4 border-t border-stone-200/80 dark:border-stone-800 flex items-center justify-center gap-6 text-xs font-code tabular-nums">
-                    <div className="flex items-center gap-1.5 text-stone-700 dark:text-stone-300">
-                      <BookOpen className="w-3.5 h-3.5 text-orange-500" />
-                      <span className="font-bold text-stone-900 dark:text-stone-100">{postsCount}</span>
-                      <span className="text-stone-500 dark:text-stone-400">posts</span>
-                    </div>
-                    <div className="flex items-center gap-1.5 text-stone-700 dark:text-stone-300">
-                      <Heart className="w-3.5 h-3.5 text-rose-500" />
-                      <span className="font-bold text-stone-900 dark:text-stone-100">{totalLikes}</span>
-                      <span className="text-stone-500 dark:text-stone-400">likes</span>
-                    </div>
-                    <div className="flex items-center gap-1.5 text-stone-700 dark:text-stone-300">
-                      <Layers className="w-3.5 h-3.5 text-amber-500" />
-                      <span className="font-bold text-stone-900 dark:text-stone-100">{categories.length}</span>
-                      <span className="text-stone-500 dark:text-stone-400">temas</span>
-                    </div>
-                  </div>
-
-                  {/* Action Buttons */}
-                  <div className="w-full flex flex-col gap-2.5 pt-1">
+                  {/* 5. Botón principal (sin contadores de posts, likes ni temas) */}
+                  <div className="w-full flex flex-col gap-2.5 pt-2">
                     <button
+                      type="button"
                       onClick={() => triggerEnter('all')}
-                      className="btn-shimmer w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-orange-500 via-rose-500 to-amber-500 text-white font-bricolage font-bold text-base shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 hover:scale-[1.015] active:scale-[0.98] transition-all cursor-pointer"
+                      className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl bg-[#16243B] hover:bg-[#243958] dark:bg-[#DCE6F0] dark:hover:bg-[#EBF1F7] text-[#F7F3EB] dark:text-[#0D1522] font-sans font-semibold text-sm sm:text-[15px] shadow-md shadow-[#16243B]/15 active:scale-[0.98] transition-all cursor-pointer"
                     >
-                      <span>Entrar al blog</span>
-                      <ArrowRight className="w-4 h-4" />
+                      <span>Leer con calma →</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => setIsFlipped(true)}
-                      className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-code font-medium text-stone-600 dark:text-stone-300 hover:text-orange-600 dark:hover:text-orange-400 hover:bg-stone-100/80 dark:hover:bg-stone-800/70 transition-colors cursor-pointer"
+                      className="w-full flex items-center justify-center gap-2 py-2 px-4 rounded-xl text-xs font-code text-[#546E89] dark:text-[#8FA8C3] hover:text-[#16243B] dark:hover:text-[#E9EFF6] hover:bg-[#EFEAE0] dark:hover:bg-[#1B2A3E] transition-colors cursor-pointer"
                     >
-                      <RotateCw className="w-3.5 h-3.5" />
-                      <span>Girar tarjeta · ver temas</span>
+                      <RotateCw className="w-3.5 h-3.5 shrink-0" />
+                      <span>Ver temas</span>
                     </button>
                   </div>
                 </div>
@@ -308,35 +255,35 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({
 
               {/* BACK FACE */}
               <section
-                aria-label="Reverso de la tarjeta con accesos rápidos"
-                className="backface-hidden rotate-y-180 col-start-1 row-start-1 relative rounded-[28px] bg-white/95 dark:bg-[#14141A]/95 backdrop-blur-xl border border-[#EAE4DC] dark:border-[#262630] shadow-[0_24px_70px_-20px_rgba(234,88,12,0.20)] dark:shadow-[0_24px_70px_-20px_rgba(0,0,0,0.82)] p-6 sm:p-8 flex flex-col justify-between overflow-hidden"
+                aria-label="Explorar por tema"
+                className="backface-hidden rotate-y-180 col-start-1 row-start-1 relative rounded-[28px] bg-[#FFFDF9]/95 dark:bg-[#131E2E]/95 backdrop-blur-xl border border-[#DFD8CB] dark:border-[#24364F] shadow-[0_22px_60px_-22px_rgba(22,36,59,0.22)] dark:shadow-[0_24px_70px_-22px_rgba(0,0,0,0.75)] px-5 py-7 sm:p-8 flex flex-col justify-between overflow-hidden w-full min-w-0"
               >
                 <div
                   aria-hidden="true"
-                  className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500"
+                  className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#98AEC2] via-[#6B86A1] to-[#2D445E]"
                 />
 
-                <div className="space-y-5 pt-2">
+                <div className="space-y-5 pt-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-code text-xs font-semibold text-orange-600 dark:text-orange-400">
+                    <span className="font-code text-xs font-medium text-[#4F6A85] dark:text-[#8FA8C3]">
                       explorar por tema
                     </span>
                     <button
                       type="button"
                       onClick={() => setIsFlipped(false)}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-code text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-code text-[#3B526B] dark:text-[#B5C6D8] hover:bg-[#EFEAE0] dark:hover:bg-[#1B2A3E] transition-colors cursor-pointer"
                     >
                       <RotateCw className="w-3 h-3" />
                       <span>Frente</span>
                     </button>
                   </div>
 
-                  {/* Friendly Quote Block */}
-                  <div className="rounded-2xl bg-orange-50/75 dark:bg-[#1C1C24] border border-orange-200/70 dark:border-[#2C2C38] p-4 space-y-1.5">
-                    <p className="font-bricolage text-lg font-bold text-[#1A1715] dark:text-[#F4F1EC] leading-snug">
+                  {/* Quiet Quote Block */}
+                  <div className="rounded-2xl bg-[#F3EEE5] dark:bg-[#19273B] border border-[#E0D9CD] dark:border-[#273B56] p-4 space-y-1.5">
+                    <p className="font-lora text-base sm:text-lg font-medium text-[#16243B] dark:text-[#E9EFF6] leading-snug">
                       "Leer y escribir despacio también es una forma de cuidarse."
                     </p>
-                    <p className="font-code text-[11px] text-stone-500 dark:text-stone-400">
+                    <p className="font-code text-[11px] text-[#5B7692] dark:text-[#8FA8C3]">
                       — {profile.name}
                     </p>
                   </div>
@@ -348,25 +295,24 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({
                         key={cat.id}
                         type="button"
                         onClick={() => triggerEnter(cat.id)}
-                        className="group flex items-center justify-between px-3.5 py-3 rounded-2xl bg-[#FAF7F2] dark:bg-[#1C1C24] border border-[#EAE4DC] dark:border-[#2C2C38] hover:border-orange-400 dark:hover:border-orange-500 hover:bg-orange-50/60 dark:hover:bg-orange-950/30 text-left transition-all active:scale-95 cursor-pointer"
+                        className="group flex items-center justify-between gap-2 px-3 py-3 rounded-2xl bg-[#F7F3EB] dark:bg-[#19273B] border border-[#DFD8CB] dark:border-[#273B56] hover:border-[#6B86A1] dark:hover:border-[#7E9BB8] hover:bg-[#EEF2F6] dark:hover:bg-[#21334B] text-left transition-all active:scale-95 cursor-pointer min-w-0"
                       >
-                        <span className="font-code text-xs font-semibold text-stone-800 dark:text-[#F4F1EC] group-hover:text-orange-700 dark:group-hover:text-orange-300 truncate">
+                        <span className="font-code text-xs font-medium text-[#16243B] dark:text-[#E9EFF6] truncate">
                           #{cat.label.toLowerCase()}
                         </span>
-                        <ArrowRight className="w-3.5 h-3.5 text-stone-400 group-hover:text-orange-500 group-hover:translate-x-0.5 transition-all shrink-0" />
+                        <ArrowRight className="w-3.5 h-3.5 text-[#6B86A1] group-hover:translate-x-0.5 transition-all shrink-0" />
                       </button>
                     ))}
                   </div>
 
-                  {/* Social Links & WhatsApp (shown only if configured) */}
                   <SocialLinksBar socials={profile.socials} compact />
                 </div>
 
-                {/* Bottom Back Face Actions */}
-                <div className="pt-5 mt-5 border-t border-stone-200/80 dark:border-stone-800 flex flex-col gap-2">
+                <div className="pt-5 mt-5 border-t border-[#E4DDD1] dark:border-[#24364F]">
                   <button
+                    type="button"
                     onClick={() => triggerEnter('all')}
-                    className="btn-shimmer w-full flex items-center justify-center gap-2 py-3 px-5 rounded-2xl bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 font-bricolage font-bold text-sm hover:opacity-95 active:scale-[0.98] transition-all cursor-pointer"
+                    className="w-full flex items-center justify-center gap-2 py-3 px-5 rounded-2xl bg-[#16243B] hover:bg-[#243958] dark:bg-[#DCE6F0] dark:hover:bg-[#EBF1F7] text-[#F7F3EB] dark:text-[#0D1522] font-sans font-semibold text-sm active:scale-[0.98] transition-all cursor-pointer"
                   >
                     <span>Ver todas las publicaciones</span>
                     <ArrowRight className="w-4 h-4" />
@@ -378,9 +324,9 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({
         </div>
       </main>
 
-      {/* Bottom quiet signature */}
-      <footer className="relative z-10 pb-5 pt-2 px-4 text-center font-code text-[11px] text-stone-500 dark:text-stone-400">
-        {profile.name} · @{profile.handle}
+      {/* 10. Pie de página */}
+      <footer className="relative z-10 pb-6 pt-2 px-4 text-center font-code text-xs text-[#546E89] dark:text-[#86A0BA]">
+        status: escampando ☔
       </footer>
     </div>
   );

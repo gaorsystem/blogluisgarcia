@@ -48,7 +48,6 @@ export const CategoryManagerModal: React.FC<CategoryManagerModalProps> = ({
       .replace(/[^a-z0-9]+/g, '_')
       .replace(/(^_|_$)/g, '');
 
-    // Avoid duplicate IDs
     const finalId = safeId || `cat_${Date.now()}`;
     if (categories.some((c) => c.id === finalId)) {
       alert('Ya existe una categoría con ese nombre.');
@@ -78,26 +77,27 @@ export const CategoryManagerModal: React.FC<CategoryManagerModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-stone-950/60 backdrop-blur-xs p-4 flex items-center justify-center">
-      <div className="w-full max-w-md bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl shadow-xl p-5 sm:p-6 space-y-5">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#0D1522]/65 backdrop-blur-xs p-4 flex items-center justify-center">
+      <div className="w-full max-w-md bg-[#FFFDF9] dark:bg-[#131E2E] border border-[#DFD8CB] dark:border-[#24364F] rounded-3xl shadow-xl p-5 sm:p-6 space-y-5">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-stone-100 dark:border-stone-800 pb-3">
+        <div className="flex items-center justify-between border-b border-[#EBE5DA] dark:border-[#21324B] pb-3">
           <div className="flex items-center gap-2">
-            <div className="p-2 rounded-lg bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">
+            <div className="p-2 rounded-xl bg-[#EDF2F6] text-[#2C425B] dark:bg-[#1A293D] dark:text-[#C5D5E6]">
               <Tags className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-stone-900 dark:text-stone-100 font-editorial-display">
+              <h2 className="text-base font-bold text-[#16243B] dark:text-[#EDF2F7] font-lora">
                 Editar Categorías y Títulos
               </h2>
-              <p className="text-xs text-stone-500">
+              <p className="text-xs text-[#546E89] dark:text-[#8FA8C3]">
                 Personaliza las secciones de tu blog personal
               </p>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 rounded-lg"
+            className="p-1.5 text-[#6B8098] hover:text-[#16243B] dark:hover:text-[#E9EFF6] rounded-lg cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -105,14 +105,14 @@ export const CategoryManagerModal: React.FC<CategoryManagerModalProps> = ({
 
         {/* Existing Categories List */}
         <div className="space-y-2">
-          <span className="text-xs font-semibold text-stone-600 dark:text-stone-400">
+          <span className="text-xs font-semibold text-[#334861] dark:text-[#B5C6D8]">
             Tus categorías activas:
           </span>
           <div className="space-y-1.5 max-h-60 overflow-y-auto pr-1">
             {categories.map((cat) => (
               <div
                 key={cat.id}
-                className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/80 dark:border-stone-700/80"
+                className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#F7F3EB] dark:bg-[#19273B] border border-[#DFD8CB] dark:border-[#273B56]"
               >
                 {editingId === cat.id ? (
                   <div className="flex items-center gap-2 flex-1">
@@ -120,40 +120,44 @@ export const CategoryManagerModal: React.FC<CategoryManagerModalProps> = ({
                       type="text"
                       value={editingLabel}
                       onChange={(e) => setEditingLabel(e.target.value)}
-                      className="text-xs px-2 py-1 bg-white dark:bg-stone-800 border border-amber-500 rounded font-medium flex-1 focus:outline-none text-stone-900 dark:text-stone-100"
+                      className="text-xs px-2 py-1 bg-[#FFFDF9] dark:bg-[#131E2E] border border-[#4F6A85] rounded-lg font-medium flex-1 focus:outline-none text-[#16243B] dark:text-[#E9EFF6]"
                       autoFocus
                     />
                     <button
+                      type="button"
                       onClick={() => handleSaveEdit(cat.id)}
-                      className="p-1 text-emerald-600 hover:text-emerald-700"
+                      className="p-1 text-[#2D6A56] dark:text-[#8FD1B8] cursor-pointer"
                       title="Guardar cambio"
                     >
                       <Check className="w-4 h-4" />
                     </button>
                     <button
+                      type="button"
                       onClick={() => setEditingId(null)}
-                      className="p-1 text-stone-400 hover:text-stone-600"
+                      className="p-1 text-[#6B8098] hover:text-[#16243B] cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 ) : (
                   <>
-                    <span className="text-xs font-medium text-stone-800 dark:text-stone-200">
+                    <span className="text-xs font-medium text-[#16243B] dark:text-[#E9EFF6]">
                       {cat.label}
                     </span>
                     <div className="flex items-center gap-1">
                       <button
+                        type="button"
                         onClick={() => handleStartEdit(cat)}
                         title="Cambiar título"
-                        className="p-1 text-stone-400 hover:text-stone-800 dark:hover:text-stone-200 rounded"
+                        className="p-1 text-[#6B8098] hover:text-[#16243B] dark:hover:text-[#E9EFF6] rounded cursor-pointer"
                       >
                         <Edit2 className="w-3.5 h-3.5" />
                       </button>
                       <button
+                        type="button"
                         onClick={() => handleDeleteCategory(cat.id)}
                         title="Eliminar"
-                        className="p-1 text-stone-400 hover:text-rose-600 dark:hover:text-rose-400 rounded"
+                        className="p-1 text-[#6B8098] hover:text-[#16243B] dark:hover:text-[#E9EFF6] rounded cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -166,8 +170,8 @@ export const CategoryManagerModal: React.FC<CategoryManagerModalProps> = ({
         </div>
 
         {/* Add New Category Form */}
-        <form onSubmit={handleAddCategory} className="space-y-1.5 pt-2 border-t border-stone-100 dark:border-stone-800">
-          <label className="text-xs font-semibold text-stone-700 dark:text-stone-300">
+        <form onSubmit={handleAddCategory} className="space-y-1.5 pt-2 border-t border-[#EBE5DA] dark:border-[#21324B]">
+          <label className="text-xs font-semibold text-[#334861] dark:text-[#B5C6D8]">
             Añadir nuevo título o categoría:
           </label>
           <div className="flex gap-2">
@@ -176,12 +180,12 @@ export const CategoryManagerModal: React.FC<CategoryManagerModalProps> = ({
               placeholder="Ej. Poesía, Proyectos, Lecturas..."
               value={newLabel}
               onChange={(e) => setNewLabel(e.target.value)}
-              className="flex-1 text-xs px-3 py-2 bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded-lg text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-1 focus:ring-amber-500"
+              className="flex-1 text-xs px-3 py-2 bg-[#F7F3EB] dark:bg-[#19273B] border border-[#DFD8CB] dark:border-[#273B56] rounded-xl text-[#16243B] dark:text-[#E9EFF6] focus:outline-none focus:ring-2 focus:ring-[#4F6A85]/40"
             />
             <button
               type="submit"
               disabled={!newLabel.trim()}
-              className="flex items-center gap-1 px-3 py-2 text-xs font-medium text-white bg-stone-900 dark:bg-stone-100 dark:text-stone-900 rounded-lg hover:bg-stone-800 dark:hover:bg-stone-200 disabled:opacity-40 transition-colors"
+              className="flex items-center gap-1 px-3 py-2 text-xs font-medium text-[#F7F3EB] dark:text-[#0D1522] bg-[#16243B] dark:bg-[#DCE6F0] rounded-xl hover:opacity-90 disabled:opacity-40 transition-opacity cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Añadir</span>
@@ -190,18 +194,20 @@ export const CategoryManagerModal: React.FC<CategoryManagerModalProps> = ({
         </form>
 
         {/* Footer */}
-        <div className="flex items-center justify-between pt-2 border-t border-stone-100 dark:border-stone-800 text-xs">
+        <div className="flex items-center justify-between pt-2 border-t border-[#EBE5DA] dark:border-[#21324B] text-xs">
           <button
+            type="button"
             onClick={handleResetDefaults}
-            className="flex items-center gap-1 text-stone-500 hover:text-stone-800 dark:hover:text-stone-300"
+            className="flex items-center gap-1 text-[#546E89] hover:text-[#16243B] dark:hover:text-[#E9EFF6] cursor-pointer"
           >
             <RotateCcw className="w-3 h-3" />
             <span>Restablecer originales</span>
           </button>
 
           <button
+            type="button"
             onClick={onClose}
-            className="px-4 py-1.5 font-medium text-white bg-amber-700 hover:bg-amber-800 dark:bg-amber-600 dark:hover:bg-amber-500 rounded-lg transition-colors"
+            className="px-4 py-1.5 font-semibold text-[#F7F3EB] dark:text-[#0D1522] bg-[#2C425B] hover:bg-[#16243B] dark:bg-[#DCE6F0] dark:hover:bg-[#EBF1F7] rounded-xl transition-colors cursor-pointer"
           >
             Listo
           </button>

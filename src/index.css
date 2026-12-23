@@ -19,16 +19,16 @@
     font-family: var(--font-sans);
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
-    color: #1A1715;
-    background-color: #FDFBF7;
+    color: #16243B;
+    background-color: #F7F3EB;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   .dark body {
-    color: #F4F1EC;
-    background-color: #0B0B0F;
+    color: #E9EFF6;
+    background-color: #0D1522;
     letter-spacing: 0.008em;
   }
 
@@ -46,6 +46,10 @@
   font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
 }
 
+.font-lora {
+  font-family: 'Lora', Georgia, Cambria, serif;
+}
+
 /* Subtle, playful micro-scrollbars */
 ::-webkit-scrollbar {
   width: 5px;
@@ -57,12 +61,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(249, 115, 22, 0.28);
+  background: rgba(79, 106, 133, 0.32);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(249, 115, 22, 0.5);
+  background: rgba(79, 106, 133, 0.56);
 }
 
 /* 3D Presentation Card Utilities */
@@ -92,6 +96,17 @@
 .dark .bg-dev-dots {
   background-image: radial-gradient(rgba(251, 146, 60, 0.11) 1px, transparent 1px);
   background-size: 24px 24px;
+}
+
+/* Calm Slate-Blue Dot Grid for Portada */
+.bg-calm-dots {
+  background-image: radial-gradient(rgba(79, 106, 133, 0.16) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.dark .bg-calm-dots {
+  background-image: radial-gradient(rgba(143, 168, 195, 0.12) 1px, transparent 1px);
+  background-size: 26px 26px;
 }
 
 /* ======= CINEMATIC INTRO ANIMATIONS ======= */
