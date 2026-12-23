@@ -13,11 +13,23 @@ export default defineConfig(() => {
       VitePWA({
         registerType: 'autoUpdate',
         includeAssets: ['apple-touch-icon.png', 'icon.svg'],
+        workbox: {
+          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+          navigateFallback: '/index.html',
+          navigateFallbackDenylist: [/^\/api\//],
+          cleanupOutdatedCaches: true,
+          clientsClaim: true,
+          skipWaiting: true,
+        },
         manifest: {
           id: '/',
           name: 'Adentro escampa — por Luis Garcia',
           short_name: 'Adentro escampa',
           description: 'Pensamientos sencillos para cuando necesitas bajar el ritmo.',
+          lang: 'es',
+          dir: 'ltr',
+          orientation: 'portrait',
+          categories: ['lifestyle', 'books', 'social'],
           theme_color: '#16243B',
           background_color: '#F7F3EB',
           display: 'standalone',
